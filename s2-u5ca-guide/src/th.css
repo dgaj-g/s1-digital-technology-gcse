@@ -449,6 +449,7 @@ body.is-th main,body.is-pair main,body.is-staff main{max-width:1420px}
 
 /* ---------- number, trace, output, truth, code, flow (R-FORMAT §8) ---------- */
 .number{display:grid;gap:10px}
+.papernote{background:var(--tint);border-left:6px solid var(--sw);border-radius:12px;padding:12px 16px}.papernote p{margin:0}.papernote .pn1{font-weight:900;color:var(--sw-ink);font-size:18px}.papernote .pn2{margin-top:4px;color:var(--ink);font-size:16px}
 .number .working{width:100%;min-height:96px;resize:vertical;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;font:17px/1.55 var(--mono);color:var(--ink);background:var(--card)}
 .pv{border-collapse:collapse;width:max-content;max-width:100%}
 .pv th{font:700 14px var(--mono);color:var(--mute);padding:4px 6px;text-align:center;min-width:44px}

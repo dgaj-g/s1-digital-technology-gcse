@@ -401,16 +401,19 @@ function Surface(spec, o) {
 
   else if (kind === "number") {
     var nb = el("div.number"), work = el("textarea.working", { attr: { rows: "4", maxlength: "1200", spellcheck: "false", "aria-label": S["part.working"] }, on: { input: function () { change(); } } }), bits = [];
-    nb.appendChild(el("div.h", { text: S["part.working"] }));
+    // working:false (4 Dec 2026): the sum is done on paper, so no working box and no "Show your working" head; two lines say so instead
+    var onPaper = spec.working === false && !spec.grid;
+    if (!onPaper) nb.appendChild(el("div.h", { text: S["part.working"] }));
     if (spec.grid) { var pv = el("table.pv"), hr2 = el("tr"), br = el("tr"); [128, 64, 32, 16, 8, 4, 2, 1].forEach(function (v, i) { hr2.appendChild(el("th", { text: String(v) })); var bi = el("input", { type: "text", attr: { maxlength: "1", inputmode: "numeric", autocomplete: "off", "aria-label": fmt("aria.cell", { r: 1, c: i + 1 }) }, on: { input: function () { change(); } } }); bits.push(bi); var td = el("td"); td.appendChild(bi); br.appendChild(td); }); pv.appendChild(hr2); pv.appendChild(br); nb.appendChild(pv); }
     if (spec.working !== false) nb.appendChild(work);
-    nb.appendChild(el("p.small.quiet", { text: S[spec.workMarked ? "part.workingNote.marked" : "part.workingNote"] }));
+    if (onPaper) nb.appendChild(el("div.papernote", {}, [el("p.pn1", { text: S["part.paperNote"] }), el("p.pn2", { text: S["part.paperExam"] })]));
+    else nb.appendChild(el("p.small.quiet", { text: S[spec.workMarked ? "part.workingNote.marked" : "part.workingNote"] }));
     var ans = el("input.ans", { type: "text", attr: { maxlength: "40", autocomplete: "off", spellcheck: "false", "aria-label": S["part.answer"] }, on: { input: function () { ans.classList.toggle("typed", !!ans.value.trim()); change(); } } }), nfix = el("span.fix"), nvk = el("span.vk");
     nb.appendChild(el("div.ansrow", {}, [el("label.h", { text: S["part.answer"] }), ans, nvk, nfix])); root.appendChild(nb);
     function workText() { var g = bits.map(function (b) { return b.value.trim() || "·"; }).join(""); return (bits.length && /[^·]/.test(g) ? g + "\n" : "") + work.value.trim(); }
     api.get = function () { return { a: ans.value.trim(), working: workText() }; };
     api.complete = function () { return !!ans.value.trim(); };
-    api.set = function (v) { v = v || {}; ans.value = v.a || ""; work.value = v.working || ""; bits.forEach(function (b) { b.value = ""; }); ans.classList.toggle("typed", !!ans.value.trim()); };
+    api.set = function (v) { v = v || {}; ans.value = v.a || ""; work.value = onPaper ? "" : (v.working || ""); bits.forEach(function (b) { b.value = ""; }); ans.classList.toggle("typed", !!ans.value.trim()); };
     api.verdict = function (res, rv) { var ok = res.cells && res.cells[0] === 1; ans.classList.add(ok ? "right" : "wrong"); nvk.className = "vk " + (ok ? "ok" : "no"); nvk.textContent = ""; nfix.textContent = (!ok && rv && rv.ansKey) ? rv.ansKey : ""; return ok; };
     api.clearMarks = function () { ans.classList.remove("right", "wrong"); nvk.className = "vk"; nvk.textContent = ""; nfix.textContent = ""; };
     api.disable = function (b) { lock(b); ans.disabled = work.disabled = !!b; bits.forEach(function (x) { x.disabled = !!b; }); };
