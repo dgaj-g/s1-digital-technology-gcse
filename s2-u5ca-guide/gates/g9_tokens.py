@@ -18,9 +18,8 @@ problems = []
 tok = {}
 for f in ('tokens-a2.css', 'tokens-s2.css'):
     text = src.get(f) or open(os.path.join(D, 'src', f)).read()
-    for line in text.split('\n'):
-        if ROOT.match(line.strip()):
-            tok.update({n: v.strip() for n, v in re.findall(r'--([\w-]+):([^;}]+)', line)})
+    for block in re.findall(r'^:root\{[^}]*\}', re.sub(r'/\*.*?\*/', '', text, flags=re.S), re.M):   # a :root block may run over several lines
+        tok.update({n: v.strip() for n, v in re.findall(r'--([\w-]+):([^;}]+)', block)})
 for f, text in src.items():
     for i, line in enumerate(text.split('\n'), 1):
         if ROOT.match(line.strip()): continue

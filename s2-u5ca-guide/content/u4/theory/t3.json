@@ -1,0 +1,3088 @@
+{
+ "t": 3,
+ "title": "Digital design principles",
+ "everyday": "Planning a program before you write it: flowcharts, pseudo-code, breaking a job into parts.",
+ "weight": 10,
+ "swatch": "#8E2F8A",
+ "screens": [
+  {
+   "n": 1,
+   "title": "Decomposition: break a big problem into small ones",
+   "goal": "I can break a big problem into smaller ones and say why programmers do it.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "splittrip",
+      "title": "Planning a school trip",
+      "lead": "Press Next. One big problem becomes small jobs. This is called [[decomposition|1]].",
+      "steps": [
+       "Plan the school trip. That is one big problem, and it is hard to know where to start.",
+       "Split it into four smaller problems: transport, money, food and safety. These are called sub-problems.",
+       "Take one sub-problem at a time. Transport splits into three small jobs, and each one is easy to start.",
+       "Money, food and safety split in the same way.",
+       "One big problem became 4 sub-problems. Those became 10 small jobs. Breaking it down like this is decomposition."
+      ]
+     }
+    },
+    {
+     "anim": {
+      "scene": "splitapp",
+      "title": "The same idea for a program",
+      "lead": "Press Next. A programmer splits up the job of making a quiz app.",
+      "steps": [
+       "Make a quiz app. That is too much to write in one go.",
+       "Split it into three sub-problems: log in, ask the questions and show the score.",
+       "Take the first sub-problem. Log in splits into two small jobs. Ask for the name and password, then check them both.",
+       "The other two sub-problems split in the same way.",
+       "Small jobs are easier to understand. Different people can work on them at the same time. Each job can be tested on its own, before the rest is finished."
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "parts",
+      "title": "Break down a food app",
+      "lead": "A new app lets people order food to their door. Put each small job in the right part.",
+      "big": "Make a food ordering app",
+      "parts": [
+       "Choose the food",
+       "Pay for it",
+       "Deliver it"
+      ],
+      "items": [
+       [
+        "Show the menu",
+        0,
+        "The customer needs the menu to choose."
+       ],
+       [
+        "Add a pizza to the basket",
+        0,
+        "Adding a pizza is choosing food."
+       ],
+       [
+        "Take a drink out of the basket",
+        0,
+        "The customer is still choosing."
+       ],
+       [
+        "Add up the cost",
+        1,
+        "The customer must know the cost to pay."
+       ],
+       [
+        "Check the card details",
+        1,
+        "A card is used to pay."
+       ],
+       [
+        "Show the driver a map",
+        2,
+        "The driver needs a map to deliver."
+       ],
+       [
+        "Tell the customer the driver is near",
+        2,
+        "The driver is bringing the food."
+       ]
+      ],
+      "done": "One big problem is now 3 parts, called sub-problems, and 7 small jobs. That is decomposition."
+     }
+    },
+    {
+     "exam": {
+      "term": "Decomposition",
+      "say": "Decomposition means breaking a complex problem down into smaller, more manageable problems called sub-problems. Complex means big and hard. Manageable means easy enough to deal with.",
+      "src": "2019 Q6, 2021 Q1(d) and 2023 Q4(a) mark schemes"
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "Aoife is making a weather app. Which of these is decomposition?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Testing the app with a town that does not exist"
+          ],
+          [
+           "B",
+           "Splitting it into three smaller problems: find the town, get the weather, show the screen"
+          ],
+          [
+           "C",
+           "Leaving out the name of the person who drew the pictures"
+          ],
+          [
+           "D",
+           "Choosing the colours for the app"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "Decomposition breaks one big problem into smaller sub-problems."
+       },
+       {
+        "form": "tf",
+        "stem": "Pick TRUE or FALSE for each statement about decomposition.",
+        "surface": {
+         "kind": "tf",
+         "rows": [
+          "A sub-problem is a smaller part of a bigger problem.",
+          "Decomposition joins small problems into one big problem.",
+          "Two programmers can work on different sub-problems at the same time."
+         ],
+         "vals": [
+          "TRUE",
+          "FALSE"
+         ]
+        },
+        "key": {
+         "answer": [
+          "TRUE",
+          "FALSE",
+          "TRUE"
+         ]
+        },
+        "why": "Decomposition goes from big to small. Small parts can be shared out, and each part can be tested on its own."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Abstraction: keep only what the job needs",
+   "goal": "I can take out the details a problem does not need and say what abstraction means.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "busapp",
+      "title": "When is my bus coming?",
+      "lead": "Press Next. A bus has many details, but an app needs only a few. Removing the rest is [[abstraction|1]].",
+      "steps": [
+       "Here are six details about a bus. The app has one job: tell people when their bus will come.",
+       "Three details help with that job: which bus, where it is and how many minutes away.",
+       "The seat colour, the driver's name and the number of wheels do not help. Take them out.",
+       "Only the needed details are left. The app's screen is easy to read, and there is less to program."
+      ]
+     }
+    },
+    {
+     "picture": {
+      "title": "The London Underground map",
+      "lines": [
+       "The London Underground is a train system with hundreds of stations. Its map shows the stations and coloured lines joining them.",
+       "The map leaves out the streets and how far apart the stations really are. A passenger only needs to know which line to take and where to get off.",
+       "Someone walking across London does need the streets. A different job needs different details."
+      ],
+      "match": [
+       [
+        "Getting from one station to another",
+        "The problem to solve"
+       ],
+       [
+        "Stations and coloured lines",
+        "The details that are kept"
+       ],
+       [
+        "Streets and real distances",
+        "The details that are removed"
+       ]
+      ],
+      "breaks": "There is one difference. A passenger can walk outside and see the streets the map left out. A program cannot find a missing detail. A bus app with no bus number cannot tell you which bus is coming.",
+      "heads": [
+       "Underground map",
+       "Abstraction"
+      ],
+      "img": {
+       "src": "t3-s2-tube-map.jpg",
+       "alt": "A sign on a brick wall headed Harry Beck's map, after the man who drew it. Coloured lines join small station names. A wide grey line shows the river.",
+       "cap": "A copy of an early London Underground map. Coloured lines join the stations. No streets are shown. The wide grey line is the river.",
+       "credit": "Photo: Mike Quinn, CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Harry_Beck's_tube_map_at_Finchley_central_tube_station_-_geograph.org.uk_-_6206154.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "sift",
+      "title": "One match, two apps",
+      "lead": "These are details about one football match. Each app needs different ones. Click a detail to take it out.",
+      "jobs": [
+       {
+        "name": "Score app",
+        "card": "Score app",
+        "job": "This app tells fans who is playing and the score. It also shows how long the match has been going. Take out what it does not need.",
+        "done": "The score app has only what it needs. That is abstraction."
+       },
+       {
+        "name": "Travel app",
+        "card": "Travel app",
+        "job": "This app helps fans drive to a match. It shows which match it is, where it is and where to park. Take out what it does not need.",
+        "done": "Same match, different app. You took out different details each time. That is abstraction."
+       }
+      ],
+      "items": [
+       {
+        "t": "Teams",
+        "v": "Newry and Armagh",
+        "need": [
+         1,
+         1
+        ],
+        "why": [
+         "Fans must know which match this is.",
+         "Fans must know which match they are driving to."
+        ]
+       },
+       {
+        "t": "Score",
+        "v": "Newry 2, Armagh 1",
+        "need": [
+         1,
+         0
+        ],
+        "why": [
+         "The score is one of the main things this app tells fans.",
+         "The score does not help anyone drive there."
+        ]
+       },
+       {
+        "t": "Minutes played",
+        "v": "63",
+        "need": [
+         1,
+         0
+        ],
+        "why": [
+         "Fans want to know how long has been played.",
+         "Minutes played does not help anyone get to the pitch."
+        ]
+       },
+       {
+        "t": "Address of the pitch",
+        "v": "12 Main Street",
+        "need": [
+         0,
+         1
+        ],
+        "why": [
+         "Nobody needs the address to read a score.",
+         "Drivers need the address to get there."
+        ]
+       },
+       {
+        "t": "Car park",
+        "v": "Behind the shops",
+        "need": [
+         0,
+         1
+        ],
+        "why": [
+         "Nobody needs a car park to read a score.",
+         "Drivers need somewhere to park."
+        ]
+       },
+       {
+        "t": "Colour of the goal nets",
+        "v": "White",
+        "need": [
+         0,
+         0
+        ],
+        "why": [
+         "The net colour does not change the score.",
+         "The net colour does not help anyone drive there."
+        ]
+       },
+       {
+        "t": "Type of ball",
+        "v": "Size 5, leather",
+        "need": [
+         0,
+         0
+        ],
+        "why": [
+         "The ball does not tell fans the score.",
+         "The ball does not help anyone drive there."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "exam": {
+      "term": "Abstraction",
+      "say": "Abstraction means filtering out, or removing, details about the problem that are not required for the solution. Filtering out means taking out. The 2026 paper asked what abstraction means. It gave 1 mark for removing details and 1 mark for saying they are not required.",
+      "src": "2019 Q6, 2022 Q1(d) and 2026 Q8(a) mark schemes"
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "A program works out the cost of painting a wall. Which detail should be removed?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "The height of the wall"
+          ],
+          [
+           "B",
+           "The price of the paint"
+          ],
+          [
+           "C",
+           "The name of the person who built the wall"
+          ],
+          [
+           "D",
+           "The width of the wall"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "The builder's name does not change the cost. The height and width give the size of the wall. The size tells you how much paint is needed. The price tells you what that paint costs."
+       },
+       {
+        "form": "mcq",
+        "stem": "Which sentence says what abstraction is?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Breaking a problem into smaller problems"
+          ],
+          [
+           "B",
+           "Removing details that are not needed to solve the problem"
+          ],
+          [
+           "C",
+           "Fixing errors while the program runs"
+          ],
+          [
+           "D",
+           "Adding more details so nothing is missed"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "Abstraction removes details. Breaking a problem into smaller problems is decomposition."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Algorithms, patterns and computational thinking",
+   "goal": "I can put steps in the right order and name the four parts of computational thinking.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "robottoast",
+      "title": "The robot does exactly what you say",
+      "lead": "Press Next. A list of step-by-step instructions that solves a problem is an [[algorithm|1]].",
+      "steps": [
+       "Here is an algorithm for making toast. It has five steps, and a robot will follow them.",
+       "The first step says put the bread in the toaster. The bread is still in its bag, so the whole bag goes in.",
+       "The robot did what it was told. No step said to take a slice out of the bag.",
+       "Add the missing step at the start: take a slice of bread out of the bag.",
+       "Now two steps are swapped by mistake. The lever goes down before the bread goes in.",
+       "Put them back in order and it works. An algorithm needs every step, in the right order."
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "robot",
+      "title": "Program the robot",
+      "lead": "Click moves to write your steps, then press Go. The robot does exactly what your steps say.",
+      "levels": [
+       {
+        "job": "Get the robot to the star. The purple point shows which way the robot faces. Brown squares are walls. A turn spins the robot, but it stays on the same square.",
+        "w": 4,
+        "h": 3,
+        "at": [
+         0,
+         2,
+         1
+        ],
+        "goal": [
+         2,
+         0
+        ],
+        "walls": [
+         [
+          1,
+          1
+         ],
+         [
+          3,
+          2
+         ]
+        ],
+        "max": 6,
+        "sol": "FFLFF",
+        "done": "The robot followed your steps in order. Your list of steps is an algorithm."
+       },
+       {
+        "job": "There are more walls now. Get the robot to the star.",
+        "w": 5,
+        "h": 4,
+        "at": [
+         0,
+         3,
+         0
+        ],
+        "goal": [
+         4,
+         2
+        ],
+        "walls": [
+         [
+          1,
+          2
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          3,
+          2
+         ],
+         [
+          1,
+          3
+         ],
+         [
+          3,
+          0
+         ]
+        ],
+        "max": 10,
+        "sol": "FFRFFFFRF",
+        "done": "You planned a way round the walls, one step at a time."
+       },
+       {
+        "job": "You have only 4 steps, but the robot will do them 3 times. Look for steps that repeat.",
+        "w": 4,
+        "h": 4,
+        "at": [
+         0,
+         3,
+         1
+        ],
+        "goal": [
+         3,
+         0
+        ],
+        "walls": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          2,
+          3
+         ],
+         [
+          3,
+          2
+         ]
+        ],
+        "max": 4,
+        "times": 3,
+        "sol": "FLFR",
+        "done": "You spotted the steps that repeat. The same 4 steps, done 3 times, reach the star."
+       }
+      ]
+     }
+    },
+    {
+     "anim": {
+      "scene": "patterns",
+      "title": "How many chips on Friday?",
+      "lead": "Press Next. A canteen looks for something that repeats in its chip sales. Looking for patterns and trends in data is called [[pattern recognition|1]].",
+      "steps": [
+       "A school canteen counts the portions of chips it sells each day. This is week 1.",
+       "This is week 2. Look for something that happens again.",
+       "This is week 3. In all three weeks, one day sells many more.",
+       "Each Friday sells about twice as many as the other days. That is a pattern.",
+       "Friday sells about 90 and the other days sell about 45. This will probably happen again. So the cook knows how many to make each day."
+      ]
+     }
+    },
+    {
+     "say": [
+      "A **pattern** is something that repeats.",
+      "A **trend** is something that goes up or down over time. Sales of 200, then 220, then 240 are going up. That is a trend."
+     ]
+    },
+    {
+     "anim": {
+      "scene": "ctfour",
+      "title": "Four parts, one name",
+      "lead": "Press Next. Put the four ideas together and you have [[computational thinking|1]].",
+      "steps": [
+       "Computational thinking is a way to work out a problem before you write any code.",
+       "Decomposition: break a big problem into smaller sub-problems.",
+       "Abstraction: remove the details that are not needed to solve it.",
+       "Pattern recognition: look for patterns and trends in the data.",
+       "Algorithms: write the step-by-step instructions for the solution.",
+       "Those are the four parts of computational thinking."
+      ]
+     }
+    },
+    {
+     "exam": {
+      "term": "The four terms",
+      "say": "**Decomposition:** breaking large, complex problems into smaller problems. **Abstraction:** removing details that are not required to solve the problem. **Pattern recognition:** observing key characteristics and trends in the data. That means spotting what stands out, what repeats and what goes up or down. **Algorithms:** the step-by-step instructions involved in the solution. That means the steps that solve the problem.",
+      "src": "2021 Q1(d) and 2023 Q4(a) mark schemes"
+     }
+    },
+    {
+     "try": {
+      "form": "match",
+      "stem": "Match each thing a programmer does to its name.",
+      "surface": {
+       "kind": "match",
+       "left": [
+        "Splits a game into three parts: menu, play and score",
+        "Leaves out the player's shoe size, because the game never uses it",
+        "Notices that sales go up every December",
+        "Writes the steps for working out a bill, in order"
+       ],
+       "right": [
+        "Algorithm",
+        "Pattern recognition",
+        "Decomposition",
+        "Abstraction"
+       ],
+       "heads": [
+        "What the programmer does",
+        "Name"
+       ]
+      },
+      "key": {
+       "answer": [
+        2,
+        3,
+        1,
+        0
+       ]
+      },
+      "why": "Splitting the game into parts is decomposition. Leaving out shoe size is abstraction. Seeing sales go up every December is finding a pattern, so it is pattern recognition. Writing the steps in order is an algorithm."
+     }
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Flowchart symbols: one shape for each kind of step",
+   "goal": "I can name the four flowchart symbols and say what each one is for.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "symbols",
+      "title": "Four shapes and an arrow",
+      "lead": "Press Next. A [[flowchart|1]] shows an algorithm as shapes joined by arrows.",
+      "steps": [
+       "Start/End is a box with round ends. A flowchart begins with one marked Start and finishes with one marked End.",
+       "Input/Output is a parallelogram, a box that leans over. Use it when data goes in or comes out. INPUT and read mean data goes in. OUTPUT and show mean data comes out.",
+       "Process is a rectangle. Use it for a calculation or an action, such as total = price + 2.",
+       "Decision is a diamond. It asks a question, and each answer has its own arrow. The sign > means is bigger than.",
+       "The arrows are called flow lines. They show which step comes next."
+      ]
+     }
+    },
+    {
+     "picture": {
+      "title": "Road signs",
+      "lines": [
+       "On a road sign, the shape tells you the kind of message before you read it.",
+       "In the UK most triangles warn you and most circles give an order. The triangle in the photo warns you about children. The circle tells you to stay at 25 miles per hour or less.",
+       "Flowchart symbols work in the same way. The shape says what kind of step it is. The words say exactly what to do."
+      ],
+      "match": [
+       [
+        "The shape of the sign",
+        "The shape of the symbol, which shows the kind of step"
+       ],
+       [
+        "The words or picture on the sign",
+        "The words inside the symbol"
+       ]
+      ],
+      "breaks": "Road signs are not joined by arrows. Flowchart symbols are, so you read them in order.",
+      "heads": [
+       "Road sign",
+       "Flowchart symbol"
+      ],
+      "img": {
+       "src": "t3-s4-road-signs.jpg",
+       "alt": "Two road signs on one post. A triangle with a red edge shows two children. Below it a red circle has the number 25.",
+       "cap": "The triangle warns that children may be near. The circle gives an order: go no faster than 25 miles per hour.",
+       "credit": "Photo: Mjb1981, CC BY 4.0, cropped",
+       "page": "https://commons.wikimedia.org/wiki/File:25mph_limit_and_children_sign_UK.jpg"
+      }
+     }
+    },
+    {
+     "say": [
+      "In a flowchart, * means multiply and / means divide.",
+      "The sign > means is bigger than. The sign < means is smaller than."
+     ]
+    },
+    {
+     "play": {
+      "kind": "snap",
+      "title": "Which symbol?",
+      "lead": "A step appears. Click the symbol it needs. If you miss one, it comes round again.",
+      "items": [
+       [
+        "Start",
+        "start",
+        "Start goes in the box with round ends."
+       ],
+       [
+        "INPUT age",
+        "io",
+        "Data is going in, so it is Input/Output."
+       ],
+       [
+        "total = price + 5",
+        "process",
+        "This is a calculation, so it is a Process."
+       ],
+       [
+        "Is age at least 18?",
+        "decision",
+        "This is a question, so it is a Decision."
+       ],
+       [
+        "OUTPUT total",
+        "io",
+        "Data is coming out, so it is Input/Output."
+       ],
+       [
+        "area = length * width",
+        "process",
+        "This is a calculation, so it is a Process."
+       ],
+       [
+        "Is the password right?",
+        "decision",
+        "This is a question, so it is a Decision."
+       ],
+       [
+        "Read the temperature from a sensor",
+        "io",
+        "The temperature is going in, so it is Input/Output."
+       ],
+       [
+        "Switch the fan on",
+        "process",
+        "This is an action, so it is a Process."
+       ],
+       [
+        "marks < 40?",
+        "decision",
+        "The question mark tells you it is a Decision."
+       ],
+       [
+        "Show the score on the screen",
+        "io",
+        "The score is coming out, so it is Input/Output."
+       ],
+       [
+        "End",
+        "start",
+        "End uses the same symbol as Start."
+       ]
+      ],
+      "done": "You matched all 12 steps. You know the four symbols."
+     }
+    },
+    {
+     "exam": {
+      "term": "Decision and process symbols",
+      "say": "**Decision symbol, what it is:** a decision box, drawn as a diamond. **What it does:** it asks a question, and the result determines the path. So the answer picks which arrow you follow. **Process symbol, what it is:** a process box, drawn as a rectangle. **What it does:** it represents a single step, action or calculation.",
+      "src": "2023 Q4(b) mark scheme"
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "match",
+        "stem": "Match each shape to its name.",
+        "surface": {
+         "kind": "match",
+         "left": [
+          "Rectangle",
+          "Diamond",
+          "Parallelogram",
+          "Box with round ends"
+         ],
+         "right": [
+          "Input/Output",
+          "Start/End",
+          "Process",
+          "Decision"
+         ],
+         "heads": [
+          "Shape",
+          "Name"
+         ]
+        },
+        "key": {
+         "answer": [
+          2,
+          3,
+          0,
+          1
+         ]
+        },
+        "why": "Rectangle is process, diamond is decision, parallelogram is input/output and round ends are start/end."
+       },
+       {
+        "form": "mcq",
+        "stem": "A flowchart has the step: cost = nights * 40. Which symbol does it need?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Decision"
+          ],
+          [
+           "B",
+           "Process"
+          ],
+          [
+           "C",
+           "Input/Output"
+          ],
+          [
+           "D",
+           "Start/End"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "It is a calculation. Calculations go in a process symbol."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Reading a flowchart: follow the arrows",
+   "goal": "I can follow a flowchart from Start to End and say what it outputs.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "readchart",
+      "title": "What does this ticket cost?",
+      "lead": "Press Next to follow the arrows, one shape at a time.",
+      "steps": [
+       "This flowchart works out the price of an online ticket. It adds a booking fee of £2 to the ticket price.",
+       "Begin at Start. Nothing is worked out yet. Follow the arrow to the next shape.",
+       "INPUT price. A [[variable|1]] is a named box that holds a value. The user types 8, so the variable price holds 8.",
+       "total = price + 2. Do the right side first: 8 + 2 = 10. So total holds 10.",
+       "OUTPUT total. The number 10 appears on the screen.",
+       "End. The flowchart is finished."
+      ]
+     }
+    },
+    {
+     "picture": {
+      "title": "Stepping stones",
+      "lines": [
+       "To cross on stepping stones, you go one stone at a time, in order.",
+       "Read a flowchart in the same way. Do what one shape says, then follow its arrow to the next.",
+       "Miss out a stone and you may fall in. Miss out a step and your answer can be wrong."
+      ],
+      "match": [
+       [
+        "One stone",
+        "One symbol"
+       ],
+       [
+        "The jump to the next stone",
+        "The arrow to the next symbol"
+       ],
+       [
+        "The last stone",
+        "The last symbol, End"
+       ]
+      ],
+      "breaks": "You can turn round on the stones. In a flowchart you only go the way the arrows point.",
+      "heads": [
+       "Stepping stones",
+       "Flowchart"
+      ],
+      "img": {
+       "src": "t3-s5-stepping-stones.jpg",
+       "alt": "Three flat stepping stones in brown water that spills over a small drop.",
+       "cap": "Stepping stones across the river in Tollymore Forest Park, County Down.",
+       "credit": "Photo: Ardfern, CC BY-SA 3.0, cropped",
+       "page": "https://commons.wikimedia.org/wiki/File:Stepping_stones,_Tollymore,_September_2010_(02).JPG"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "chart",
+      "title": "Pizza for four friends",
+      "lead": "Each pizza has 8 slices, and four friends share them all. Choose the number of pizzas, then run the flowchart.",
+      "goals": [
+       {
+        "t": "Set pizzas to 2 and run the chart to the end.",
+        "out": "4",
+        "vars": {
+         "pizzas": 2
+        }
+       },
+       {
+        "t": "Make the output 10 slices each. Try different numbers of pizzas.",
+        "out": "10"
+       },
+       {
+        "t": "Make the output 16 slices each.",
+        "out": "16"
+       }
+      ],
+      "done": "You found which input gives the output you want. Each extra pizza gives each friend 2 more slices.",
+      "chart": {
+       "cols": 1,
+       "labels": [
+        "Yes",
+        "No"
+       ],
+       "nodes": [
+        {
+         "id": "a",
+         "c": 0,
+         "r": 0,
+         "shape": "start",
+         "text": "Start"
+        },
+        {
+         "id": "b",
+         "c": 0,
+         "r": 1,
+         "shape": "io",
+         "text": "INPUT pizzas",
+         "op": [
+          "in",
+          "pizzas"
+         ]
+        },
+        {
+         "id": "c",
+         "c": 0,
+         "r": 2,
+         "shape": "process",
+         "text": "slices = pizzas * 8",
+         "op": [
+          "set",
+          "slices",
+          "pizzas * 8"
+         ]
+        },
+        {
+         "id": "d",
+         "c": 0,
+         "r": 3,
+         "shape": "process",
+         "text": "share = slices / 4",
+         "op": [
+          "set",
+          "share",
+          "slices / 4"
+         ]
+        },
+        {
+         "id": "e",
+         "c": 0,
+         "r": 4,
+         "shape": "io",
+         "text": "OUTPUT share",
+         "op": [
+          "out",
+          "share"
+         ]
+        },
+        {
+         "id": "f",
+         "c": 0,
+         "r": 5,
+         "shape": "start",
+         "text": "End"
+        }
+       ],
+       "edges": [
+        {
+         "id": "1",
+         "from": "a",
+         "to": "b"
+        },
+        {
+         "id": "2",
+         "from": "b",
+         "to": "c"
+        },
+        {
+         "id": "3",
+         "from": "c",
+         "to": "d"
+        },
+        {
+         "id": "4",
+         "from": "d",
+         "to": "e"
+        },
+        {
+         "id": "5",
+         "from": "e",
+         "to": "f"
+        }
+       ],
+       "opts": [],
+       "run": {
+        "ask": [
+         {
+          "v": "pizzas",
+          "start": 1,
+          "min": 1,
+          "max": 12
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "exam": {
+      "term": "Flowchart",
+      "say": "A flowchart is a graphical representation of a solution, which means a drawing of it. It uses special symbols and flow lines. Draw both Start and End. The 2021 question gave a mark for this, and a mark for the output in an input/output box.",
+      "src": "2021 Q4(c) mark scheme"
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "In the ticket flowchart, the user inputs 15 for the price. What is the output?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "15"
+          ],
+          [
+           "B",
+           "17"
+          ],
+          [
+           "C",
+           "30"
+          ],
+          [
+           "D",
+           "2"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "price is 15. Then total = 15 + 2 = 17, and total is the output.",
+        "fig": "readchart"
+       },
+       {
+        "form": "mcq",
+        "stem": "In the ticket flowchart, the process step changes to total = price * 3. The user inputs 6. What is the output now?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "9"
+          ],
+          [
+           "B",
+           "8"
+          ],
+          [
+           "C",
+           "18"
+          ],
+          [
+           "D",
+           "63"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "The sign * means multiply. 6 * 3 = 18."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Decisions: a question with two ways out",
+   "goal": "I can follow a decision in a flowchart and complete one for a new problem.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "ride",
+      "title": "Are you tall enough?",
+      "lead": "Press Next. A theme park ride is for people of 140 centimetres or more.",
+      "steps": [
+       "The diamond asks a question. Its sign >= means is bigger than or equal to.",
+       "The first person is 152 centimetres tall. So height holds 152.",
+       "152 is bigger than 140, so the answer is Yes. Follow the arrow marked Yes.",
+       "The screen shows Go on. Speech marks in a box mean show these exact words. Nothing happens on the No side.",
+       "The next person is 131 centimetres tall. 131 is smaller than 140, so follow the No arrow.",
+       "The screen shows Too small.",
+       "This person is exactly 140. The sign >= includes equal, so the answer is Yes."
+      ]
+     }
+    },
+    {
+     "anim": {
+      "scene": "biggest",
+      "title": "Build one: the bigger of two scores",
+      "lead": "Press Next to build a flowchart one piece at a time.",
+      "steps": [
+       "The job is to input two scores and output the bigger one. Every flowchart begins with Start.",
+       "The chart needs both scores first, so add two inputs.",
+       "Now add the question: is score1 > score2? The sign > means is bigger than.",
+       "True means score1 is bigger, so output score1. False means it is not, so output score2. Both paths go to End.",
+       "Test it with 7 and 4. 7 > 4 is true, so it outputs 7.",
+       "Test it with 3 and 9. 3 > 9 is false, so it outputs 9. Both tests are right."
+      ]
+     }
+    },
+    {
+     "say": [
+      "Some flowcharts write Yes and No on the arrows. Others write True and False. They mean the same.",
+      "Write a label on both arrows that leave a decision.",
+      "The sign < means is smaller than. So age < 12 means the age is under 12."
+     ]
+    },
+    {
+     "play": {
+      "kind": "chart",
+      "title": "Cinema tickets",
+      "lead": "Under 12s pay £5. Everyone else pays £8. Fill each empty shape, then test your chart.",
+      "goals": [
+       {
+        "t": "Run it for age 11. The price should be 5.",
+        "out": "5",
+        "vars": {
+         "age": 11
+        }
+       },
+       {
+        "t": "Run it for age 12. The price should be 8.",
+        "out": "8",
+        "vars": {
+         "age": 12
+        }
+       },
+       {
+        "t": "Run it for age 15. The price should be 8.",
+        "out": "8",
+        "vars": {
+         "age": 15
+        }
+       }
+      ],
+      "done": "Your chart gives the right price for all three ages. Age 12 is the best test, because the price changes there. A wrong sign shows up at age 12.",
+      "chart": {
+       "cols": 2,
+       "labels": [
+        "Yes",
+        "No"
+       ],
+       "nodes": [
+        {
+         "id": "a",
+         "c": 0,
+         "r": 0,
+         "shape": "start",
+         "text": "Start"
+        },
+        {
+         "id": "b",
+         "c": 0,
+         "r": 1,
+         "shape": "io",
+         "text": "INPUT age",
+         "op": [
+          "in",
+          "age"
+         ]
+        },
+        {
+         "id": "c",
+         "c": 0,
+         "r": 2,
+         "shape": "decision",
+         "blank": 1
+        },
+        {
+         "id": "e",
+         "c": 0,
+         "r": 3,
+         "shape": "io",
+         "blank": 1
+        },
+        {
+         "id": "d",
+         "c": 1,
+         "r": 2,
+         "shape": "io",
+         "blank": 1
+        },
+        {
+         "id": "f",
+         "c": 0,
+         "r": 4,
+         "shape": "start",
+         "text": "End"
+        }
+       ],
+       "edges": [
+        {
+         "id": "1",
+         "from": "a",
+         "to": "b"
+        },
+        {
+         "id": "2",
+         "from": "b",
+         "to": "c"
+        },
+        {
+         "id": "3",
+         "from": "c",
+         "to": "e",
+         "label": "Yes"
+        },
+        {
+         "id": "4",
+         "from": "c",
+         "to": "d",
+         "label": "No"
+        },
+        {
+         "id": "5",
+         "from": "e",
+         "to": "f"
+        },
+        {
+         "id": "6",
+         "from": "d",
+         "to": "f"
+        }
+       ],
+       "opts": [
+        {
+         "id": "lt",
+         "t": "age < 12?",
+         "op": [
+          "if",
+          "age < 12"
+         ]
+        },
+        {
+         "id": "gt",
+         "t": "age > 12?",
+         "op": [
+          "if",
+          "age > 12"
+         ]
+        },
+        {
+         "id": "eq",
+         "t": "age = 12?",
+         "op": [
+          "if",
+          "age = 12"
+         ]
+        },
+        {
+         "id": "o5",
+         "t": "OUTPUT 5",
+         "op": [
+          "out",
+          "5"
+         ]
+        },
+        {
+         "id": "o8",
+         "t": "OUTPUT 8",
+         "op": [
+          "out",
+          "8"
+         ]
+        }
+       ],
+       "hints": {
+        "c:w": "Under 12 means smaller than 12. The sign for smaller than is <. Pick the question with <.",
+        "e:w": "The Yes arrow is for people under 12. How much do they pay?",
+        "d:w": "The No arrow is for everyone else. How much do they pay?"
+       },
+       "run": {
+        "ask": [
+         {
+          "v": "age",
+          "start": 11,
+          "min": 1,
+          "max": 20
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "exam": {
+      "term": "Completing a flowchart with a decision",
+      "say": "The 2026 question gave 1 mark for each of these: Start, input the first number, input the second number, the condition in the diamond, the output for True, the output for False, and Stop or End. The condition is the question. Stop means the same as End. The outputs must agree with your condition. If you ask score1 > score2, the True arrow must output score1.",
+      "src": "2026 Q7(b) mark scheme"
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "In the ride flowchart, a person is 139 centimetres tall. What is the output?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Go on"
+          ],
+          [
+           "B",
+           "Too small"
+          ],
+          [
+           "C",
+           "139"
+          ],
+          [
+           "D",
+           "There is no output"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "139 is not bigger than or equal to 140. So the answer is No, and the output is Too small.",
+        "fig": "ride"
+       },
+       {
+        "form": "mcq",
+        "stem": "A shop gives free delivery when the cost is £50 or more. The Yes arrow goes to free delivery. Which question belongs in the diamond?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "cost > 50?"
+          ],
+          [
+           "B",
+           "cost < 50?"
+          ],
+          [
+           "C",
+           "cost >= 50?"
+          ],
+          [
+           "D",
+           "cost = 50?"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "£50 or more includes exactly £50. Only >= includes equal and bigger."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Loops: go back and do it again",
+   "goal": "I can spot a loop in a flowchart and draw its arrow to the right place.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "streetlight",
+      "title": "A light that never stops checking",
+      "lead": "Press Next. Watch for an arrow that goes back to an earlier step. That makes a [[loop|1]].",
+      "steps": [
+       "The street light must come on when it gets dark. A big number means bright. Below 30 means dark.",
+       "The light sensor reads 80.",
+       "Is 80 < 30? The sign < means is smaller than. The answer is No.",
+       "So the lamp is off. The arrow leaves this shape and goes back up.",
+       "Back at the input, the sensor reads the light again. Now it is 25.",
+       "Is 25 < 30? This time the answer is Yes.",
+       "So the lamp comes on. The arrow goes back up again.",
+       "The sensor reads 20 and the check begins again. There is no End. The street light must work every night, so it never stops checking."
+      ]
+     }
+    },
+    {
+     "say": [
+      "Here the arrow goes back to the **input**, because the sensor must take a new reading. Going back to the question would check the old reading again."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Laps of a track",
+      "lines": [
+       "In a long race, runners go round the same track again and again.",
+       "Each time they pass the finish line, there is one question: are there any laps left?",
+       "If the answer is yes, they go round again. If the answer is no, they stop. Some loops stop like this. The street light loop never does."
+      ],
+      "match": [
+       [
+        "One lap",
+        "One time round the loop"
+       ],
+       [
+        "Are there any laps left?",
+        "The decision"
+       ],
+       [
+        "Running round to the line again",
+        "The arrow that goes back"
+       ]
+      ],
+      "breaks": "Runners get tired and slow down. A loop never gets tired. It asks its question every time.",
+      "heads": [
+       "Race",
+       "Loop"
+      ],
+      "img": {
+       "src": "t3-s7-running-track.jpg",
+       "alt": "A red running track with white lane lines that bend round to the right.",
+       "cap": "One bend of a running track. The track goes all the way round and joins up with itself.",
+       "credit": "Photo: The.mailman, CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:100_metres.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "chart",
+      "title": "Keep the fish warm",
+      "lead": "A fish tank has a heater. The heater must be on when the water is colder than 24 degrees. Two arrows are missing: one from each heater box.",
+      "goals": [
+       {
+        "t": "Join both arrows. Set the temperature to 23 and run the chart. The heater should be on.",
+        "vars": {
+         "temperature": 23,
+         "heater": "on"
+        }
+       },
+       {
+        "t": "Move the slider to 24. The heater should go off.",
+        "vars": {
+         "temperature": 24,
+         "heater": "off"
+        }
+       }
+      ],
+      "done": "Your loop reads the temperature each time. The heater is on when the water is colder than 24. It is off when it is not.",
+      "chart": {
+       "cols": 2,
+       "labels": [
+        "Yes",
+        "No"
+       ],
+       "nodes": [
+        {
+         "id": "a",
+         "c": 0,
+         "r": 0,
+         "shape": "start",
+         "text": "Start"
+        },
+        {
+         "id": "b",
+         "c": 0,
+         "r": 1,
+         "shape": "io",
+         "text": "Read temperature",
+         "op": [
+          "in",
+          "temperature"
+         ]
+        },
+        {
+         "id": "c",
+         "c": 0,
+         "r": 2,
+         "shape": "decision",
+         "text": "temperature < 24?",
+         "op": [
+          "if",
+          "temperature < 24"
+         ]
+        },
+        {
+         "id": "d",
+         "c": 1,
+         "r": 2,
+         "shape": "process",
+         "text": "Switch heater off",
+         "op": [
+          "set",
+          "heater",
+          "\"off\""
+         ]
+        },
+        {
+         "id": "e",
+         "c": 0,
+         "r": 3,
+         "shape": "process",
+         "text": "Switch heater on",
+         "op": [
+          "set",
+          "heater",
+          "\"on\""
+         ]
+        }
+       ],
+       "edges": [
+        {
+         "id": "1",
+         "from": "a",
+         "to": "b"
+        },
+        {
+         "id": "2",
+         "from": "b",
+         "to": "c"
+        },
+        {
+         "id": "3",
+         "from": "c",
+         "to": "e",
+         "label": "Yes"
+        },
+        {
+         "id": "4",
+         "from": "c",
+         "to": "d",
+         "label": "No"
+        },
+        {
+         "id": "5",
+         "from": "d",
+         "pickTo": 1
+        },
+        {
+         "id": "6",
+         "from": "e",
+         "pickTo": 1
+        }
+       ],
+       "joins": [
+        {
+         "id": "j",
+         "edge": "1",
+         "label": "the arrow under Start"
+        }
+       ],
+       "opts": [],
+       "hints": {
+        "5:a": "A loop goes back to the step it repeats. The water must be read again. Which shape reads it?",
+        "6:a": "A loop goes back to the step it repeats. The water must be read again. Which shape reads it?"
+       },
+       "run": {
+        "live": true,
+        "ask": [
+         {
+          "v": "temperature",
+          "start": 23,
+          "min": 18,
+          "max": 30
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "exam": {
+      "term": "A loop in a flowchart",
+      "say": "In a 2022 exam question, a flowchart took a new reading each time round. So its arrows went back to the input. There was 1 mark for each arrow that went back. There was 1 mark for writing No on the other arrow out of the diamond.",
+      "src": "2022 Q8(a) mark scheme"
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "In the street light flowchart, where does the arrow from Switch lamp on go?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Down to End"
+          ],
+          [
+           "B",
+           "Back up to the input"
+          ],
+          [
+           "C",
+           "Across to Switch lamp off"
+          ],
+          [
+           "D",
+           "It stops there"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "The arrow goes back to the input, so the light level is read again.",
+        "fig": "streetlight"
+       },
+       {
+        "form": "tf",
+        "stem": "Pick TRUE or FALSE for each statement about loops.",
+        "surface": {
+         "kind": "tf",
+         "rows": [
+          "A loop repeats some of the steps.",
+          "In a flowchart, a loop is an arrow going back to an earlier step.",
+          "A flowchart with a loop can never have an End."
+         ],
+         "vals": [
+          "TRUE",
+          "FALSE"
+         ]
+        },
+        "key": {
+         "answer": [
+          "TRUE",
+          "TRUE",
+          "FALSE"
+         ]
+        },
+        "why": "A loop repeats steps. A chart can leave a loop by one arrow and go to End. The race does this when no laps are left."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Counting loops: add up a list and find the average",
+   "goal": "I can complete a flowchart that adds up a list and finds the average.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "listboxes",
+      "title": "A list with numbered boxes",
+      "lead": "Press Next. One name can hold a whole list of values.",
+      "steps": [
+       "scores is a list of four numbers: 6, 8, 7 and 9.",
+       "Each box has a number called its index. The first index is 0, not 1.",
+       "scores[0] means the number in box 0. So scores[0] is 6.",
+       "counter is a variable. If counter holds 2, then scores[counter] means scores[2]. That is 7."
+      ]
+     }
+    },
+    {
+     "anim": {
+      "scene": "average",
+      "title": "Add up four scores",
+      "lead": "Press Next. A [[counter|1]] is a variable that counts how many times the loop has gone round.",
+      "steps": [
+       "To find an average, add the numbers, then divide by how many there are. total will hold the sum so far. First set total and counter to 0.",
+       "counter picks the box. The last box is 3, so the question is: counter < 4? At 4 the loop stops.",
+       "If Yes, add scores[counter] to total. Then add 1 to counter for the next box. The scores are already in the list, so the arrow goes back to the question.",
+       "If No, every score has been added. There are 4 scores, so divide total by 4. Then output the average.",
+       "Now run it. total holds 0 and counter holds 0.",
+       "Is 0 < 4? Yes. Add scores[0]: total = 0 + 6 = 6. Then counter goes up to 1.",
+       "Is 1 < 4? Yes. Add scores[1]: total = 6 + 8 = 14. Then counter goes up to 2.",
+       "Is 2 < 4? Yes. Add scores[2]: total = 14 + 7 = 21. Then counter goes up to 3.",
+       "Is 3 < 4? Yes. Add scores[3]: total = 21 + 9 = 30. Then counter goes up to 4.",
+       "Is 4 < 4? No, 4 is not smaller than 4. So the loop ends. average = 30 / 4 = 7.5.",
+       "OUTPUT average. The screen shows 7.5."
+      ]
+     }
+    },
+    {
+     "picture": {
+      "title": "A supermarket till",
+      "lines": [
+       "A till adds up a basket of shopping in the same way.",
+       "Each beep adds one price to the total. It also adds 1 to the number of items.",
+       "When every item has gone through, the till shows the total."
+      ],
+      "match": [
+       [
+        "One beep",
+        "One time round the loop"
+       ],
+       [
+        "The money so far",
+        "total"
+       ],
+       [
+        "The number of items so far",
+        "counter"
+       ]
+      ],
+      "breaks": "The person at the till can see when the basket is empty. A flowchart cannot see. It has to ask a question, such as counter < 4?",
+      "heads": [
+       "Till",
+       "Flowchart"
+      ],
+      "img": {
+       "src": "t3-s8-till.jpg",
+       "alt": "A supermarket checkout with a screen, a scanner and shelves of shopping behind it.",
+       "cap": "A supermarket checkout. The till adds up the prices as each item is scanned.",
+       "credit": "Photo: Master.styles, CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Cash_boxes.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "chart",
+      "title": "Rain on five school days",
+      "lead": "The list called rain holds the rain for five days. In millimetres it is 3, 0, 5, 2 and 5. Finish the flowchart so it outputs the average.",
+      "goals": [
+       {
+        "t": "The five numbers add up to 15, and 15 / 5 = 3. Make your chart output 3.",
+        "out": "3"
+       }
+      ],
+      "done": "The loop went round five times, once for each number. When the loop ended, the chart worked out the average.",
+      "chart": {
+       "cols": 2,
+       "labels": [
+        "Yes",
+        "No"
+       ],
+       "nodes": [
+        {
+         "id": "a",
+         "c": 0,
+         "r": 0,
+         "shape": "start",
+         "text": "Start"
+        },
+        {
+         "id": "b",
+         "c": 0,
+         "r": 1,
+         "shape": "process",
+         "blank": 1
+        },
+        {
+         "id": "c",
+         "c": 0,
+         "r": 2,
+         "shape": "decision",
+         "blank": 1
+        },
+        {
+         "id": "d",
+         "c": 0,
+         "r": 3,
+         "shape": "process",
+         "blank": 1
+        },
+        {
+         "id": "e",
+         "c": 0,
+         "r": 4,
+         "shape": "process",
+         "blank": 1
+        },
+        {
+         "id": "f",
+         "c": 1,
+         "r": 2,
+         "shape": "process",
+         "blank": 1
+        },
+        {
+         "id": "g",
+         "c": 1,
+         "r": 3,
+         "shape": "io",
+         "text": "OUTPUT average",
+         "op": [
+          "out",
+          "average"
+         ]
+        },
+        {
+         "id": "h",
+         "c": 1,
+         "r": 4,
+         "shape": "start",
+         "text": "End"
+        }
+       ],
+       "edges": [
+        {
+         "id": "1",
+         "from": "a",
+         "to": "b"
+        },
+        {
+         "id": "2",
+         "from": "b",
+         "to": "c"
+        },
+        {
+         "id": "3",
+         "from": "c",
+         "to": "d",
+         "label": "Yes"
+        },
+        {
+         "id": "4",
+         "from": "d",
+         "to": "e"
+        },
+        {
+         "id": "5",
+         "from": "e",
+         "to": "c"
+        },
+        {
+         "id": "6",
+         "from": "c",
+         "to": "f",
+         "label": "No"
+        },
+        {
+         "id": "7",
+         "from": "f",
+         "to": "g"
+        },
+        {
+         "id": "8",
+         "from": "g",
+         "to": "h"
+        }
+       ],
+       "opts": [
+        {
+         "id": "ini",
+         "t": "total = 0, counter = 0",
+         "op": [
+          "set",
+          "total",
+          "0",
+          "counter",
+          "0"
+         ]
+        },
+        {
+         "id": "l5",
+         "t": "counter < 5?",
+         "op": [
+          "if",
+          "counter < 5"
+         ]
+        },
+        {
+         "id": "l4",
+         "t": "counter < 4?",
+         "op": [
+          "if",
+          "counter < 4"
+         ]
+        },
+        {
+         "id": "g5",
+         "t": "counter > 5?",
+         "op": [
+          "if",
+          "counter > 5"
+         ]
+        },
+        {
+         "id": "add",
+         "t": "total = total + rain[counter]",
+         "op": [
+          "set",
+          "total",
+          "total + rain[counter]"
+         ]
+        },
+        {
+         "id": "inc",
+         "t": "counter = counter + 1",
+         "op": [
+          "set",
+          "counter",
+          "counter + 1"
+         ]
+        },
+        {
+         "id": "avg",
+         "t": "average = total / 5",
+         "op": [
+          "set",
+          "average",
+          "total / 5"
+         ]
+        },
+        {
+         "id": "av2",
+         "t": "average = counter / 5",
+         "op": [
+          "set",
+          "average",
+          "counter / 5"
+         ]
+        }
+       ],
+       "hints": {
+        "b:w": "Give total and counter their first values here.",
+        "c:w": "There are five numbers. Which question lets the loop go round five times?",
+        "d:w": "First add the next number, rain[counter], to total. The counter goes up after that.",
+        "e:w": "This day's rain is now in total. Next, add 1 to counter, so the next time round uses the next box.",
+        "f:w": "The loop is finished. Average means the total divided by how many numbers there are."
+       },
+       "run": {
+        "vars": {
+         "rain": [
+          3,
+          0,
+          5,
+          2,
+          5
+         ]
+        },
+        "cap": 60
+       }
+      }
+     }
+    },
+    {
+     "exam": {
+      "term": "A flowchart that finds an average",
+      "say": "Each of these can earn a mark. Name the variables, which is called declaring them. Give them their first values. Check the counter in a diamond. Loop back, with Yes and No on the arrows. Add each number to a running total. Add 1 to the counter. Work out the average. Output it in an input/output box. Use the Start and End symbols.",
+      "src": "2021 Q4(c) mark scheme"
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "total holds 14 and counter holds 2. The next score is 7. What do they hold after one more time round?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "total 21, counter 3"
+          ],
+          [
+           "B",
+           "total 21, counter 2"
+          ],
+          [
+           "C",
+           "total 7, counter 3"
+          ],
+          [
+           "D",
+           "total 16, counter 9"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 0
+        },
+        "why": "14 + 7 = 21, and counter goes up by 1 from 2 to 3."
+       },
+       {
+        "form": "mcq",
+        "stem": "A list holds 10 test scores, and counter begins at 0. Which question lets the loop go round 10 times?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "counter > 10?"
+          ],
+          [
+           "B",
+           "counter < 9?"
+          ],
+          [
+           "C",
+           "counter < 10?"
+          ],
+          [
+           "D",
+           "counter = 10?"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "counter goes 0, 1, 2 and so on up to 9. That is 10 times, then 10 < 10 is false."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Pseudo-code: the plan in words",
+   "goal": "I can put pseudo-code in the right order and say what pseudo-code is.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "pseudo",
+      "title": "From shapes to lines",
+      "lead": "Press Next. The same plan can be written in English-like lines called [[pseudo-code|1]].",
+      "steps": [
+       "This is the theme park ride again: 140 centimetres or more to go on.",
+       "The Start symbol becomes the line START.",
+       "The input symbol becomes INPUT height.",
+       "The diamond becomes a line with IF and THEN.",
+       "The Yes path goes under IF. It is moved to the right to show it belongs to the IF.",
+       "The No path goes under ELSE. It runs only when the answer is No.",
+       "END IF shows where the IF finishes. The End symbol becomes STOP."
+      ]
+     }
+    },
+    {
+     "say": [
+      "Words like INPUT, OUTPUT, IF and ELSE are called keywords. Programming languages, such as C#, use words like these too.",
+      "Pseudo-code is **language independent**. It does not belong to one programming language, so any programmer can use it."
+     ]
+    },
+    {
+     "picture": {
+      "title": "A recipe",
+      "lines": [
+       "A recipe uses short lines in plain words. Weigh the potatoes. Peel and cut them. Put them in a pot.",
+       "It does not name a make of cooker, so you can follow it on different ones.",
+       "Pseudo-code is like that. Any programmer can read it and turn it into the programming language they use."
+      ],
+      "match": [
+       [
+        "Short lines in order",
+        "Instructions, one step at a time"
+       ],
+       [
+        "A cook can use it with their own cooker",
+        "It can be turned into any programming language"
+       ],
+       [
+        "The food you make",
+        "The finished program"
+       ]
+      ],
+      "breaks": "A person can follow a recipe as it is. A computer cannot run pseudo-code until someone writes it in a programming language.",
+      "heads": [
+       "Recipe",
+       "Pseudo-code"
+      ],
+      "img": {
+       "src": "t3-s9-recipe-steps.jpg",
+       "alt": "Three photos in a row. Potatoes with their skins on a scale. Peeled and cut potatoes on a scale. Cut potatoes in a pot.",
+       "cap": "Left: weigh the potatoes. Middle: peel and cut them. Right: put them in a pot.",
+       "credit": "Photos: Pbuddenberg, CC0, three photos joined",
+       "page": "https://commons.wikimedia.org/wiki/File:AlooPalakRecipeStep01.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "order",
+      "title": "Cinema tickets in pseudo-code",
+      "lead": "Under 12s pay £5. Everyone else pays £8. Build the pseudo-code one line at a time.",
+      "job": "Click the line that comes next. You can check when every line is placed.",
+      "lines": [
+       [
+        "START",
+        0,
+        "Every plan needs a line to begin it."
+       ],
+       [
+        "INPUT age",
+        0,
+        "The program must know the age before it asks a question."
+       ],
+       [
+        "IF age < 12 THEN",
+        0,
+        "Now ask the question about the age."
+       ],
+       [
+        "OUTPUT \"Pay £5\"",
+        1,
+        "This happens when the age is under 12."
+       ],
+       [
+        "ELSE",
+        0,
+        "This keyword begins the part for everyone else."
+       ],
+       [
+        "OUTPUT \"Pay £8\"",
+        1,
+        "This is the price for everyone else."
+       ],
+       [
+        "END IF",
+        0,
+        "This shows where the IF finishes."
+       ],
+       [
+        "STOP",
+        0,
+        "This is the last line of the plan."
+       ]
+      ],
+      "done": "That is the whole plan in pseudo-code. The £5 line belongs to IF. The £8 line belongs to ELSE."
+     }
+    },
+    {
+     "exam": {
+      "term": "Pseudo-code",
+      "say": "Pseudo-code is a set of language independent, English-like instructions which represent a solution step by step. It uses keywords and control structures in a similar way to a programming language. Control structures are parts such as IF and ELSE that choose which lines run. It is not a graphical representation, which means a drawing. It is not source code, which means the real program.",
+      "src": "2024 Q7(b) and 2026 Q8(b) mark schemes"
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "tf",
+        "stem": "Pick TRUE or FALSE for each statement about pseudo-code.",
+        "surface": {
+         "kind": "tf",
+         "rows": [
+          "A computer can run pseudo-code just as it is.",
+          "Pseudo-code is written in English-like instructions.",
+          "Pseudo-code can only be turned into C#.",
+          "Pseudo-code can use keywords such as IF and ELSE."
+         ],
+         "vals": [
+          "TRUE",
+          "FALSE"
+         ]
+        },
+        "key": {
+         "answer": [
+          "FALSE",
+          "TRUE",
+          "FALSE",
+          "TRUE"
+         ]
+        },
+        "why": "Pseudo-code is a plan for people to read. It can be turned into any programming language."
+       },
+       {
+        "form": "mcq",
+        "stem": "Which line comes after ELSE when under 12s pay £5 and everyone else pays £8?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "INPUT age"
+          ],
+          [
+           "B",
+           "OUTPUT \"Pay £5\""
+          ],
+          [
+           "C",
+           "OUTPUT \"Pay £8\""
+          ],
+          [
+           "D",
+           "START"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "ELSE is for everyone who is not under 12. They pay £8."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Dry runs: be the computer, on paper",
+   "goal": "I can dry run a program with a trace table and say why programmers do it.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "dryrun",
+      "title": "How much is this worker paid?",
+      "lead": "Press Next. Going through a program on paper, one line at a time, is a [[dry run|1]].",
+      "steps": [
+       "This program works out a worker's pay. Every line has a number.",
+       "Draw a table with a column for the line number, each variable and the output. This is a **trace table**.",
+       "Line 1. The worker did 9 hours, so Hours holds 9. A dash means nothing is there yet.",
+       "Line 2. Pay = 9 * 10 = 90.",
+       "Line 3. Is 9 > 8? Yes, so line 4 will run. No variable changes on this line.",
+       "Line 4. Pay = 90 + 20 = 110. Every line that runs gets its own row.",
+       "Line 5 only marks the end of the IF. Nothing changes.",
+       "Line 6 outputs Pay, so write 110 under Output."
+      ]
+     }
+    },
+    {
+     "say": [
+      "A dry run finds mistakes. The program gives an extra £20 for more than 8 hours. Now suppose the rule is 8 hours or more.",
+      "Dry run it with 8. Is 8 > 8? No, so the extra £20 is missed. Pay is 80, but it should be 100. Line 3 should use >= instead."
+     ]
+    },
+    {
+     "picture": {
+      "title": "A fire drill",
+      "lines": [
+       "A fire drill is a practice with no real fire. Everyone walks out of the building.",
+       "If a door is locked, the school finds out safely and gets it fixed.",
+       "A dry run is a practice for a program. The programmer goes through each line on paper to find mistakes. A mistake in the logic means the program runs but gives a wrong answer."
+      ],
+      "match": [
+       [
+        "The way out of the building",
+        "The lines of the program, in order"
+       ],
+       [
+        "Walking it with no fire",
+        "Working on paper"
+       ],
+       [
+        "Finding a locked door",
+        "Finding an error in the logic"
+       ]
+      ],
+      "breaks": "People in a drill can walk round a problem. In a dry run you do exactly what each line says.",
+      "heads": [
+       "Fire drill",
+       "Dry run"
+      ],
+      "img": {
+       "src": "t3-s10-assembly-point.jpg",
+       "alt": "A green sign on a brick wall. Four arrows point to a group of people. It says Assembly point.",
+       "cap": "An assembly point sign. In a fire drill, everyone walks out and meets here.",
+       "credit": "Photo: Peter O'Connor, CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Assembly_point_(3542735901).jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "dry",
+      "title": "Be the computer",
+      "lead": "Tickets for a school play cost £5 each. Buy 4 or more and you get £3 off the total. The user inputs 4. Work through each line.",
+      "lines": [
+       "INPUT tickets",
+       "cost = tickets * 5",
+       "IF tickets >= 4 THEN",
+       "    cost = cost - 3",
+       "END IF",
+       "OUTPUT cost"
+      ],
+      "heads": [
+       "Line",
+       "tickets",
+       "cost",
+       "Output"
+      ],
+      "steps": [
+       {
+        "on": 1,
+        "q": "Line 1. The user inputs 4. What does tickets hold?",
+        "opts": [
+         "4",
+         "5",
+         "20"
+        ],
+        "a": 0,
+        "why": "tickets holds 4.",
+        "hint": "INPUT puts what the user typed into tickets.",
+        "row": [
+         "1",
+         "4",
+         "–",
+         "–"
+        ],
+        "hot": 1
+       },
+       {
+        "on": 2,
+        "q": "Line 2. What does cost hold now?",
+        "opts": [
+         "9",
+         "20",
+         "45"
+        ],
+        "a": 1,
+        "why": "4 * 5 = 20.",
+        "hint": "Multiply tickets by 5.",
+        "row": [
+         "2",
+         "4",
+         "20",
+         "–"
+        ],
+        "hot": 2
+       },
+       {
+        "on": 3,
+        "q": "Line 3. Is tickets >= 4?",
+        "opts": [
+         "Yes, so do line 4",
+         "No, so skip line 4"
+        ],
+        "a": 0,
+        "why": "4 is equal to 4, and >= includes equal.",
+        "hint": "The sign >= means is bigger than or equal to.",
+        "row": [
+         "3",
+         "4",
+         "20",
+         "–"
+        ]
+       },
+       {
+        "on": 4,
+        "q": "Line 4. What does cost hold now?",
+        "opts": [
+         "3",
+         "17",
+         "23"
+        ],
+        "a": 1,
+        "why": "20 − 3 = 17.",
+        "hint": "Take 3 away from the cost in the table.",
+        "row": [
+         "4",
+         "4",
+         "17",
+         "–"
+        ],
+        "hot": 2
+       },
+       {
+        "on": 5,
+        "q": "Line 5. What does END IF change?",
+        "opts": [
+         "cost goes back to 20",
+         "Nothing changes",
+         "tickets goes up by 1"
+        ],
+        "a": 1,
+        "why": "END IF only shows where the IF finishes.",
+        "hint": "There is no calculation on this line.",
+        "row": [
+         "5",
+         "4",
+         "17",
+         "–"
+        ]
+       },
+       {
+        "on": 6,
+        "q": "Line 6. What appears on the screen?",
+        "opts": [
+         "cost",
+         "20",
+         "17"
+        ],
+        "a": 2,
+        "why": "OUTPUT cost shows the value that cost holds.",
+        "hint": "Look at the last value in the cost column.",
+        "row": [
+         "6",
+         "4",
+         "17",
+         "17"
+        ],
+        "hot": 3
+       }
+      ],
+      "done": "You dry ran the whole program. Four tickets cost £17."
+     }
+    },
+    {
+     "anim": {
+      "scene": "andor",
+      "title": "An IF inside an ELSE",
+      "lead": "Press Next. There is a second IF inside the ELSE. X is 2, Y is 3 and Z is 4.",
+      "steps": [
+       "X, Y and Z never change, so follow this one without a table. Begin at line 1.",
+       "Line 1 has AND, so both parts must be true. X > 5 is false.",
+       "So the question on line 1 is false. Skip line 2 and go to ELSE.",
+       "Line 4 has OR, so one true part is enough. X = 2 asks if X is equal to 2. It is.",
+       "Line 5 runs. X + Y = 2 + 3 = 5, so the output is 5.",
+       "Line 4 was true, so the ELSE under it is skipped. Z is never output. The output is 5."
+      ]
+     }
+    },
+    {
+     "exam": {
+      "term": "Dry run",
+      "say": "**What it is:** a manual, paper-based run through a solution, showing the results in a table. Manual means done by hand. The solution is the program or algorithm you are testing. **What it does:** it highlights errors in the logic, because the value of each variable is checked line by line. **To create one:** draw a trace table and choose sample values, which are numbers to test with. Go through the program line by line and write the results in the table. Each line that runs gets its own row. A skipped line has no row.",
+      "src": "2022 Q8(b) and 2025 Q5(a) mark schemes"
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "Dry run this program with Hours = 6. What is the output?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "80"
+          ],
+          [
+           "B",
+           "60"
+          ],
+          [
+           "C",
+           "20"
+          ],
+          [
+           "D",
+           "6"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "6 * 10 = 60. 6 > 8 is false, so line 4 is skipped and Pay stays at 60.",
+        "prog": [
+         "INPUT Hours",
+         "Pay = Hours * 10",
+         "IF Hours > 8 THEN",
+         "    Pay = Pay + 20",
+         "END IF",
+         "OUTPUT Pay"
+        ]
+       },
+       {
+        "form": "mcq",
+        "stem": "Dry run this program with X = 7 and Y = 6. What is the output?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "7"
+          ],
+          [
+           "B",
+           "6"
+          ],
+          [
+           "C",
+           "13"
+          ],
+          [
+           "D",
+           "1"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "7 > 5 is true but 6 < 4 is false. AND needs both, so ELSE runs. It outputs Y, which is 6.",
+        "prog": [
+         "IF X > 5 AND Y < 4 THEN",
+         "    OUTPUT X",
+         "ELSE",
+         "    OUTPUT Y",
+         "END IF"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Dry run a loop",
+   "goal": "I can dry run a loop and say what a variable holds when the loop ends.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "dryloop",
+      "title": "Round and round",
+      "lead": "Press Next. A WHILE loop repeats its lines while the question on the WHILE line is true.",
+      "steps": [
+       "Lines 3 to 6 are inside the loop. END WHILE sends you back up to line 2.",
+       "Line 1 gives A and B their first values.",
+       "Line 2 asks the question that controls the loop. One time through the loop is a round.",
+       "Line 3 asks another question. The answer is false, so A is not output this time.",
+       "Line 4 was skipped, so it has no row. Line 6 adds 3 to A, so A is now 4.",
+       "Round 2 begins. Both questions are true with A as 4.",
+       "Line 4 runs this time, so 4 goes in the Output column.",
+       "Line 6 adds 3 again, so A changes from 4 to 7.",
+       "Round 3 works in the same way. It outputs 7, and A changes to 10.",
+       "Line 2 is checked once more. A is not smaller than B now, so the loop is over."
+      ]
+     }
+    },
+    {
+     "say": [
+      "A keeps its last value when the loop ends. The last output was 7, but A went on to 10.",
+      "The table above folds up each finished round to save space. In an exam, keep every row."
+     ]
+    },
+    {
+     "play": {
+      "kind": "dry",
+      "title": "Your turn to go round",
+      "lead": "Work through this loop. The table grows as you go.",
+      "lines": [
+       "N = 2, LAST = 8",
+       "WHILE (N < LAST)",
+       "    IF (N * 2 > 7) THEN",
+       "        OUTPUT N",
+       "    END IF",
+       "    N = N + 2",
+       "END WHILE"
+      ],
+      "heads": [
+       "Line",
+       "N",
+       "LAST",
+       "Output"
+      ],
+      "steps": [
+       {
+        "on": 2,
+        "q": "N holds 2 and LAST holds 8. Is N < LAST?",
+        "opts": [
+         "Yes, go into the loop",
+         "No, the loop is over"
+        ],
+        "a": 0,
+        "why": "2 is smaller than 8.",
+        "hint": "Put the numbers in: is 2 smaller than 8?",
+        "row": [
+         [
+          "1",
+          "2",
+          "8",
+          "–"
+         ],
+         [
+          "2",
+          "2",
+          "8",
+          "–"
+         ]
+        ]
+       },
+       {
+        "on": 3,
+        "q": "Line 3. Is N * 2 > 7?",
+        "opts": [
+         "Yes, so output N",
+         "No, so skip line 4"
+        ],
+        "a": 1,
+        "why": "2 * 2 = 4, and 4 is not bigger than 7.",
+        "hint": "Work out 2 * 2 first.",
+        "row": [
+         [
+          "3",
+          "2",
+          "8",
+          "–"
+         ],
+         [
+          "5",
+          "2",
+          "8",
+          "–"
+         ]
+        ]
+       },
+       {
+        "on": 6,
+        "q": "Line 6. What does N hold now?",
+        "opts": [
+         "2",
+         "4",
+         "6"
+        ],
+        "a": 1,
+        "why": "2 + 2 = 4.",
+        "hint": "Add 2 to the value N holds.",
+        "row": [
+         [
+          "6",
+          "4",
+          "8",
+          "–"
+         ],
+         [
+          "7",
+          "4",
+          "8",
+          "–"
+         ]
+        ],
+        "hot": 1
+       },
+       {
+        "on": [
+         2,
+         3
+        ],
+        "q": "Back at line 2, N holds 4. What happens this time?",
+        "opts": [
+         "The loop ends",
+         "Go in, but skip line 4",
+         "Go in, and do line 4"
+        ],
+        "a": 2,
+        "why": "4 < 8 is true, and 4 * 2 = 8 is bigger than 7.",
+        "hint": "Check line 2 first, then work out 4 * 2 for line 3.",
+        "row": [
+         [
+          "2",
+          "4",
+          "8",
+          "–"
+         ],
+         [
+          "3",
+          "4",
+          "8",
+          "–"
+         ]
+        ]
+       },
+       {
+        "on": 4,
+        "q": "Line 4. What is output?",
+        "opts": [
+         "4",
+         "8",
+         "N"
+        ],
+        "a": 0,
+        "why": "OUTPUT N shows the value N holds, which is 4.",
+        "hint": "Look at the N column.",
+        "row": [
+         [
+          "4",
+          "4",
+          "8",
+          "4"
+         ],
+         [
+          "5",
+          "4",
+          "8",
+          "–"
+         ]
+        ],
+        "hot": 3
+       },
+       {
+        "on": 6,
+        "q": "Line 6. What does N hold now?",
+        "opts": [
+         "4",
+         "6",
+         "8"
+        ],
+        "a": 1,
+        "why": "4 + 2 = 6.",
+        "hint": "Add 2 to the value N holds.",
+        "row": [
+         [
+          "6",
+          "6",
+          "8",
+          "–"
+         ],
+         [
+          "7",
+          "6",
+          "8",
+          "–"
+         ]
+        ],
+        "hot": 1
+       },
+       {
+        "on": [
+         2,
+         3,
+         4
+        ],
+        "q": "N holds 6. What is output in this round?",
+        "opts": [
+         "Nothing",
+         "12",
+         "6"
+        ],
+        "a": 2,
+        "why": "6 < 8 is true, and 6 * 2 = 12 is bigger than 7. So 6 is output.",
+        "hint": "Check line 2, then line 3. If both are true, line 4 outputs N.",
+        "row": [
+         [
+          "2",
+          "6",
+          "8",
+          "–"
+         ],
+         [
+          "3",
+          "6",
+          "8",
+          "–"
+         ],
+         [
+          "4",
+          "6",
+          "8",
+          "6"
+         ],
+         [
+          "5",
+          "6",
+          "8",
+          "–"
+         ]
+        ],
+        "hot": 3
+       },
+       {
+        "on": 6,
+        "q": "Line 6. What does N hold now?",
+        "opts": [
+         "6",
+         "8",
+         "10"
+        ],
+        "a": 1,
+        "why": "6 + 2 = 8.",
+        "hint": "Add 2 to the value N holds.",
+        "row": [
+         [
+          "6",
+          "8",
+          "8",
+          "–"
+         ],
+         [
+          "7",
+          "8",
+          "8",
+          "–"
+         ]
+        ],
+        "hot": 1
+       },
+       {
+        "on": 2,
+        "q": "N holds 8 and LAST holds 8. Is N < LAST?",
+        "opts": [
+         "Yes, go round again",
+         "No, the loop is over"
+        ],
+        "a": 1,
+        "why": "8 is equal to 8, not smaller. So the loop ends.",
+        "hint": "Is 8 smaller than 8?",
+        "row": [
+         [
+          "2",
+          "8",
+          "8",
+          "–"
+         ]
+        ]
+       }
+      ],
+      "done": "The loop output 4 and 6, and N holds 8 at the end."
+     }
+    },
+    {
+     "exam": {
+      "term": "Trace table for a loop",
+      "say": "Each line that runs gets its own row. A skipped line has no row, and a line in a loop gets a new row each time it runs. On each row, write the value every variable holds after that line. Write in the Output column only on the row for an output line. When the loop ends, its question is false. For example, A holds 10, and 10 < 10 is false.",
+      "src": "2022 Q8(b) and 2025 Q5 mark schemes"
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "Dry run this loop. What does K hold when the loop ends?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "16"
+          ],
+          [
+           "B",
+           "20"
+          ],
+          [
+           "C",
+           "32"
+          ],
+          [
+           "D",
+           "8"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "K goes 4, 8, 16, 32. 16 < 20 is true, so the loop goes round once more. Then 32 < 20 is false.",
+        "prog": [
+         "K = 4",
+         "WHILE (K < 20)",
+         "    K = K * 2",
+         "END WHILE"
+        ]
+       },
+       {
+        "form": "mcq",
+        "stem": "How many times does the same loop go round?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "2"
+          ],
+          [
+           "B",
+           "3"
+          ],
+          [
+           "C",
+           "4"
+          ],
+          [
+           "D",
+           "5"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "It goes round when K is 4, 8 and 16. That is three times.",
+        "prog": [
+         "K = 4",
+         "WHILE (K < 20)",
+         "    K = K * 2",
+         "END WHILE"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Data, screens and making a design better",
+   "goal": "I can list the data a program needs, judge its screen and say what refining means.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "datatable",
+      "title": "What data does it need?",
+      "lead": "Press Next. [[Data requirements|1]] are all the data a program uses. That includes data typed in, information shown and values stored on the way.",
+      "steps": [
+       "A kennels looks after pets while their owners are away. Each box on its booking form is one piece of data.",
+       "A data type is the kind of data, such as text or a whole number. The pet's name is text, so its data type is String. Rex is sample valid data, an example that is allowed.",
+       "The number of nights is a whole number, so its data type is Integer.",
+       "The cost is a number with a decimal point, so its data type is Real. A Real holds only the number, so leave out the pound sign.",
+       "Daily walk is yes or no, so its data type is Boolean. The value is True or False.",
+       "The total cost is not typed in. The program works it out, stores it and shows it. So it goes in the table too.",
+       "This is a data requirements table. The last column says what each data item is for."
+      ]
+     }
+    },
+    {
+     "picture": {
+      "title": "A ticket machine",
+      "lines": [
+       "The [[user interface|1]] is any part of a system that the user can interact with. It is the part you see and use. On this machine it is the screen, the buttons and the slots.",
+       "Good labels, clear buttons and helpful messages let someone use it without being shown how.",
+       "Designers sketch the screens first and show them to the user. The user can spot problems early. Changing a sketch is quick."
+      ],
+      "match": [
+       [
+        "The screen, buttons and slots",
+        "The user interface"
+       ],
+       [
+        "The word COINS on the green panel",
+        "A clear label"
+       ],
+       [
+        "The ticket you choose",
+        "Data going in"
+       ],
+       [
+        "The price it shows you",
+        "Information coming out"
+       ]
+      ],
+      "breaks": "A machine's buttons and slots are hard to move. A program's screen is easy to change.",
+      "heads": [
+       "On the machine",
+       "What it is called"
+      ],
+      "img": {
+       "src": "t3-s12-ticket-machine.jpg",
+       "alt": "The front of a ticket machine. A green panel says coins and bills. A blue panel says card. A yellow panel says metro card and single ride.",
+       "cap": "A ticket machine from the New York underground. Green takes cash and blue takes bank cards. Yellow gives out the travel card or ticket.",
+       "credit": "Photo: Alistair McMillan, CC BY-SA 2.0, cropped",
+       "page": "https://commons.wikimedia.org/wiki/File:MetrocardMVM_2.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "fix",
+      "title": "Make this screen easier to use",
+      "lead": "This is the first design for a bus ticket app. Click a part of the screen that would cause trouble.",
+      "items": [
+       {
+        "k": "head",
+        "bad": "TKT SYS 2",
+        "good": "Buy a bus ticket",
+        "user": "User: now I know what this screen is for.",
+        "hint": "Look at the title. Would a new user know what this screen does?"
+       },
+       {
+        "k": "text",
+        "cls": "tiny",
+        "bad": "Choose where you are going, then press Pay.",
+        "good": "Choose where you are going, then press Pay.",
+        "user": "User: now I can read it.",
+        "hint": "One line of writing is far too small."
+       },
+       {
+        "k": "field",
+        "bad": "Going to",
+        "good": "Going to",
+        "ok": "This box is fine. Its label says what goes here."
+       },
+       {
+        "k": "msg",
+        "bad": "ERROR 4041",
+        "good": "That stop is not on the list. Check the spelling and try again.",
+        "user": "User: now I know what went wrong and what to do.",
+        "hint": "Read the message. Does it help the user fix the mistake?"
+       },
+       {
+        "k": "btn",
+        "cls": "faint",
+        "bad": "Pay",
+        "good": "Pay",
+        "user": "User: now I can see the Pay button.",
+        "hint": "The word on one button is so pale that it is easy to miss."
+       },
+       {
+        "k": "btn",
+        "bad": "Go back",
+        "good": "Go back",
+        "ok": "This button is fine. It lets the user change their mind."
+       }
+      ],
+      "done": "Four changes, and the screen is easy to use. You reviewed a design and changed it. That is called refining."
+     }
+    },
+    {
+     "anim": {
+      "scene": "refine",
+      "title": "The first design is rarely the best",
+      "lead": "Press Next. Checking a design and making it better is called [[refining|1]].",
+      "steps": [
+       "This is design 1 of another kennels screen. The user types the date, then pays.",
+       "A user tries it and finds a problem. The form accepted a date that does not exist.",
+       "In design 2 the user picks from a calendar. Now they cannot choose a date that does not exist.",
+       "The user tries design 2 and finds another problem. There is no chance to check before paying.",
+       "Design 3 adds a screen to check the booking. Each change fixes a problem the user had."
+      ]
+     }
+    },
+    {
+     "say": [
+      "**Refining** means reviewing a design and changing it until it meets the user's needs.",
+      "Start before the code is written. A sketch takes minutes to change, but finished code takes far longer."
+     ]
+    },
+    {
+     "exam": {
+      "term": "A data requirements table",
+      "say": "For each data item, give a name, a data type, a sample value and what it is for. Pick a data type that fits, and a sample value that follows the rules in the question. A whole number is Integer. An amount of money is Real, such as 12.50. Text is String. True or False is Boolean. If the question gives a limit, your sample value must stay inside it. For 1 to 14 nights, write 4, not 20.",
+      "src": "2019 Q9(a)(ii) mark scheme"
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "match",
+        "stem": "Match each data item for a cinema program to its data type.",
+        "surface": {
+         "kind": "match",
+         "left": [
+          "filmTitle, such as Moana",
+          "seatsLeft, such as 48",
+          "ticketPrice, such as 7.50",
+          "isSoldOut, such as False"
+         ],
+         "right": [
+          "Real",
+          "Boolean",
+          "String",
+          "Integer"
+         ],
+         "heads": [
+          "Data item",
+          "Data type"
+         ]
+        },
+        "key": {
+         "answer": [
+          2,
+          3,
+          0,
+          1
+         ]
+        },
+        "why": "Text is String. A whole number is Integer. A price is Real. True or false is Boolean."
+       },
+       {
+        "form": "mcq",
+        "stem": "A programmer shows a sketch of the screen to the user. The user says the buttons are too small, so the programmer changes them. What is this called?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Decomposition"
+          ],
+          [
+           "B",
+           "Refining the design"
+          ],
+          [
+           "C",
+           "A dry run"
+          ],
+          [
+           "D",
+           "Abstraction"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "Refining means reviewing a design and changing it to meet the user's needs."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

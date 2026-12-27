@@ -21,3 +21,5 @@
   --chat-me:#EDE7FA;--chat-them:#FFFFFF;--chip:#F5F1FC;--step-on:#1C1A2E;
   --sc-card:#FFFDF5;--sc-card-edge:#E6D8A8;--sc-pop:#2B2742;--sc-hl:rgba(255,197,61,.10);
   --th-1:#0B7A6C;--th-2:#3B4FD8;--th-3:#8E2F8A;--th-4:#B4500F;--th-5:#C0263B;--th-6:#2F7D32;--th-7:#4A6072;--hl-edge:#A86E00;}
+/* the four flowchart symbols (Unit 4 Topic 3): one colour each, the same on every screen */
+:root{--ch-start:#E6F6EA;--ch-start-l:#1B7F3B;--ch-io:#E4F0FB;--ch-io-l:#1D5F99;--ch-pro:#FFF3D1;--ch-pro-l:#8A5A00;--ch-dec:#F8E6F7;--ch-dec-l:#8E2F8A;--ch-glow:rgba(255,197,61,.55)}
