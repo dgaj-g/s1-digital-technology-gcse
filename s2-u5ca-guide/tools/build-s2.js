@@ -212,6 +212,12 @@ staff = swap('staff.js', staff, "dr.querySelector('[data-close]').addEventListen
     if (rm) twoPress(rm, T('staff.removeConfirm', { name: pu.n || pu.email }), (reset) => call({ op: 'removePupil', name: CLS, pupil: email }).then(() => { dr.remove(); paint(); }, (e) => { reset(); fail(e); }));
     call({ op: 'activity', name: CLS, email })`);
 staff = swap('staff.js', staff, "e.code === 'owner-only' ? T('staff.ownerOnly') :", "e.code === 'owner-only' ? T('staff.ownerOnly') : e.code === 'not-yours' ? T('staff.removeNotYours') :");
+// the flowchart marking (T3): ONE copy, in proto/judge.js between its two markers. Only the marking function reaches the client, never a key.
+function chartCore() {
+  const j = need(path.join(process.env.U4_DIR || '/Users/damiengartland/Desktop/Claude Work/S2 U5CA Guide/_unit4_theory', 'proto', 'judge.js')), m = j.match(/\/\*CHART-CORE\*\/([\s\S]*?)\/\*CHART-END\*\//);
+  if (!m || !/function chartMark\(/.test(m[1])) { console.error('judge.js: no CHART-CORE block'); process.exit(1); }
+  return 'window.ThChartCore = (function () {\n' + m[1] + '\n  return { chartSlots: chartSlots, chartRead: chartRead, chartMark: chartMark };\n})();\n';
+}
 const scripts = [
   ['content.js', contentJs],
   ['lessonview.js', need(path.join(A2, 'platform', 'lessonview.js'))],
@@ -220,6 +226,9 @@ const scripts = [
   ['lesson.js', need(path.join(A2, 'platform', 'lesson.js'))],
   ['cw.js', need(path.join(S2, 'src', 'cw.js'))],
   ['th-scenes.js', need(path.join(S2, 'src', 'th-scenes.js'))],
+  ['th-scenes3.js', need(path.join(S2, 'src', 'th-scenes3.js'))],
+  ['th-chart.js', chartCore() + need(path.join(S2, 'src', 'th-chart.js'))],
+  ['th-play3.js', need(path.join(S2, 'src', 'th-play3.js'))],
   ['th.js', need(path.join(S2, 'src', 'th.js'))],
   ['app.js', app],
   ['staff.js', staff],

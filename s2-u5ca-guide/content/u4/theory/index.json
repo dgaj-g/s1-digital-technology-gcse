@@ -35,10 +35,11 @@
   {
    "t": 3,
    "title": "Digital design principles",
-   "everyday": "Planning a program before you write it: flowcharts, pseudocode, breaking a job into parts.",
+   "everyday": "Planning a program before you write it: flowcharts, pseudo-code, breaking a job into parts.",
    "weight": 10,
    "swatch": "#8E2F8A",
-   "screens": 0
+   "screens": 12,
+   "file": "t3.json"
   },
   {
    "t": 4,

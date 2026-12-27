@@ -284,9 +284,9 @@ function Surface(spec, o) {
   else if (kind === "gaps") {
     var nGaps = (spec.text.match(/\{\d+\}/g) || []).length, filled = [], gapEls = [], gapIns = [], chips = [], sel = null, typed = !(spec.bank && spec.bank.length);
     for (var gi = 0; gi < nGaps; gi++) filled.push("");
-    var txt = el("p.text" + (typed ? ".typed" : "")); var parts = spec.text.split(/(\{\d+\})/);
+    var txt = el("p.text" + (typed ? ".typed" : "") + (spec.mono ? ".mono" : "")); var parts = spec.text.split(/(\{\d+\})/);
     parts.forEach(function (pc) { var mm = /^\{(\d+)\}$/.exec(pc);
-      if (!mm) { pc.split("\n").forEach(function (sg, si) { if (si) txt.appendChild(el("br")); if (sg) txt.appendChild(document.createTextNode(sg)); }); return; }
+      if (!mm) { pc.split("\n").forEach(function (sg, si) { if (si) { txt.appendChild(el("br")); sg = sg.replace(/^ +/, function (m) { return m.replace(/ /g, "\u00a0"); }); } if (sg) txt.appendChild(document.createTextNode(sg)); }); return; }
       var idx = parseInt(mm[1], 10) - 1, g;
       if (typed) { var inp = el("input.gapin", { type: "text", attr: { maxlength: "40", autocomplete: "off", spellcheck: "false", autocapitalize: "off", "aria-label": fmt("aria.gap", { n: idx + 1 }) }, on: { input: function () { filled[idx] = inp.value.trim(); g.classList.toggle("filled", !!filled[idx]); change(); } } }); gapIns[idx] = inp; g = el("span.gap.typed", {}, [inp, el("span.fix")]); }
       else g = el("span.gap", { attr: { "data-i": idx, role: "button", tabindex: "0" }, on: { click: function () { if (justDragged) return; gapClick(idx); }, pointerdown: function (ev) { if (filled[idx]) dragWord(ev, filled[idx], idx, null); }, keydown: function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); gapClick(idx); } } } }, [el("span.w", { text: "" }), el("span.fix")]);
@@ -534,6 +534,12 @@ function Surface(spec, o) {
     api.disable = function (b) { lock(b); spec.slots.forEach(function (sl) { fin[sl.id].inp.disabled = !!b; }); };
   }
 
+  else if (kind === "chart") {   // the flowchart: th-chart.js draws it, runs it and marks it on the lesson pages
+    var ch = window.ThChart.surface(spec, { seed: o.seed, runAfter: !o.runFree, kinds: o.kinds, onRun: o.onRun, onChange: function () { change(); } }, { el: el, S: S, fmt: fmt, order: order, clear: clear });
+    root.appendChild(ch.el); Object.keys(ch).forEach(function (k) { if (k !== "el") api[k] = ch[k]; });
+    api.disable = function (b) { lock(b); ch.disable(b); };
+  }
+
   else { console.error("question type not built: " + kind); root.appendChild(el("p", { text: S["err.notBuilt"] })); api.get = function () { return ""; }; api.set = function () {}; api.verdict = function () { return false; }; api.clearMarks = function () {}; }
   return api;
 }
@@ -544,6 +550,7 @@ function answerWords(spec, rv, sf) {
   if (!rv) return "";
   if (spec.kind === "one") return [].concat(rv.ansKey).map(function (L) { return sf ? sf.label(L) : L; }).join(", ");
   if (spec.kind === "tf" && sf && sf.order) return sf.order.map(function (i) { return rv.ansKey[i]; }).join(", ");
+  if (spec.kind === "chart") return sf && rv.ansKey ? sf.words(rv) : "";
   if (spec.kind === "sort") return sf ? "" : rv.ansKey.join(", ");   // the sort rows already light the right column in green
   if (spec.kind === "tf") return rv.ansKey.join(", ");
   if (spec.kind === "gaps") return rv.ansKey.map(function (a) { return String(a).split("|")[0]; }).join(", ");
@@ -570,7 +577,7 @@ function contextBlocks(ctx) {
     if (c.kind === "text" && /^\s*\u2022/.test(c.text)) { if (!ul) { ul = el("ul.ctxlist"); box.appendChild(ul); } String(c.text).split("\n").forEach(function (s) { s = s.replace(/^\s*\u2022\s*/, "").trim(); if (s) ul.appendChild(el("li", { text: s })); }); return; }
     ul = null;
     if (c.kind === "text") box.appendChild(el("p", { text: c.text }));
-    else if (c.kind === "code") { var pre = el("pre"); (c.lines || String(c.text || "").split("\n")).forEach(function (ln, i) { var row = el("span.ln"); if (c.numbered !== false) row.appendChild(el("span.n", { text: String(i + 1) })); row.appendChild(document.createTextNode(ln)); pre.appendChild(row); pre.appendChild(document.createTextNode("\n")); }); var cb = el("div.codebox"); if (c.lang) cb.appendChild(el("div.lang", { text: c.lang })); cb.appendChild(pre); box.appendChild(cb); }
+    else if (c.kind === "code") { var pre = el("pre"); (c.lines || String(c.text || "").split("\n")).forEach(function (ln, i) { var row = el("span.ln"); if (c.numbered !== false) row.appendChild(el("span.n", { text: String(i + 1) })); row.appendChild(document.createTextNode(ln)); pre.appendChild(row); }); var cb = el("div.codebox"); if (c.lang) cb.appendChild(el("div.lang", { text: c.lang })); cb.appendChild(pre); box.appendChild(cb); }
     else if (c.kind === "figure") { var f = el("div.fig", { html: c.svg || "" }); if (c.alt) f.setAttribute("aria-label", c.alt); box.appendChild(f); if (c.cap) box.appendChild(el("div.cap", { text: c.cap })); }
     else if (c.kind === "table") { var t = el("table"); if (c.head) { var tr = el("tr"); c.head.forEach(function (h) { tr.appendChild(el("th", { text: h })); }); t.appendChild(tr); } (c.rows || []).forEach(function (r) { var tr2 = el("tr"); r.forEach(function (cell) { tr2.appendChild(el("td", { text: cell })); }); t.appendChild(tr2); }); box.appendChild(t); }
   });
@@ -579,9 +586,10 @@ function contextBlocks(ctx) {
 
 /* a partner round's scenario and two-class picture, drawn like the screen 5 inheritance scene (no code) */
 function pairCtx(ctx) {
-  if (!ctx || !(ctx.scene || ctx.classes)) return null;
+  if (!ctx || !(ctx.scene || ctx.classes || ctx.code)) return null;
   var box = el("div.pctx");
   if (ctx.scene) box.appendChild(el("p.scene", { text: ctx.scene }));
+  if (ctx.code) { var pre = el("pre"); ctx.code.forEach(function (ln, i) { var row = el("span.ln"); row.appendChild(el("span.n", { text: String(i + 1) })); row.appendChild(document.createTextNode(ln)); pre.appendChild(row); }); box.appendChild(el("div.codebox", {}, [pre])); }
   var c = ctx.classes, L = window.__scenelib;
   if (c && L) {
     var items = function (k) { return (k.has || []).map(function (x) { return L.mem1(L.esc(x)); }).join(""); };
@@ -622,8 +630,9 @@ function learnTry(tr, t, n, onChecked) {
     if (tp.verbatim) { var vm = /^(\d{4})\s+Q(\S+)$/.exec(tp.verbatim); pt.appendChild(el("p.src", { text: vm ? fmt("learn.try.from", { year: vm[1], label: "Question " + vm[2] }) : tp.verbatim })); }
     pt.appendChild(el("p.stem", { text: tp.stem }));
     if (tp.fig && window.SCENES && SCENES[tp.fig]) { var fg = el("div.fig.scn", { attr: { "data-fig": tp.fig } }); SCENES[tp.fig](fg, 0, { static: true }); pt.appendChild(fg); }
+    if (tp.prog && window.__t3lib) pt.appendChild(el("div.scn.t3prog", { html: window.__t3lib.lines(tp.prog) }));
     var hd = (tp.surface && tp.surface.heads) || [S["learn.match.left"], S["learn.match.right"]];
-    var sf = Surface(tp.surface, { seed: "try:" + ME.first + ":" + t + ":" + n + (pi ? ":" + pi : ""), leftHead: hd[0], rightHead: hd[1] }); pt.appendChild(sf.el);
+    var sf = Surface(tp.surface, { runFree: true, seed: "try:" + ME.first + ":" + t + ":" + n + (pi ? ":" + pi : ""), leftHead: hd[0], rightHead: hd[1] }); pt.appendChild(sf.el);
     var out = el("div.verdict.hidden"), btn = el("button.btn", { text: S["learn.try.check"], on: { click: check } }), acts = el("div.acts", {}, [btn]);
     pt.appendChild(acts); pt.appendChild(out);
     function check() {
@@ -635,6 +644,7 @@ function learnTry(tr, t, n, onChecked) {
       else if (sp.kind === "tf") { var v = sf.get().split(","); cells = k.answer.map(function (w, i) { return (v[i] || "").toLowerCase() === String(w).toLowerCase() ? 1 : 0; }); rv.ansKey = k.answer; a = (sf.order || []).map(function (i) { return k.answer[i]; }).join(", "); right = cells.every(function (c) { return c === 1; }); }
       else if (sp.kind === "match") { var pr = {}; sf.get().split(",").forEach(function (p) { var mm = /^(\d+)-(\d+)$/.exec(p); if (mm) pr[mm[1]] = parseInt(mm[2], 10); }); cells = k.answer.map(function (r, l) { return pr[l] === r ? 1 : 0; }); rv.ansKey = k.answer.map(function (r, l) { return [l, r]; }); a = k.answer.map(function (r, l) { return sp.left[l] + " is " + sp.right[r]; }).join(". "); right = cells.every(function (c) { return c === 1; }); }
       else if (sp.kind === "list") { var lines = sf.get().split("\n"), used = {}; cells = lines.map(function (ln) { var nl = norm(ln); if (!nl) return 0; if ((k.reject || []).some(function (rj) { return norm(rj) === nl; })) return 0; for (var gi = 0; gi < k.accept.length; gi++) { if (used[gi]) continue; var hit = k.accept[gi].some(function (acc) { var na = norm(acc); return na === nl || (nl.length >= 4 && na.indexOf(nl) !== -1) || (na.length >= 4 && nl.indexOf(na) !== -1); }); if (hit) { used[gi] = 1; return 1; } } return 0; }); var cnt = cells.filter(function (c) { return c === 1; }).length; right = cnt >= (sp.n || k.accept.length); rv.points = k.accept.map(function (gr) { return gr[0]; }); a = rv.points.join(", "); }
+      else if (sp.kind === "chart") { cells = window.ThChartCore.chartMark(sp, k, sf.get()).cells; rv.ansKey = k; right = cells.every(function (c) { return c === 1; }); a = right ? "" : sf.words(rv); }
       sf.disable(true); sf.verdict({ cells: cells }, rv); btn.disabled = true;
       clear(out).classList.remove("hidden"); out.appendChild(el("p.b" + (right ? ".okline" : ".noline"), { text: right ? S["learn.try.right"] : fmt("learn.try.wrong", { a: a }) }));
       if (tp.why) out.appendChild(el("p.why", { text: fmt("learn.try.why", { why: tp.why }) }));
@@ -658,7 +668,7 @@ function learnAnim(v) {
   box.appendChild(stage); box.appendChild(cap); box.appendChild(ctl);
   function draw() {
     if (SC[v.scene]) SC[v.scene](stage, i); else console.error("missing scene " + v.scene);
-    cap.textContent = v.steps[i]; stepn.textContent = fmt("learn.anim.step", { i: i + 1, N: N }); stage.setAttribute("aria-label", v.steps[i]);
+    cap.innerHTML = esc(v.steps[i]).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); stepn.textContent = fmt("learn.anim.step", { i: i + 1, N: N }); stage.setAttribute("aria-label", v.steps[i].replace(/\*\*/g, ""));
     Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle("on", k <= i); });
     var was = document.activeElement; back.disabled = i === 0; next.disabled = i === N - 1;
     if (was === next && next.disabled) replay.focus(); if (was === back && back.disabled) next.focus();
@@ -668,6 +678,18 @@ function learnAnim(v) {
 function learnPlay(pl) {
   var box = el("div.blk.play"); box.appendChild(el("div.head", { text: S["learn.head.play"] }));
   if (pl.title) box.appendChild(el("h4", { text: pl.title })); if (pl.lead) box.appendChild(el("p.lead", { html: termHtml(pl.lead) }));
+  if (pl.kind === "chart") { box.classList.add("chartplay"); 
+    // small jobs to do with the chart: each one ticks itself when a run gets there, and stays ticked
+    var goals = pl.goals || [], met = goals.map(function () { return false; }), gl = goals.length ? el("ul.chgoals") : null, gm = el("p.chgmiss.hidden", { attr: { "aria-live": "polite" } }), gd = el("p.chgdone.hidden", { attr: { "aria-live": "polite" }, text: pl.done || S["chart.goals.done"] });
+    function goalsPaint() { gl.textContent = ""; goals.forEach(function (g, i) { gl.appendChild(el("li" + (met[i] ? ".met" : ""), {}, [el("b", { text: met[i] ? "✓" : fmt("chart.goals.job", { n: i + 1 }), attr: { "aria-hidden": "true" } }), el("span", { text: g.t }), met[i] ? el("span.sr", { text: S["chart.goals.tick"] }) : null])); }); gd.classList.toggle("hidden", met.indexOf(false) >= 0); }
+    function goalMet(g, M, inp) { var k; if (g.out != null && (M.done !== "end" || M.out.join(", ") !== g.out)) return false; if (g.end && M.done !== "end") return false; for (k in g.inp || {}) if (inp[k] !== g.inp[k]) return false; for (k in g.vars || {}) if (String(M.vars[k]) !== String(g.vars[k])) return false; return true; }
+    // the run finished on the values a job asks for, but the answer is wrong: say so, with both answers
+    function missPaint(M, inp, hit) { var n = -1; if (M.done && !hit) n = goals.findIndex(function (g, i) { return !met[i] && g.out != null && Object.keys(g.vars || {}).every(function (k) { return String(inp[k]) === String(g.vars[k]); }); });
+      if (n >= 0 && !goals[n].vars && met.indexOf(false) < n) n = -1;
+      gm.textContent = n < 0 ? "" : (M.out.length ? fmt("chart.goals.miss", { x: M.out.join(", "), y: goals[n].out, n: n + 1 }) : fmt("chart.goals.none", { y: goals[n].out, n: n + 1 })) + " " + S[(pl.chart.opts || []).length ? "chart.goals.card" : "chart.goals.input"]; gm.classList.toggle("hidden", n < 0); }
+    var cp = Surface(Object.assign({ kind: "chart" }, pl.chart), { runFree: true, kinds: true, seed: "play", onRun: gl ? function (M, inp) { var hit = false; goals.forEach(function (g, i) { if (!met[i] && goalMet(g, M, inp)) { met[i] = hit = true; } }); if (hit) goalsPaint(); missPaint(M, inp, hit); } : null });
+    if (gl) { goalsPaint(); box.appendChild(gl); } box.appendChild(cp.el); if (gl) { box.appendChild(gm); box.appendChild(gd); } return box; }
+  if (window.ThPlay3 && window.ThPlay3[pl.kind]) { box.classList.add("p3", "p3-" + pl.kind); window.ThPlay3[pl.kind](pl, box, { el: el, S: S, fmt: fmt }); return box; }
   var PV = [128, 64, 32, 16, 8, 4, 2, 1];
   function state(on) { return on ? S["play.on"] : S["play.off"]; }
   function den(bits) { var n = 0; bits.forEach(function (b, i) { n += b * PV[i]; }); return n; }
@@ -1055,6 +1077,7 @@ function ansLetter(sf, spec, a) { if (spec.kind === "one" && a) return sf.label(
 function answerParts(spec, a, sf) {
   var out = [], k = spec.kind, v;
   if (k === "one") { if (spec.pick || spec.opts.some(function (op) { return Array.isArray(op) && op[2]; })) return null; if (!a) return out; var o = spec.opts.map(function (op, i) { return Array.isArray(op) ? { L: op[0], t: op[1] } : { L: letters(i), t: op }; }).filter(function (x) { return x.L === a; })[0]; out.push({ k: 0, v: sf.label(a) + " · " + (o ? o.t : "") }); return out; }
+  if (k === "chart") return a ? sf.parts(a) : out;
   if (k === "match") { var pr = {}; String(a || "").split(",").forEach(function (x) { var m = /^(\d+)-(\d+)$/.exec(x); if (m) pr[m[1]] = m[2]; }); spec.left.forEach(function (l, i) { out.push({ k: i, h: l, v: pr[i] != null ? spec.right[pr[i]] : "—" }); }); return out; }
   if (k === "sort") { v = String(a || "").split(","); (sf.order || spec.items.map(function (_, i) { return i; })).forEach(function (ii) { var ci = "ABCDEFGH".indexOf(v[ii] || "?"); out.push({ k: ii, h: spec.items[ii], v: ci >= 0 ? spec.cols[ci] : "—" }); }); return out; }
   if (k === "tf") { v = String(a || "").split(","); (sf.order || spec.rows.map(function (_, i) { return i; })).forEach(function (ri) { out.push({ k: ri, h: spec.rows[ri], v: v[ri] || "—" }); }); return out; }
@@ -1064,7 +1087,7 @@ function answerParts(spec, a, sf) {
 function answerBlock(spec, a, sf, against) {
   var box = el("div.ansr"), vs = (against || []).filter(function (x) { return x != null; });
   if (spec.kind === "gaps") {
-    var mine = String(a || "").split("|"), ths = vs.map(function (x) { return String(x || "").split("|"); }), para = el("p.ansg");
+    var mine = String(a || "").split("|"), ths = vs.map(function (x) { return String(x || "").split("|"); }), para = el("p.ansg" + (spec.mono ? ".mono" : ""));
     spec.text.split(/\{(\d+)\}/).forEach(function (bit, i) { if (i % 2 === 0) { if (bit) para.appendChild(document.createTextNode(bit)); return; } var n = parseInt(bit, 10) - 1, w = mine[n] || ""; para.appendChild(el("b" + (ths.some(function (t) { return (t[n] || "") !== w; }) ? ".differs" : ""), { text: w || "___" })); });
     box.appendChild(para); return box;
   }
