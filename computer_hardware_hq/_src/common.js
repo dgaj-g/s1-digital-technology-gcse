@@ -38,7 +38,7 @@ function gmEnd(st,head,text){
   if(GM.timer)clearInterval(GM.timer);GM.state='end';stopMusic();gmMsg('');
   sfx(st>0?'win':'over');say(st>0?'Done! 🎉':'Oh no! 😬');
   $('gmMain').innerHTML=`<div class="vs-banner"><div class="vs-bh">${head}</div><p>${text}</p><div class="stars-big">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><button class="btn btn-success" id="goBtn">See level result →</button></div>`;
-  const fin=GM.finish;$('goBtn').onclick=()=>{GM=null;fin(0,st);};$('goBtn').focus({preventScroll:true});
+  const fin=GM.finish;$('goBtn').onclick=()=>{GM=null;fin(st*100,st);};$('goBtn').focus({preventScroll:true});
 }
 function gmStars(livesLeft,max){return livesLeft>=max?3:livesLeft>=max-1?2:livesLeft>0?1:0;}
 /* a countdown bar inside el; calls out() when time runs out */
