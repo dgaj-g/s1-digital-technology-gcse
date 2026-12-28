@@ -24,7 +24,7 @@ function sim_lab(area,finish){
   });
 }
 function slFix(i){
-  if(i>=SL_FIX.length)return gmEnd(gmStars(GM.lives,3),'Every computer is fixed','You read the specifications and chose the upgrade that solves each problem.');
+  if(i>=SL_FIX.length)return gmEnd(gmStars(GM.lives,3),'Every computer is fixed','You read the specifications, and each computer now has the upgrade that solves its problem.');
   const f=SL_FIX[i];gmStage(1);GM.state='play';gmMsg('');
   $('gmMain').innerHTML=`<div class="gm-q"><span class="dd-count">Computer ${i+1} of ${SL_FIX.length}</span>${f.q}</div><div class="mcq-list dd-opts" id="slOpts">${gmShuffle(SL_UP).map(u=>`<button class="mcq-btn" data-k="${u.k}">${u.label}</button>`).join('')}</div><div class="gm-panel" id="slTest"><b>Test bench</b><p>Choose one upgrade. The test runs when you click it.</p></div>`;
   const bs=[...$('slOpts').querySelectorAll('button')];
@@ -34,19 +34,19 @@ function slFix(i){
     $('slTest').innerHTML=`<b>${f.t} in the same time</b><div class="hw-race">${slBar('Before','',f.a)}${slBar('After','gold',ok?f.b:f.a+2)}</div>`;
     ddSee($('slTest'));setTimeout(()=>document.querySelectorAll('.hw-fill').forEach(x=>{x.style.width=x.dataset.w+'%';}),30);
     if(ok){sfx('good');say('Much better! ✅');gmMsg('Right: '+f.why,'correct');}
-    else{const out=gmLose();say('The test hardly changed.');gmMsg('That upgrade made almost no difference to this problem. '+hwCap(f.why),'wrong');if(out)return gmGo('See what happened →',()=>gmEnd(0,SL_LOST[0],SL_LOST[1]));}
+    else{const out=gmLose();say('The test hardly changed.');gmMsg('That was not the best upgrade for this problem. '+hwCap(f.why),'wrong');if(out)return gmGo('See what happened →',()=>gmEnd(0,SL_LOST[0],SL_LOST[1]));}
     gmGo('Next →',()=>slFix(i+1));
   });
 }
 const ACT={
 title:'Speed Lab',icon:'⚡',
-intro:'Three things decide how fast a CPU works. Your mission: read the specifications, fix slow computers and explain what made the difference.',
+intro:'Three things decide how fast a CPU works. Your mission: read the specifications, choose the upgrade that fixes each slow computer.',
 topics:'Clock speed in gigahertz; cache; cores; reading a specification',
 ranks:['Lab Director','Senior Tester','Lab Trainee','New Starter — revise and retry'],
 next:{href:'activity3.html',label:'Next: Power Cut'},
 teach:[
 {teaches:['clock'],html:`<div class="teach-card"><h3>⏱️ Clock speed</h3><p><span class="term">Clock speed</span> is how many cycles the CPU does every second. It is measured in <b>gigahertz (GHz)</b>.</p><table class="gm-tbl"><tr><th>Clock speed</th><th>Cycles every second</th></tr><tr><td>1 GHz</td><td>1 billion (one thousand million)</td></tr><tr><td>4 GHz</td><td>4 billion</td></tr></table><p>A higher clock speed means that the CPU carries out more instructions every second, so programs run faster.</p><div class="tip-box">Exam focus: do not just write “it is faster”. Write what is faster: “the CPU carries out more instructions every second”.</div></div>`},
-{teaches:['cache','cores'],html:`<div class="teach-card"><h3>📦 Cache and cores</h3><p><span class="term">Cache</span> is a small amount of very fast memory close to the CPU. It stores instructions and data that are used often. It is quicker to search than RAM, so a bigger cache means fewer trips to the RAM.</p><p>A <span class="term">core</span> is a single processor. A CPU with more than one core can run many programs at the same time.</p><table class="gm-tbl"><tr><th>Name</th><th>Number of cores</th></tr><tr><td>Dual-core</td><td>2</td></tr><tr><td>Quad-core</td><td>4</td></tr></table><div class="tip-box">Exam focus: when a question asks for the number of cores, write the number. “Dual” got no mark in 2018. The answer was 2.</div></div>`}
+{teaches:['cache','cores'],html:`<div class="teach-card"><h3>📦 Cache and cores</h3><p><span class="term">Cache</span> is a small amount of very fast memory close to the CPU. It stores instructions and data that are used often. It is quicker to search than RAM (the computer’s main memory). A bigger cache holds more, so the CPU makes fewer trips to the RAM.</p><p>A <span class="term">core</span> is a single processor. A CPU with more than one core can work on more than one program at the same time.</p><table class="gm-tbl"><tr><th>Name</th><th>Number of cores</th></tr><tr><td>Dual-core</td><td>2</td></tr><tr><td>Quad-core</td><td>4</td></tr></table><div class="tip-box">Exam focus: when a question asks for the number of cores, write the number. “Dual” got no mark in 2018. The answer was 2.</div></div>`}
 ],
 rounds:[
 {title:'Speed Lab',teachAt:[0,1],mode:'sim',sim:'lab',heading:'Read it, then fix it',tip:'Find out what is slowing the computer down before you choose.',tasks:[]},
@@ -65,7 +65,7 @@ rounds:[
  {type:'classify',text:'A single processor',answer:'cores',src:'TB p23',feedback:'A core is a processor.'},
  {type:'classify',text:'Quad means that there are four',answer:'cores',src:'TB p23',feedback:'A quad-core CPU has four processors.'},
  {type:'classify',text:'Dual means that there are two',answer:'cores',src:'PP 2018 Q5(a)(i)',feedback:'A dual-core CPU has two processors.'},
- {type:'classify',text:'More of them means many programs can run at the same time',answer:'cores',src:'TB p23',feedback:'Each processor can do its own work.'}]},
+ {type:'classify',text:'More of them means the CPU can work on more programs at the same time',answer:'cores',src:'TB p23',feedback:'Each processor can do its own work.'}]},
 {title:'Exam Room',heading:'Real CCEA exam questions',teachAt:[],boss:{icon:'🐌',name:'The Slow Machine'},tip:'Say what is faster.',
  pool:[[[PP.sp2018ai,PP.sp2018aii,PP.sp2021c,PP.sp2021d,PP.sp2022c,PP.sp2025clk,PP.sp2025cache,PP.sp2026b,PP.sp2026cache],6]],tasks:[]}
 ]};

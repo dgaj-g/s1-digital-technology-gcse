@@ -1205,7 +1205,7 @@ cp2022alu:{shape:'role-alu',needs:['alu'],type:'pick',src:'PP 2022 Q4',ref:'2022
 cp2022ias:{shape:'role-ias',needs:['ias'],type:'pick',src:'PP 2022 Q4',ref:'2022 Q4, second part · 2 marks',need:2,
   q:'What role does the Immediate Access Store (IAS) perform in the CPU? Choose the two lines that get the two marks.',
   options:[{text:'It stores programs and data temporarily while they are being used',ok:true},{text:'It is essential to the fetch-execute cycle',ok:true},{text:'It stores files permanently',ok:false},{text:'It carries out calculations',ok:false}],
-  feedback:'Mark scheme: stores programs and data temporarily while being used (1); essential to the fetch-execute cycle (1).'},
+  feedback:'Mark scheme: stores programs and data temporarily while being used (1); essential to the fetch-execute cycle (1), because instructions are fetched from it.'},
 cp2024a:{shape:'match-terms',needs:['alu','cu','cache-given'],type:'match',src:'PP 2024 Q5(a)',ref:'2024 Q5(a) · 3 marks',
   q:'For each description choose the term that best matches it. (Not all terms will be used.)',
   pairs:[{term:'Cache',def:'A small amount of high-speed memory close to the processor'},{term:'Control Unit',def:'Responsible for fetching and decoding instructions'},{term:'Arithmetic and Logic Unit',def:'Carries out calculations and comparisons'}],spare:['Program Counter'],
@@ -1213,7 +1213,7 @@ cp2024a:{shape:'match-terms',needs:['alu','cu','cache-given'],type:'match',src:'
 cp2024b:{shape:'gaps',needs:['cpu'],type:'fill',src:'PP 2024 Q5(b)',ref:'2024 Q5(b) · 2 marks',
   q:'Complete the sentence using the words supplied. Not all words will be used.',bank:['Memorise','Processing','Manage'],
   text:'The main purpose of the CPU is to [[Manage]] the functions of a computer by [[Processing]] data and instructions.',
-  feedback:'Mark scheme: manage, processing.'},
+  feedback:'Mark scheme: manage, processing. The CPU processes data and instructions, and so manages what the computer does.'},
 cp2025a:{shape:'cpu-purpose',needs:['cpu'],type:'mcq',src:'PP 2025 Q7(a)',ref:'2025 Q7(a) · 1 mark',
   q:'The Central Processing Unit (CPU) in a computer system serves as the “brain” of the computer. Which one of the following statements best describes the purpose of the CPU?',
   options:['Storing data and files.','Processes data.','Control the flow of electricity in a computer system.'],answer:1,
@@ -1245,7 +1245,7 @@ sp2018ai:{shape:'read-spec',needs:['clock','cache','cores'],fig:'2018_laptop.png
   feedback:'Mark scheme: 2.5 GHz / 3.1 GHz, 3 MB, 2. The word “Dual” got no mark, because the question asked for a number.'},
 sp2018aii:{shape:'clock-impact',needs:['clock'],type:'mcq',src:'PP 2018 Q5(a)(ii)',ref:'2018 Q5(a)(ii) · 1 mark',
   q:'How does the clock speed impact on the performance of the central processing unit?',
-  options:['The higher the clock speed, the more instruction cycles it does each second','The higher the clock speed, the more files it can store','The higher the clock speed, the more cores it has','The higher the clock speed, the more RAM it has'],answer:0,
+  options:['The higher the clock speed, the more cycles it does each second','The higher the clock speed, the more files it can store','The higher the clock speed, the more cores it has','The higher the clock speed, the more RAM it has'],answer:0,
   feedback:'Mark scheme: it influences the speed at which the CPU executes commands, or a higher clock speed means more instruction cycles per second.'},
 sp2021c:{shape:'ghz',needs:['clock'],type:'mcq',src:'PP 2021 Q5(c)',ref:'2021 Q5(c) · 1 mark',
   q:'The speed that the CPU operates at is measured in cycles per second. One cycle per second equals one Hertz. How many instructions will a CPU with a clock speed of 4 GHz carry out per second?',
@@ -1266,7 +1266,7 @@ sp2025clk:{shape:'one-term',needs:['clock'],type:'mcq',src:'PP 2025 Q13',ref:'20
 sp2025cache:{shape:'one-term',needs:['cache'],type:'mcq',src:'PP 2025 Q13',ref:'2025 Q13 · 1 mark',
   q:'Which term matches this definition? “A type of very fast memory situated on or very close to the CPU.”',
   options:['Cache','Hard Drive','Memory-Pen','Switch'],answer:0,
-  feedback:'Mark scheme: cache.'},
+  feedback:'Mark scheme: cache. It is the very fast memory on or close to the CPU.'},
 sp2026b:{shape:'clock-benefit',needs:['clock'],type:'pick',src:'PP 2026 Q7(b)',ref:'2026 Q7(b) · 2 marks',need:2,
   q:'The sales adviser informs Riek that she needs a computer with a clock speed between 2.5 GHz and 4.0 GHz. What is the benefit of a computer having a high clock speed? Choose the two lines that get the two marks.',
   options:[{text:'It can process more instructions every second',ok:true},{text:'Tasks are carried out faster',ok:true},{text:'It can hold more files',ok:false},{text:'It does not lose data when it is switched off',ok:false}],
@@ -1282,7 +1282,7 @@ me2019ai:{shape:'read-spec',needs:['ram'],fig:'2019_spec.png',type:'mcq',src:'PP
   feedback:'Mark scheme: 16 GB. 12 MB is the cache. 2 TB is the hard disk drive and 256 GB is the solid state drive, and both of those are storage.'},
 me2019aii:{shape:'rom-purpose',needs:['rom'],type:'pick',src:'PP 2019 Q5(a)(ii)',ref:'2019 Q5(a)(ii) · 2 marks',need:2,
   q:'What is the purpose of ROM in a computer system? Choose the two lines that get the two marks.',
-  options:[{text:'It is Read Only Memory: its contents are permanent (non-volatile)',ok:true},{text:'It stores the boot up program',ok:true},{text:'It stores the programs the user has open',ok:false},{text:'It loses its contents when the computer is switched off',ok:false}],
+  options:[{text:'It is Read Only Memory: its contents are permanent',ok:true},{text:'It stores the boot up program',ok:true},{text:'It stores the programs the user has open',ok:false},{text:'It loses its contents when the computer is switched off',ok:false}],
   feedback:'Mark scheme: Read Only Memory, or non-volatile or permanent (1); stores the boot up instructions or program (1).'},
 me2022a:{shape:'non-volatile-list',needs:['ram','rom','cache-volatile'],type:'mcq',keepOrder:true,src:'PP 2022 Q1(a)',ref:'2022 Q1(a) · 1 mark',
   q:'Which statement contains only non-volatile devices?',
@@ -1291,7 +1291,7 @@ me2022a:{shape:'non-volatile-list',needs:['ram','rom','cache-volatile'],type:'mc
 me2024c:{shape:'ram-or-rom',needs:['ram','rom'],type:'fill',src:'PP 2024 Q5(c)',ref:'2024 Q5(c) · 4 marks',
   q:'Elsie is producing a table to help her understand the differences between RAM and ROM. Choose RAM or ROM for each statement.',bank:['RAM','ROM'],
   text:'The memory is non-volatile: [[ROM]]<br><br>Data is read only and cannot be changed: [[ROM]]<br><br>Data will be lost when the computer is turned off: [[RAM]]<br><br>Stores current data and instructions that are being used: [[RAM]]',
-  feedback:'Mark scheme: ROM, ROM, RAM, RAM.'},
+  feedback:'Mark scheme: ROM, ROM, RAM, RAM. ROM is read only and keeps its contents. RAM holds what is in use and loses it without power.'},
 me2025ram:{shape:'one-term',needs:['ram'],type:'mcq',src:'PP 2025 Q13',ref:'2025 Q13 · 1 mark',
   q:'Which term matches this definition? “A type of computer short-term memory.”',
   options:['RAM','Hard Drive','Memory-Pen','Intranet'],answer:0,
@@ -1299,7 +1299,7 @@ me2025ram:{shape:'one-term',needs:['ram'],type:'mcq',src:'PP 2025 Q13',ref:'2025
 me2026ci:{shape:'which-memory',needs:['ram','rom'],type:'mcq',src:'PP 2026 Q7(c)(i)',ref:'2026 Q7(c)(i) · 1 mark',
   q:'Computers have different types of memory. Which type of memory is non-volatile and permanently stores data?',
   options:['ROM','RAM','Cache'],answer:0,
-  feedback:'Mark scheme: ROM.'},
+  feedback:'Mark scheme: ROM. It keeps its contents when the power goes off.'},
 me2026cii:{shape:'which-memory',needs:['ram','rom'],type:'mcq',src:'PP 2026 Q7(c)(ii)',ref:'2026 Q7(c)(ii) · 1 mark',
   q:'Computers have different types of memory. Which type of memory loses its contents when the computer is turned off?',
   options:['RAM','ROM'],answer:0,
@@ -1312,11 +1312,11 @@ io2021a:{shape:'laser-features',needs:['laser'],type:'pick',src:'PP 2021 Q7(a)',
 io2022ai:{shape:'name-device',needs:['3d'],type:'mcq',src:'PP 2022 Q5(a)(i)',ref:'2022 Q5(a)(i) · 1 mark',
   q:'John owns a small engineering company and is updating his hardware. He needs a printer to produce models of his products. What type of printer can print a product in layers?',
   options:['3D printer','Laser printer','Graphics digitiser','Touch screen'],answer:0,
-  feedback:'Mark scheme: 3D printer.'},
+  feedback:'Mark scheme: 3D printer. It builds a solid object one layer at a time.'},
 io2022aii:{shape:'adv-disadv',needs:['3d'],type:'pick',src:'PP 2022 Q5(a)(ii)',ref:'2022 Q5(a)(ii) · 2 marks',need:2,
   q:'John owns a small engineering company. He needs a 3D printer to produce models of his products. Describe one advantage and one disadvantage of using this type of printer. Choose the two lines that get the two marks.',
-  options:[{text:'Advantage: it can use different materials to make a prototype',ok:true},{text:'Disadvantage: it is not economical for making large numbers of a product',ok:true},{text:'Advantage: it is faster',ok:false},{text:'Disadvantage: it needs a flat surface to move on',ok:false}],
-  feedback:'Mark scheme. Advantage: different materials, 3D model or prototype, streamlines production (1). Disadvantage: expensive to buy or run, not economical on a large scale (1).'},
+  options:[{text:'Advantage: it can use different materials to make a prototype',ok:true},{text:'Disadvantage: it is not economical for making large numbers of a product',ok:true},{text:'Advantage: it is cheap to buy',ok:false},{text:'Disadvantage: it needs a flat surface to move on',ok:false}],
+  feedback:'Mark scheme. Advantage: different materials, 3D model or prototype, streamlines production, which means it makes it quicker and simpler (1). Disadvantage: expensive to buy or run, not economical on a large scale (1).'},
 io2022c:{shape:'digitiser-help',needs:['digitiser'],type:'pick',src:'PP 2022 Q5(c)',ref:'2022 Q5(c) · 2 marks',need:2,
   q:'John owns a small engineering company. He also uses a graphic digitiser. Describe how this might assist his engineering company to produce digital images. Choose the two lines that get the two marks.',
   options:[{text:'A stylus is used to draw freehand images',ok:true},{text:'The image is stored directly on the computer, so it can be edited',ok:true},{text:'It prints the image in layers',ok:false},{text:'It turns speech into text',ok:false}],
@@ -1340,24 +1340,24 @@ io2025c:{shape:'match-devices',needs:['mic','digitiser','touch','3d'],type:'matc
 io2026laser:{shape:'name-device',needs:['laser'],type:'mcq',src:'PP 2026 Q10',ref:'2026 Q10 · 1 mark',
   q:'Which term matches this definition? “Produces high quality printouts very quickly”',
   options:['Laser Printer','Register','Cache','Switch'],answer:0,
-  feedback:'Mark scheme: laser printer.'},
+  feedback:'Mark scheme: laser printer. It prints quickly and the quality is high.'},
 /* ---------- storage ---------- */
 st2018aiii:{shape:'describe-ssd',needs:['ssd'],fig:'2018_laptop.png',type:'pick',src:'PP 2018 Q5(a)(iii)',ref:'2018 Q5(a)(iii) · 2 marks',need:2,
   q:'John has purchased a laptop computer. The table below shows some of the technical specification for the laptop.[FIG]Describe the characteristics of the storage device provided with John’s laptop. Choose the two lines that get the two marks.',
   options:[{text:'It has no moving parts',ok:true},{text:'It is faster than a traditional hard drive',ok:true},{text:'It stores data on spinning discs',ok:false},{text:'It loses its data when the laptop is switched off',ok:false}],
-  feedback:'Mark scheme, any two: solid state (drive); no moving parts; flash memory; non-volatile; does not need to be defragmented; faster than a traditional hard drive.'},
+  feedback:'Mark scheme, any two: solid state (drive); no moving parts; flash memory; non-volatile; does not need to be defragmented (have its files tidied up); faster than a traditional hard drive.'},
 st2019aiii:{shape:'ssd-advantage',needs:['ssd'],fig:'2019_spec.png',type:'mcq',src:'PP 2019 Q5(a)(iii)',ref:'2019 Q5(a)(iii) · 1 mark',
   q:'The following is a section of the specification for John’s computer system.[FIG]Give one advantage of John’s computer having a Solid State Drive.',
   options:['It is faster than a traditional hard drive','It is faster','It is cheaper per gigabyte than a hard drive','It holds more than the hard drive'],answer:0,
-  feedback:'Mark scheme, any one: faster than a traditional hard drive; no moving parts; plug and play. Say faster than what.'},
+  feedback:'Mark scheme, any one: faster than a traditional hard drive; no moving parts; plug and play (works as soon as it is plugged in). Say faster than what.'},
 st2021b:{shape:'ssd-advantage',needs:['ssd','hdd'],type:'pick',src:'PP 2021 Q7(b)',ref:'2021 Q7(b) · 2 marks',need:2,
   q:'John runs a small joinery business. He is going to change his PC to one which has a solid state drive. Describe the advantage of using a solid state drive instead of a hard disk drive. Choose the two lines that get the two marks.',
   options:[{text:'It has no moving parts',ok:true},{text:'It is therefore quicker to retrieve data than a hard disk drive',ok:true},{text:'It costs less for each gigabyte',ok:false},{text:'It uses a laser to read the data',ok:false}],
-  feedback:'Mark scheme, any two: no moving parts; quicker data retrieval; more resilient against damage; consumes less power.'},
+  feedback:'Mark scheme, any two: no moving parts; quicker data retrieval; more resilient against damage (harder to damage); consumes less power.'},
 st2022q2:{shape:'match-storage',needs:['bluray','capacity'],type:'match',src:'PP 2022 Q2',ref:'2022 Q2 · 3 marks',
   q:'Select the correct term that matches each statement. (Not all terms are required.)',
   pairs:[{term:'Optical Storage',def:'Uses a laser to read and write dark and light locations as bits. Examples include CDs and Blu-Ray disks'},{term:'Capacity',def:'The amount of data that a storage medium can hold'},{term:'Cloud Storage',def:'Holds data at a remote location'}],spare:['Portability','Magnetic Storage'],
-  feedback:'Mark scheme: optical storage, capacity, cloud storage.'},
+  feedback:'Mark scheme: optical storage, capacity, cloud storage. A laser means optical, amount held means capacity, remote location means cloud.'},
 st2022a:{shape:'non-volatile-list',needs:['ssd','hdd','volatile'],type:'mcq',keepOrder:true,src:'PP 2022 Q1(a)',ref:'2022 Q1(a) · 1 mark',
   q:'Which statement contains only non-volatile devices?',
   options:['RAM, ROM, Cache, SSD','RAM, Cache, SSD, Hard Disk Drive','SSD, Hard Disk Drive, ROM, DVD','SSD, Hard Disk Drive, Cache, ROM'],answer:2,
@@ -1530,7 +1530,7 @@ function sim_lab(area,finish){
   });
 }
 function slFix(i){
-  if(i>=SL_FIX.length)return gmEnd(gmStars(GM.lives,3),'Every computer is fixed','You read the specifications and chose the upgrade that solves each problem.');
+  if(i>=SL_FIX.length)return gmEnd(gmStars(GM.lives,3),'Every computer is fixed','You read the specifications, and each computer now has the upgrade that solves its problem.');
   const f=SL_FIX[i];gmStage(1);GM.state='play';gmMsg('');
   $('gmMain').innerHTML=`<div class="gm-q"><span class="dd-count">Computer ${i+1} of ${SL_FIX.length}</span>${f.q}</div><div class="mcq-list dd-opts" id="slOpts">${gmShuffle(SL_UP).map(u=>`<button class="mcq-btn" data-k="${u.k}">${u.label}</button>`).join('')}</div><div class="gm-panel" id="slTest"><b>Test bench</b><p>Choose one upgrade. The test runs when you click it.</p></div>`;
   const bs=[...$('slOpts').querySelectorAll('button')];
@@ -1540,19 +1540,19 @@ function slFix(i){
     $('slTest').innerHTML=`<b>${f.t} in the same time</b><div class="hw-race">${slBar('Before','',f.a)}${slBar('After','gold',ok?f.b:f.a+2)}</div>`;
     ddSee($('slTest'));setTimeout(()=>document.querySelectorAll('.hw-fill').forEach(x=>{x.style.width=x.dataset.w+'%';}),30);
     if(ok){sfx('good');say('Much better! ✅');gmMsg('Right: '+f.why,'correct');}
-    else{const out=gmLose();say('The test hardly changed.');gmMsg('That upgrade made almost no difference to this problem. '+hwCap(f.why),'wrong');if(out)return gmGo('See what happened →',()=>gmEnd(0,SL_LOST[0],SL_LOST[1]));}
+    else{const out=gmLose();say('The test hardly changed.');gmMsg('That was not the best upgrade for this problem. '+hwCap(f.why),'wrong');if(out)return gmGo('See what happened →',()=>gmEnd(0,SL_LOST[0],SL_LOST[1]));}
     gmGo('Next →',()=>slFix(i+1));
   });
 }
 const ACT={
 title:'Speed Lab',icon:'⚡',
-intro:'Three things decide how fast a CPU works. Your mission: read the specifications, fix slow computers and explain what made the difference.',
+intro:'Three things decide how fast a CPU works. Your mission: read the specifications, choose the upgrade that fixes each slow computer.',
 topics:'Clock speed in gigahertz; cache; cores; reading a specification',
 ranks:['Lab Director','Senior Tester','Lab Trainee','New Starter — revise and retry'],
 next:{href:'activity3.html',label:'Next: Power Cut'},
 teach:[
 {teaches:['clock'],html:`<div class="teach-card"><h3>⏱️ Clock speed</h3><p><span class="term">Clock speed</span> is how many cycles the CPU does every second. It is measured in <b>gigahertz (GHz)</b>.</p><table class="gm-tbl"><tr><th>Clock speed</th><th>Cycles every second</th></tr><tr><td>1 GHz</td><td>1 billion (one thousand million)</td></tr><tr><td>4 GHz</td><td>4 billion</td></tr></table><p>A higher clock speed means that the CPU carries out more instructions every second, so programs run faster.</p><div class="tip-box">Exam focus: do not just write “it is faster”. Write what is faster: “the CPU carries out more instructions every second”.</div></div>`},
-{teaches:['cache','cores'],html:`<div class="teach-card"><h3>📦 Cache and cores</h3><p><span class="term">Cache</span> is a small amount of very fast memory close to the CPU. It stores instructions and data that are used often. It is quicker to search than RAM, so a bigger cache means fewer trips to the RAM.</p><p>A <span class="term">core</span> is a single processor. A CPU with more than one core can run many programs at the same time.</p><table class="gm-tbl"><tr><th>Name</th><th>Number of cores</th></tr><tr><td>Dual-core</td><td>2</td></tr><tr><td>Quad-core</td><td>4</td></tr></table><div class="tip-box">Exam focus: when a question asks for the number of cores, write the number. “Dual” got no mark in 2018. The answer was 2.</div></div>`}
+{teaches:['cache','cores'],html:`<div class="teach-card"><h3>📦 Cache and cores</h3><p><span class="term">Cache</span> is a small amount of very fast memory close to the CPU. It stores instructions and data that are used often. It is quicker to search than RAM (the computer’s main memory). A bigger cache holds more, so the CPU makes fewer trips to the RAM.</p><p>A <span class="term">core</span> is a single processor. A CPU with more than one core can work on more than one program at the same time.</p><table class="gm-tbl"><tr><th>Name</th><th>Number of cores</th></tr><tr><td>Dual-core</td><td>2</td></tr><tr><td>Quad-core</td><td>4</td></tr></table><div class="tip-box">Exam focus: when a question asks for the number of cores, write the number. “Dual” got no mark in 2018. The answer was 2.</div></div>`}
 ],
 rounds:[
 {title:'Speed Lab',teachAt:[0,1],mode:'sim',sim:'lab',heading:'Read it, then fix it',tip:'Find out what is slowing the computer down before you choose.',tasks:[]},
@@ -1571,7 +1571,7 @@ rounds:[
  {type:'classify',text:'A single processor',answer:'cores',src:'TB p23',feedback:'A core is a processor.'},
  {type:'classify',text:'Quad means that there are four',answer:'cores',src:'TB p23',feedback:'A quad-core CPU has four processors.'},
  {type:'classify',text:'Dual means that there are two',answer:'cores',src:'PP 2018 Q5(a)(i)',feedback:'A dual-core CPU has two processors.'},
- {type:'classify',text:'More of them means many programs can run at the same time',answer:'cores',src:'TB p23',feedback:'Each processor can do its own work.'}]},
+ {type:'classify',text:'More of them means the CPU can work on more programs at the same time',answer:'cores',src:'TB p23',feedback:'Each processor can do its own work.'}]},
 {title:'Exam Room',heading:'Real CCEA exam questions',teachAt:[],boss:{icon:'🐌',name:'The Slow Machine'},tip:'Say what is faster.',
  pool:[[[PP.sp2018ai,PP.sp2018aii,PP.sp2021c,PP.sp2021d,PP.sp2022c,PP.sp2025clk,PP.sp2025cache,PP.sp2026b,PP.sp2026cache],6]],tasks:[]}
 ]};

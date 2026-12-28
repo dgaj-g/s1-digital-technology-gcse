@@ -4,7 +4,7 @@ const ND_LOST=['The case is not solved yet','Read the lessons about the CPU agai
 const ND_CASES=[
  {job:'Counts which instruction is next.',words:['Program','counter'],clue:1,why:'a <b>counter</b> counts. The program counter counts which instruction is next.'},
  {job:'Holds where to look in memory.',words:['Memory','address','register'],clue:1,why:'an <b>address</b> tells you where to look. This register holds the address in memory.'},
- {job:'Holds what came back from memory.',words:['Memory','data','register'],clue:1,why:'<b>data</b> is what comes back from memory, and this register holds it.'},
+ {job:'Holds data going to or coming from memory.',words:['Memory','data','register'],clue:1,why:'<b>data</b> goes to memory and comes back from it, and this register holds it.'},
  {job:'Does sums and compares values.',words:['Arithmetic','logic','unit'],clue:0,also:1,why:'<b>arithmetic</b> means sums and <b>logic</b> means comparing values.'},
  {job:'Is in charge of fetch, decode and execute.',words:['Control','unit'],clue:0,why:'to <b>control</b> something is to be in charge of it.'}
 ];
@@ -16,7 +16,7 @@ const ND_WHO=[
  {q:'I hold data that has just come from memory.',a:2,why:'the memory data register holds data going to or from memory.'},
  {q:'I fetch and decode each instruction.',a:5,why:'the control unit is in charge of fetch, decode and execute.'}
 ];
-function ndOpts(a){return gmShuffle([a,...gmShuffle(ND_NAMES.map((_,i)=>i).filter(i=>i!==a)).slice(0,3)]).map(i=>({label:ND_NAMES[i],ok:i===a}));}
+function ndOpts(a){return gmShuffle([a,...gmShuffle(ND_NAMES.map((_,i)=>i).filter(i=>i!==a&&!(a===0&&(i===1||i===3)))).slice(0,3)]).map(i=>({label:ND_NAMES[i],ok:i===a}));}
 function sim_detective(area,finish){
   gmOpen(area,{title:'Name Detective',icon:'🔎',stages:['Find the clue word','Name the part'],lives:3,finish,bot:'🔎'});
   gmBanner('Five names, five clues','Each part of the CPU has a clue to its job in its name. Read the job, then click the word in the name that gives it away. A wrong answer costs a life.','🔎 Start',()=>ndClue(0));
@@ -38,7 +38,7 @@ function ndClue(i){
 function ndWho(){
   gmStage(1);
   ddRun(gmShuffle(ND_WHO).map((w,i)=>nx=>ddAsk({q:`<span class="dd-count">Job ${i+1} of ${ND_WHO.length}</span>“${w.q}” Which part of the CPU is speaking?`,panel:'',opts:ndOpts(w.a),why:w.why,next:nx,lost:ND_LOST})),
-    ()=>gmEnd(gmStars(GM.lives,3),'Case solved','You found the clue in every name and matched each part of the CPU to its job.'));
+    ()=>gmEnd(gmStars(GM.lives,3),'Case solved','You have been through every name and every job in the CPU.'));
 }
 /* second mini-game: the pupil is the control unit for the sum 7 + 5 */
 const CY_LOST=['The calculator stopped','Read the lesson about fetch, decode and execute again, then have another go.'];
@@ -53,7 +53,7 @@ function sim_cycle(area,finish){
   gmOpen(area,{title:'Run the calculator',icon:'🧮',stages:['Fetch, decode, execute'],lives:3,finish,bot:'🧮'});
   gmBanner('You are the control unit','A phone calculator is about to work out 7 + 5. Tell the CPU what to do at each point: fetch, decode or execute. A wrong answer costs a life.','🧮 Start',()=>{
     gmStage(0);
-    ddRun(CY.map((c,i)=>nx=>ddAsk({q:`<span class="dd-count">${i+1} of ${CY.length}</span>${c.q}`,panel:`<div class="hw-calc"><div class="hw-screen">${i<4?'7 + 5':'7 + 5 ='}</div><div class="hw-cap">The calculator screen</div></div>`,opts:['Fetch','Decode','Execute'].map(o=>({label:o,ok:o===c.a})),why:c.why,next:nx,lost:CY_LOST})),
+    ddRun(CY.map((c,i)=>nx=>ddAsk({q:`<span class="dd-count">${i+1} of ${CY.length}</span>${c.q}`,panel:`<div class="hw-calc"><div class="hw-screen">7 + 5 =</div><div class="hw-cap">The calculator screen</div></div>`,opts:['Fetch','Decode','Execute'].map(o=>({label:o,ok:o===c.a})),why:c.why,next:nx,lost:CY_LOST})),
       ()=>gmEnd(gmStars(GM.lives,3),'The screen shows 12','You ran the fetch-execute cycle: fetch, decode, execute, then back to fetch.'));
   });
 }
@@ -66,7 +66,7 @@ next:{href:'activity2.html',label:'Next: Speed Lab'},
 teach:[
 {teaches:['cpu','cycle'],html:`<div class="teach-card"><h3>🧠 The CPU</h3><p><span class="term">CPU</span> stands for <b>Central Processing Unit</b>. It is often called the brain of the computer. It processes data and instructions, and it manages what the computer does.</p><p>A program is a sequence of instructions. The CPU does the same three things with each one:</p><table class="gm-tbl"><tr><th>Step</th><th>What happens</th></tr><tr><td><b>Fetch</b></td><td>Get the next instruction from memory.</td></tr><tr><td><b>Decode</b></td><td>Work out what it means.</td></tr><tr><td><b>Execute</b></td><td>Do it.</td></tr></table><p>Then it goes back to fetch. This is the <span class="term">fetch-execute cycle</span>.</p></div>`},
 {teaches:['cu','alu','ias'],html:`<div class="teach-card"><h3>🏢 Three main parts of the CPU</h3><table class="gm-tbl"><tr><th>Part</th><th>Its job</th></tr><tr><td><b>Control unit</b></td><td>Is in charge of fetch, decode and execute.</td></tr><tr><td><b>Arithmetic logic unit (ALU)</b></td><td>Does sums (arithmetic) and compares values (logic), for example “is 7 greater than 5?”</td></tr><tr><td><b>Immediate access store (IAS)</b></td><td>Stores programs and data temporarily while they are being used. The CPU can get into it immediately.</td></tr></table><div class="tip-box">Exam focus: write “Immediate Access Store”. The word “Storage” was not accepted.</div></div>`},
-{teaches:['register','pc','mar','mdr','iar','clock-given','cache-given'],html:`<div class="teach-card"><h3>🔎 The registers</h3><p>A <span class="term">register</span> is a tiny, very fast store inside the CPU. It holds one thing for a short time.</p><table class="gm-tbl"><tr><th>Register</th><th>What it holds</th></tr><tr><td>Program <b>counter</b></td><td>The address of the next instruction. It counts which one is next.</td></tr><tr><td>Memory <b>address</b> register</td><td>Where to look in memory.</td></tr><tr><td>Memory <b>data</b> register</td><td>What came back from memory.</td></tr><tr><td><b>Instruction</b> address register</td><td>The instruction being carried out now.</td></tr></table><p>Two more words appear beside these in exam questions. <b>Clock speed</b> is how fast the CPU works, in gigahertz. <b>Cache</b> is a small amount of very fast memory close to the CPU. You will use both in Speed Lab.</p><div class="tip-box">Exam focus: the clue is in the name. The one to be careful with is the instruction address register. It holds an instruction, not an address.</div></div>`}
+{teaches:['register','pc','mar','mdr','iar','clock-given','cache-given'],html:`<div class="teach-card"><h3>🔎 The registers</h3><p>A <span class="term">register</span> is a tiny, very fast store inside the CPU. It holds one thing for a short time.</p><table class="gm-tbl"><tr><th>Register</th><th>What it holds</th></tr><tr><td>Program <b>counter</b></td><td>The address of the next instruction. It counts which one is next.</td></tr><tr><td>Memory <b>address</b> register</td><td>Where to look in memory.</td></tr><tr><td>Memory <b>data</b> register</td><td>Data going to memory or coming from it.</td></tr><tr><td><b>Instruction</b> address register</td><td>The instruction being carried out now.</td></tr></table><p>Two more words appear beside these in exam questions. <b>Clock speed</b> is how fast the CPU works, in gigahertz. <b>Cache</b> is a small amount of very fast memory close to the CPU. You will use both in Speed Lab.</p><div class="tip-box">Exam focus: the clue is in the name. The one to be careful with is the instruction address register. It holds an instruction, not an address.</div></div>`}
 ],
 rounds:[
 {title:'Find the clue',teachAt:[0,1,2],mode:'sim',sim:'detective',heading:'What does each name tell you?',tip:'Look for the word that matches the job.',tasks:[]},
@@ -82,9 +82,9 @@ rounds:[
  {type:'classify',text:'Decodes an instruction',answer:'cu',src:'PP 2024 Q5(a)',feedback:'The control unit is in charge of decoding.'},
  {type:'classify',text:'Manages how instructions are carried out',answer:'cu',src:'PP 2019 Q5(c)(ii)',feedback:'To manage is to be in charge.'},
  {type:'classify',text:'Is in charge of the fetch-execute cycle',answer:'cu',src:'PP 2025 Q13',feedback:'To control is to be in charge.'},
- {type:'classify',text:'Decides which instruction to carry out next',answer:'cu',src:'PP 2019 Q5(c)(ii)',feedback:'The control unit makes this decision.'},
- {type:'classify',text:'Holds a program while it is being used',answer:'ias',src:'PP 2022 Q4',feedback:'A store holds things.'},
- {type:'classify',text:'Holds data temporarily while it is being used',answer:'ias',src:'PP 2022 Q4',feedback:'A store holds things.'},
+ {type:'classify',text:'Decides which instruction to carry out next',answer:'cu',src:'PP 2019 Q5(c)(ii)',feedback:'The control unit is in charge, so it decides what happens next.'},
+ {type:'classify',text:'Holds a program while it is being used',answer:'ias',src:'PP 2022 Q4',feedback:'The immediate access store holds programs and data while they are being used.'},
+ {type:'classify',text:'Holds data temporarily while it is being used',answer:'ias',src:'PP 2022 Q4',feedback:'The immediate access store holds programs and data while they are being used.'},
  {type:'classify',text:'A store that the CPU can get into immediately',answer:'ias',src:'TB p22',feedback:'Immediate access means it can be used straight away.'},
  {type:'classify',text:'Where instructions wait to be fetched',answer:'ias',src:'Practice, TB p22',feedback:'Instructions are fetched from the store.'}]},
 {title:'Exam Room',heading:'Real CCEA exam questions',teachAt:[],boss:{icon:'🕵️',name:'The Name Thief'},tip:'Find the clue in the name before you answer.',

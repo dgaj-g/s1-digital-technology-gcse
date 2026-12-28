@@ -1205,7 +1205,7 @@ cp2022alu:{shape:'role-alu',needs:['alu'],type:'pick',src:'PP 2022 Q4',ref:'2022
 cp2022ias:{shape:'role-ias',needs:['ias'],type:'pick',src:'PP 2022 Q4',ref:'2022 Q4, second part · 2 marks',need:2,
   q:'What role does the Immediate Access Store (IAS) perform in the CPU? Choose the two lines that get the two marks.',
   options:[{text:'It stores programs and data temporarily while they are being used',ok:true},{text:'It is essential to the fetch-execute cycle',ok:true},{text:'It stores files permanently',ok:false},{text:'It carries out calculations',ok:false}],
-  feedback:'Mark scheme: stores programs and data temporarily while being used (1); essential to the fetch-execute cycle (1).'},
+  feedback:'Mark scheme: stores programs and data temporarily while being used (1); essential to the fetch-execute cycle (1), because instructions are fetched from it.'},
 cp2024a:{shape:'match-terms',needs:['alu','cu','cache-given'],type:'match',src:'PP 2024 Q5(a)',ref:'2024 Q5(a) · 3 marks',
   q:'For each description choose the term that best matches it. (Not all terms will be used.)',
   pairs:[{term:'Cache',def:'A small amount of high-speed memory close to the processor'},{term:'Control Unit',def:'Responsible for fetching and decoding instructions'},{term:'Arithmetic and Logic Unit',def:'Carries out calculations and comparisons'}],spare:['Program Counter'],
@@ -1213,7 +1213,7 @@ cp2024a:{shape:'match-terms',needs:['alu','cu','cache-given'],type:'match',src:'
 cp2024b:{shape:'gaps',needs:['cpu'],type:'fill',src:'PP 2024 Q5(b)',ref:'2024 Q5(b) · 2 marks',
   q:'Complete the sentence using the words supplied. Not all words will be used.',bank:['Memorise','Processing','Manage'],
   text:'The main purpose of the CPU is to [[Manage]] the functions of a computer by [[Processing]] data and instructions.',
-  feedback:'Mark scheme: manage, processing.'},
+  feedback:'Mark scheme: manage, processing. The CPU processes data and instructions, and so manages what the computer does.'},
 cp2025a:{shape:'cpu-purpose',needs:['cpu'],type:'mcq',src:'PP 2025 Q7(a)',ref:'2025 Q7(a) · 1 mark',
   q:'The Central Processing Unit (CPU) in a computer system serves as the “brain” of the computer. Which one of the following statements best describes the purpose of the CPU?',
   options:['Storing data and files.','Processes data.','Control the flow of electricity in a computer system.'],answer:1,
@@ -1245,7 +1245,7 @@ sp2018ai:{shape:'read-spec',needs:['clock','cache','cores'],fig:'2018_laptop.png
   feedback:'Mark scheme: 2.5 GHz / 3.1 GHz, 3 MB, 2. The word “Dual” got no mark, because the question asked for a number.'},
 sp2018aii:{shape:'clock-impact',needs:['clock'],type:'mcq',src:'PP 2018 Q5(a)(ii)',ref:'2018 Q5(a)(ii) · 1 mark',
   q:'How does the clock speed impact on the performance of the central processing unit?',
-  options:['The higher the clock speed, the more instruction cycles it does each second','The higher the clock speed, the more files it can store','The higher the clock speed, the more cores it has','The higher the clock speed, the more RAM it has'],answer:0,
+  options:['The higher the clock speed, the more cycles it does each second','The higher the clock speed, the more files it can store','The higher the clock speed, the more cores it has','The higher the clock speed, the more RAM it has'],answer:0,
   feedback:'Mark scheme: it influences the speed at which the CPU executes commands, or a higher clock speed means more instruction cycles per second.'},
 sp2021c:{shape:'ghz',needs:['clock'],type:'mcq',src:'PP 2021 Q5(c)',ref:'2021 Q5(c) · 1 mark',
   q:'The speed that the CPU operates at is measured in cycles per second. One cycle per second equals one Hertz. How many instructions will a CPU with a clock speed of 4 GHz carry out per second?',
@@ -1266,7 +1266,7 @@ sp2025clk:{shape:'one-term',needs:['clock'],type:'mcq',src:'PP 2025 Q13',ref:'20
 sp2025cache:{shape:'one-term',needs:['cache'],type:'mcq',src:'PP 2025 Q13',ref:'2025 Q13 · 1 mark',
   q:'Which term matches this definition? “A type of very fast memory situated on or very close to the CPU.”',
   options:['Cache','Hard Drive','Memory-Pen','Switch'],answer:0,
-  feedback:'Mark scheme: cache.'},
+  feedback:'Mark scheme: cache. It is the very fast memory on or close to the CPU.'},
 sp2026b:{shape:'clock-benefit',needs:['clock'],type:'pick',src:'PP 2026 Q7(b)',ref:'2026 Q7(b) · 2 marks',need:2,
   q:'The sales adviser informs Riek that she needs a computer with a clock speed between 2.5 GHz and 4.0 GHz. What is the benefit of a computer having a high clock speed? Choose the two lines that get the two marks.',
   options:[{text:'It can process more instructions every second',ok:true},{text:'Tasks are carried out faster',ok:true},{text:'It can hold more files',ok:false},{text:'It does not lose data when it is switched off',ok:false}],
@@ -1282,7 +1282,7 @@ me2019ai:{shape:'read-spec',needs:['ram'],fig:'2019_spec.png',type:'mcq',src:'PP
   feedback:'Mark scheme: 16 GB. 12 MB is the cache. 2 TB is the hard disk drive and 256 GB is the solid state drive, and both of those are storage.'},
 me2019aii:{shape:'rom-purpose',needs:['rom'],type:'pick',src:'PP 2019 Q5(a)(ii)',ref:'2019 Q5(a)(ii) · 2 marks',need:2,
   q:'What is the purpose of ROM in a computer system? Choose the two lines that get the two marks.',
-  options:[{text:'It is Read Only Memory: its contents are permanent (non-volatile)',ok:true},{text:'It stores the boot up program',ok:true},{text:'It stores the programs the user has open',ok:false},{text:'It loses its contents when the computer is switched off',ok:false}],
+  options:[{text:'It is Read Only Memory: its contents are permanent',ok:true},{text:'It stores the boot up program',ok:true},{text:'It stores the programs the user has open',ok:false},{text:'It loses its contents when the computer is switched off',ok:false}],
   feedback:'Mark scheme: Read Only Memory, or non-volatile or permanent (1); stores the boot up instructions or program (1).'},
 me2022a:{shape:'non-volatile-list',needs:['ram','rom','cache-volatile'],type:'mcq',keepOrder:true,src:'PP 2022 Q1(a)',ref:'2022 Q1(a) · 1 mark',
   q:'Which statement contains only non-volatile devices?',
@@ -1291,7 +1291,7 @@ me2022a:{shape:'non-volatile-list',needs:['ram','rom','cache-volatile'],type:'mc
 me2024c:{shape:'ram-or-rom',needs:['ram','rom'],type:'fill',src:'PP 2024 Q5(c)',ref:'2024 Q5(c) · 4 marks',
   q:'Elsie is producing a table to help her understand the differences between RAM and ROM. Choose RAM or ROM for each statement.',bank:['RAM','ROM'],
   text:'The memory is non-volatile: [[ROM]]<br><br>Data is read only and cannot be changed: [[ROM]]<br><br>Data will be lost when the computer is turned off: [[RAM]]<br><br>Stores current data and instructions that are being used: [[RAM]]',
-  feedback:'Mark scheme: ROM, ROM, RAM, RAM.'},
+  feedback:'Mark scheme: ROM, ROM, RAM, RAM. ROM is read only and keeps its contents. RAM holds what is in use and loses it without power.'},
 me2025ram:{shape:'one-term',needs:['ram'],type:'mcq',src:'PP 2025 Q13',ref:'2025 Q13 · 1 mark',
   q:'Which term matches this definition? “A type of computer short-term memory.”',
   options:['RAM','Hard Drive','Memory-Pen','Intranet'],answer:0,
@@ -1299,7 +1299,7 @@ me2025ram:{shape:'one-term',needs:['ram'],type:'mcq',src:'PP 2025 Q13',ref:'2025
 me2026ci:{shape:'which-memory',needs:['ram','rom'],type:'mcq',src:'PP 2026 Q7(c)(i)',ref:'2026 Q7(c)(i) · 1 mark',
   q:'Computers have different types of memory. Which type of memory is non-volatile and permanently stores data?',
   options:['ROM','RAM','Cache'],answer:0,
-  feedback:'Mark scheme: ROM.'},
+  feedback:'Mark scheme: ROM. It keeps its contents when the power goes off.'},
 me2026cii:{shape:'which-memory',needs:['ram','rom'],type:'mcq',src:'PP 2026 Q7(c)(ii)',ref:'2026 Q7(c)(ii) · 1 mark',
   q:'Computers have different types of memory. Which type of memory loses its contents when the computer is turned off?',
   options:['RAM','ROM'],answer:0,
@@ -1312,11 +1312,11 @@ io2021a:{shape:'laser-features',needs:['laser'],type:'pick',src:'PP 2021 Q7(a)',
 io2022ai:{shape:'name-device',needs:['3d'],type:'mcq',src:'PP 2022 Q5(a)(i)',ref:'2022 Q5(a)(i) · 1 mark',
   q:'John owns a small engineering company and is updating his hardware. He needs a printer to produce models of his products. What type of printer can print a product in layers?',
   options:['3D printer','Laser printer','Graphics digitiser','Touch screen'],answer:0,
-  feedback:'Mark scheme: 3D printer.'},
+  feedback:'Mark scheme: 3D printer. It builds a solid object one layer at a time.'},
 io2022aii:{shape:'adv-disadv',needs:['3d'],type:'pick',src:'PP 2022 Q5(a)(ii)',ref:'2022 Q5(a)(ii) · 2 marks',need:2,
   q:'John owns a small engineering company. He needs a 3D printer to produce models of his products. Describe one advantage and one disadvantage of using this type of printer. Choose the two lines that get the two marks.',
-  options:[{text:'Advantage: it can use different materials to make a prototype',ok:true},{text:'Disadvantage: it is not economical for making large numbers of a product',ok:true},{text:'Advantage: it is faster',ok:false},{text:'Disadvantage: it needs a flat surface to move on',ok:false}],
-  feedback:'Mark scheme. Advantage: different materials, 3D model or prototype, streamlines production (1). Disadvantage: expensive to buy or run, not economical on a large scale (1).'},
+  options:[{text:'Advantage: it can use different materials to make a prototype',ok:true},{text:'Disadvantage: it is not economical for making large numbers of a product',ok:true},{text:'Advantage: it is cheap to buy',ok:false},{text:'Disadvantage: it needs a flat surface to move on',ok:false}],
+  feedback:'Mark scheme. Advantage: different materials, 3D model or prototype, streamlines production, which means it makes it quicker and simpler (1). Disadvantage: expensive to buy or run, not economical on a large scale (1).'},
 io2022c:{shape:'digitiser-help',needs:['digitiser'],type:'pick',src:'PP 2022 Q5(c)',ref:'2022 Q5(c) · 2 marks',need:2,
   q:'John owns a small engineering company. He also uses a graphic digitiser. Describe how this might assist his engineering company to produce digital images. Choose the two lines that get the two marks.',
   options:[{text:'A stylus is used to draw freehand images',ok:true},{text:'The image is stored directly on the computer, so it can be edited',ok:true},{text:'It prints the image in layers',ok:false},{text:'It turns speech into text',ok:false}],
@@ -1340,24 +1340,24 @@ io2025c:{shape:'match-devices',needs:['mic','digitiser','touch','3d'],type:'matc
 io2026laser:{shape:'name-device',needs:['laser'],type:'mcq',src:'PP 2026 Q10',ref:'2026 Q10 · 1 mark',
   q:'Which term matches this definition? “Produces high quality printouts very quickly”',
   options:['Laser Printer','Register','Cache','Switch'],answer:0,
-  feedback:'Mark scheme: laser printer.'},
+  feedback:'Mark scheme: laser printer. It prints quickly and the quality is high.'},
 /* ---------- storage ---------- */
 st2018aiii:{shape:'describe-ssd',needs:['ssd'],fig:'2018_laptop.png',type:'pick',src:'PP 2018 Q5(a)(iii)',ref:'2018 Q5(a)(iii) · 2 marks',need:2,
   q:'John has purchased a laptop computer. The table below shows some of the technical specification for the laptop.[FIG]Describe the characteristics of the storage device provided with John’s laptop. Choose the two lines that get the two marks.',
   options:[{text:'It has no moving parts',ok:true},{text:'It is faster than a traditional hard drive',ok:true},{text:'It stores data on spinning discs',ok:false},{text:'It loses its data when the laptop is switched off',ok:false}],
-  feedback:'Mark scheme, any two: solid state (drive); no moving parts; flash memory; non-volatile; does not need to be defragmented; faster than a traditional hard drive.'},
+  feedback:'Mark scheme, any two: solid state (drive); no moving parts; flash memory; non-volatile; does not need to be defragmented (have its files tidied up); faster than a traditional hard drive.'},
 st2019aiii:{shape:'ssd-advantage',needs:['ssd'],fig:'2019_spec.png',type:'mcq',src:'PP 2019 Q5(a)(iii)',ref:'2019 Q5(a)(iii) · 1 mark',
   q:'The following is a section of the specification for John’s computer system.[FIG]Give one advantage of John’s computer having a Solid State Drive.',
   options:['It is faster than a traditional hard drive','It is faster','It is cheaper per gigabyte than a hard drive','It holds more than the hard drive'],answer:0,
-  feedback:'Mark scheme, any one: faster than a traditional hard drive; no moving parts; plug and play. Say faster than what.'},
+  feedback:'Mark scheme, any one: faster than a traditional hard drive; no moving parts; plug and play (works as soon as it is plugged in). Say faster than what.'},
 st2021b:{shape:'ssd-advantage',needs:['ssd','hdd'],type:'pick',src:'PP 2021 Q7(b)',ref:'2021 Q7(b) · 2 marks',need:2,
   q:'John runs a small joinery business. He is going to change his PC to one which has a solid state drive. Describe the advantage of using a solid state drive instead of a hard disk drive. Choose the two lines that get the two marks.',
   options:[{text:'It has no moving parts',ok:true},{text:'It is therefore quicker to retrieve data than a hard disk drive',ok:true},{text:'It costs less for each gigabyte',ok:false},{text:'It uses a laser to read the data',ok:false}],
-  feedback:'Mark scheme, any two: no moving parts; quicker data retrieval; more resilient against damage; consumes less power.'},
+  feedback:'Mark scheme, any two: no moving parts; quicker data retrieval; more resilient against damage (harder to damage); consumes less power.'},
 st2022q2:{shape:'match-storage',needs:['bluray','capacity'],type:'match',src:'PP 2022 Q2',ref:'2022 Q2 · 3 marks',
   q:'Select the correct term that matches each statement. (Not all terms are required.)',
   pairs:[{term:'Optical Storage',def:'Uses a laser to read and write dark and light locations as bits. Examples include CDs and Blu-Ray disks'},{term:'Capacity',def:'The amount of data that a storage medium can hold'},{term:'Cloud Storage',def:'Holds data at a remote location'}],spare:['Portability','Magnetic Storage'],
-  feedback:'Mark scheme: optical storage, capacity, cloud storage.'},
+  feedback:'Mark scheme: optical storage, capacity, cloud storage. A laser means optical, amount held means capacity, remote location means cloud.'},
 st2022a:{shape:'non-volatile-list',needs:['ssd','hdd','volatile'],type:'mcq',keepOrder:true,src:'PP 2022 Q1(a)',ref:'2022 Q1(a) · 1 mark',
   q:'Which statement contains only non-volatile devices?',
   options:['RAM, ROM, Cache, SSD','RAM, Cache, SSD, Hard Disk Drive','SSD, Hard Disk Drive, ROM, DVD','SSD, Hard Disk Drive, Cache, ROM'],answer:2,
@@ -1521,20 +1521,20 @@ const SR_DEV={hdd:{n:'Hard disk drive',img:'hdd'},ssd:{n:'Solid state drive',img
 const SR_CUST=[
  {n:'Leah, camogie club',t:'Leah records every match. The club has hundreds of long videos to keep on the computer in the office, at the lowest cost.',ok:'hdd',
   bad:{ssd:'The club ran out of money before it had enough space. A solid state drive costs more for each gigabyte.',blu:'Leah has to keep swapping discs, because one disc cannot hold hundreds of long videos.',usb:'The memory stick was full after a few matches.'},
-  opts:[['It costs less for each gigabyte than a solid state drive.',1],['It is cheap.',0,'say what costs less, and less than what.'],['It has no moving parts.',0,'a hard disk drive does have moving parts.']],why:'a hard disk drive costs less for each gigabyte, and it holds a large amount.'},
+  opts:[['It costs less for each gigabyte than a solid state drive.',1],['It is cheap, so the club will not have to spend very much.',0,'say what costs less, and less than what.'],['It has no moving parts, so it will not break as easily.',0,'a hard disk drive does have moving parts.']],why:'a hard disk drive costs less for each gigabyte, and it holds a large amount.'},
  {n:'Tom, delivery driver',t:'Tom’s laptop is in a van that bumps along the road all day. He needs his maps program to open quickly.',ok:'ssd',
   bad:{hdd:'The van hit a bump and the drive stopped working. A hard disk drive has moving parts.',blu:'A laptop cannot run its maps program quickly from a disc.',usb:'A memory stick is for carrying files. The laptop needs a drive inside it for its programs.'},
-  opts:[['It has no moving parts, so bumps are less likely to break it.',1],['It is faster.',0,'say what is faster, and faster than what.'],['It costs less for each gigabyte than a hard disk drive.',0,'a solid state drive costs more for each gigabyte.']],why:'a solid state drive has no moving parts, and it opens programs faster than a hard disk drive.'},
+  opts:[['It has no moving parts, so bumps are less likely to break it.',1],['It is faster, so it is the better one for a driver.',0,'say what is faster, and faster than what.'],['It costs less for each gigabyte than a hard disk drive.',0,'a solid state drive costs more for each gigabyte.']],why:'a solid state drive has no moving parts, and it opens programs faster than a hard disk drive.'},
  {n:'The Harbour Lights, a band',t:'The band filmed its concert in high definition. Fans will buy the film in a shop and play it in the disc player under the television.',ok:'blu',
   bad:{hdd:'Nobody wants to buy a whole hard disk drive to watch one film, and it does not fit in a disc player.',ssd:'Nobody wants to buy a whole solid state drive to watch one film, and it does not fit in a disc player.',usb:'The memory stick does not fit in a disc player.'},
-  opts:[['One disc can hold over 50 GB, which is enough for a high definition film.',1],['It looks good.',0,'say why the disc is right for a high definition film.'],['It keeps the film in RAM.',0,'RAM loses its contents when the power goes off.']],why:'a Blu-ray disc holds over 50 GB, more than ten times as much as a DVD, so a high definition film fits on it.'},
+  opts:[['One disc can hold over 50 GB, which is enough for a high definition film.',1],['It looks very good, so the fans will enjoy watching the concert.',0,'say why the disc is right for a high definition film.'],['It keeps the film in RAM, so it is ready to play straight away.',0,'RAM loses its contents when the power goes off.']],why:'a Blu-ray disc holds up to 50 GB, about ten times as much as a DVD, so a high definition film fits on it.'},
  {n:'Mia, S1 pupil',t:'Mia made a slideshow at home. She wants to put it in her pocket, bring it to school and open it on a school computer.',ok:'usb',
   bad:{hdd:'Mia had to take the drive out of the computer and carry it to school.',ssd:'Mia had to take the drive out of the computer and carry it to school.',blu:'The school computer has no disc drive, so the slideshow does not open.'},
-  opts:[['It is small and light, so it is easy to carry between computers.',1],['It is useful.',0,'say what makes it useful for Mia.'],['It loses its files when it is unplugged.',0,'it is non-volatile, so it keeps its files.']],why:'a USB memory stick is small and light, and it works when you plug it in.'}
+  opts:[['It is small and light, so it is easy to carry between computers.',1],['It is useful, so Mia can do lots of different things with it.',0,'say what makes it useful for Mia.'],['It clears its files when unplugged, so her work stays private.',0,'it is non-volatile, so it keeps its files.']],why:'a USB memory stick is small and light, and it works when you plug it in.'}
 ];
 function sim_rescue(area,finish){
   gmOpen(area,{title:'Storage Rescue',icon:'💾',stages:['Test the drives','Help the customers'],lives:4,finish,bot:'💾'});
-  gmBanner('Welcome to the test bench','There are two drives on the bench. For each test, say what you think will happen, then watch the test. After that, four customers need your help. A wrong answer costs a life.','💾 Start testing',()=>srTest(0));
+  gmBanner('Welcome to the test bench','There are two drives on the bench. For each test, click what you think will happen, then watch. After that, help four customers: click the storage each one needs, then click the best reason. A wrong answer costs a life.','💾 Start testing',()=>srTest(0));
 }
 const srPair=(x,y)=>`<div class="hw-pair"><div><img class="hw-pic" src="img/hdd.jpg" alt="Hard disk drive"><b>Hard disk drive</b><div>${x||'&nbsp;'}</div></div><div><img class="hw-pic" src="img/ssd.jpg" alt="Solid state drive"><b>Solid state drive</b><div>${y||'&nbsp;'}</div></div></div>`;
 function srTest(i){
@@ -1561,7 +1561,7 @@ function srHelp(i){
   if(i>=SR_CUST.length)return gmEnd(gmStars(GM.lives,GM.maxLives),'Every customer has the right storage','You chose for each customer and gave a reason that fits.');
   gmStage(1);GM.state='play';gmMsg('');const c=SR_CUST[i],gone=[],order=gmShuffle(Object.keys(SR_DEV));
   const draw=win=>{
-    $('gmMain').innerHTML=`<div class="gm-q"><span class="dd-count">Customer ${i+1} of ${SR_CUST.length}</span><b>${c.n}</b>. ${c.t} Which storage is best?</div><div class="hw-shop">${order.map(k=>`<button class="hw-dev${win===k?' sel':''}" data-d="${k}"${gone.includes(k)||win?' disabled':''}><img src="img/${SR_DEV[k].img}.jpg" alt=""><b>${SR_DEV[k].n}</b><span>${gone.includes(k)?'Tried':win===k?'✅ Chosen':'&nbsp;'}</span></button>`).join('')}</div>`;
+    $('gmMain').innerHTML=`<div class="gm-q"><span class="dd-count">Customer ${i+1} of ${SR_CUST.length}</span><b>${c.n}</b>. ${c.t} Click the storage that is best.</div><div class="hw-shop">${order.map(k=>`<button class="hw-dev${win===k?' sel':''}" data-d="${k}"${gone.includes(k)||win?' disabled':''}><img src="img/${SR_DEV[k].img}.jpg" alt=""><b>${SR_DEV[k].n}</b><span>${gone.includes(k)?'Tried':win===k?'✅ Chosen':'&nbsp;'}</span></button>`).join('')}</div>`;
     document.querySelectorAll('.hw-dev').forEach(b=>b.onclick=()=>{
       if(GM.state!=='play')return;const k=b.dataset.d;
       if(k===c.ok){GM.state='fb';sfx('good');say('Good choice! ✅');draw(k);gmMsg(`Right: a ${hwLow(SR_DEV[k].n)} is the best choice here.`,'correct');return gmGo('Give the reason →',()=>srWhy(i));}
@@ -1582,8 +1582,8 @@ topics:'Hard disk drive; solid state drive; USB memory stick; Blu-ray; capacity;
 ranks:['Storage Expert','Senior Technician','Technician','New Starter — revise and retry'],
 next:null,
 teach:[
-{teaches:['hdd','ssd','solid','volatile'],html:`<div class="teach-card"><h3>💽 Hard disk drive and solid state drive</h3><p>Storage holds data, files and software that are not being used now. It is <span class="term">non-volatile</span>, so it keeps its contents when the power goes off. RAM and cache are volatile, so they lose theirs.</p><table class="gm-tbl"><tr><th></th><th>Hard disk drive (HDD)</th><th>Solid state drive (SSD)</th></tr><tr><td><b>How it works</b></td><td>Discs spin and read/write heads move over them</td><td>Flash memory with no moving parts</td></tr><tr><td><b>Advantage</b></td><td>Costs less for each gigabyte, and can hold more</td><td>Gets to data faster than a hard disk drive, and is less likely to break</td></tr><tr><td><b>Disadvantage</b></td><td>Moving parts can break, and it is slower than a solid state drive</td><td>Costs more for each gigabyte</td></tr></table><p>A <b>USB memory stick</b> (also called a memory pen) and a <b>memory card</b> are solid state too. They are small and easy to carry between devices.</p></div>`},
-{teaches:['bluray','capacity'],html:`<div class="teach-card"><h3>📀 Blu-ray and HD storage</h3><p>A <span class="term">Blu-ray disc</span> is <b>optical</b> storage. A laser reads and writes the data. One disc can hold over 50 GB, more than ten times as much as a DVD, so it can hold a high definition film.</p><p><span class="term">Capacity</span> is the amount of data that a storage device can hold.</p><p><span class="term">Cloud storage</span> holds your data at a remote location, and you get to it through the internet.</p><div class="tip-box">Exam focus: SSD stands for Solid State Drive. If you write that it is faster, write faster than what: “it is faster than a hard disk drive”.</div></div>`}
+{teaches:['hdd','ssd','solid','volatile'],html:`<div class="teach-card"><h3>💽 Hard disk drive and solid state drive</h3><p>Storage holds data, files and software that are not being used now. It is <span class="term">non-volatile</span>, so it keeps its contents when the power goes off. RAM and cache are volatile, so they lose theirs.</p><table class="gm-tbl"><tr><th></th><th>Hard disk drive (HDD)</th><th>Solid state drive (SSD)</th></tr><tr><td><b>How it works</b></td><td>Rigid discs spin and read/write heads move over them. Data is kept in tracks and sectors on the discs</td><td>Flash memory with no moving parts</td></tr><tr><td><b>Advantage</b></td><td>Costs less for each gigabyte, and can hold more</td><td>Gets to data faster than a hard disk drive, is less likely to break and uses less power</td></tr><tr><td><b>Disadvantage</b></td><td>Moving parts can break, and it is slower than a solid state drive</td><td>Costs more for each gigabyte</td></tr></table><p>A <b>USB memory stick</b> (also called a memory pen) and a <b>memory card</b> are solid state too. They are small and easy to carry between devices.</p></div>`},
+{teaches:['bluray','capacity'],html:`<div class="teach-card"><h3>📀 Blu-ray, capacity and cloud storage</h3><p>A <span class="term">Blu-ray disc</span> is <b>optical</b> storage. A laser reads and writes the data. One disc can hold up to 50 GB, about ten times as much as a DVD, so it can hold a high definition film.</p><p><span class="term">Capacity</span> is the amount of data that a storage device can hold.</p><p><span class="term">Cloud storage</span> holds your data at a remote location, and you get to it through the internet.</p><div class="tip-box">Exam focus: SSD stands for Solid State Drive. If you write that it is faster, write faster than what: “it is faster than a hard disk drive”.</div></div>`}
 ],
 rounds:[
 {title:'Storage Rescue',teachAt:[0,1],mode:'sim',sim:'rescue',heading:'Test them, then choose',tip:'Moving parts explain most of the differences.',tasks:[]},
@@ -1600,7 +1600,7 @@ rounds:[
  {type:'classify',text:'SSD',answer:'ssd',src:'PP 2024 Q1(d)',feedback:'SSD: Solid State Drive.'},
  {type:'classify',text:'Uses less power than a drive with spinning discs',answer:'ssd',src:'PP 2021 Q7(b)',feedback:'There is nothing to spin, so it uses less power.'},
  {type:'classify',text:'A laser reads the data',answer:'blu',src:'PP 2022 Q2',feedback:'Blu-ray is optical storage.'},
- {type:'classify',text:'Over 50 GB on one disc you can buy in a shop',answer:'blu',src:'TB p25',feedback:'That is more than ten times as much as a DVD.'},
+ {type:'classify',text:'Up to 50 GB on one disc you can buy in a shop',answer:'blu',src:'TB p25',feedback:'That is about ten times as much as a DVD.'},
  {type:'classify',text:'Optical storage',answer:'blu',src:'PP 2022 Q2',feedback:'Optical storage uses a laser.'},
  {type:'classify',text:'A high definition film for a disc player',answer:'blu',src:'TB p25',feedback:'A high definition film fits on one Blu-ray disc.'}]},
 {title:'Exam Room',heading:'Real CCEA exam questions',teachAt:[],boss:{icon:'🌪️',name:'The Data Eater'},tip:'Say what is faster, and faster than what.',
