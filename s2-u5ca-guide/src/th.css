@@ -184,7 +184,7 @@ b.term{color:var(--sw-ink);font-weight:900;border-bottom:3px solid var(--sw)}
 body.wordrag,body.wordrag *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
 .chip:hover{transform:translateY(-1px)}
 .chip.sel{background:var(--sw-ink);color:var(--white)}
-.sf.off .bank .chip:not(.used){color:var(--ink-2,#5B5675);border-color:#D9D4E6;transform:none}
+.sf.off .bank .chip:not(.used){color:var(--mute);border-color:var(--paper-rule);transform:none}
 .sf.off>.hint{visibility:hidden}
 .chip.used{background:var(--grey-chip);border-color:var(--grey-chip);color:var(--mute);cursor:default;transform:none}
 .hint{font-size:15px;color:var(--mute);font-weight:700;margin-top:8px}
@@ -256,12 +256,14 @@ body.wordrag,body.wordrag *{cursor:grabbing!important;user-select:none;-webkit-u
 .paper .phead .src{font-weight:900;font-size:17px;color:var(--mute)}
 .paper .phead .form{font-weight:700;font-size:15px;color:var(--sw-ink);background:var(--tint);padding:3px 12px;border-radius:999px}
 .paper .stem{display:grid;grid-template-columns:1fr 64px;gap:16px;align-items:start;font-size:20px;line-height:1.5;margin-bottom:16px}
+.paper .stem{white-space:pre-line}
 .paper .stem .mk{justify-self:end;font-weight:700;font-size:18px;font-family:var(--mono);color:var(--ink)}
 .paper .ctx{margin-bottom:16px}
 .paper .ctx .fig{border:2px solid var(--paper-edge);border-radius:10px;padding:12px 16px;background:var(--card);margin-bottom:10px}
 .paper .ctx .fig .cap{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:6px}
 .paper .ctx pre{margin:0;font:16px/1.5 var(--mono);white-space:pre-wrap}
 .ctx th,.ctx td{padding:4px 22px 4px 0;text-align:left}
+.paper .ctx table + p{margin-top:12px}
 .paper .ctx th{border-bottom:2px solid var(--paper-edge)}
 .ctx ul.ctxlist{margin:4px 0 12px;padding-left:24px}
 .ctx ul.ctxlist li{margin:2px 0}
@@ -519,6 +521,10 @@ body.is-th main,body.is-pair main,body.is-staff main{max-width:1420px}
 .truth td.given{text-align:center;font:900 19px var(--mono);color:var(--mute);background:var(--tint)}
 .truth td.out .fix{display:block;font:700 13px var(--mono);color:var(--right-ink);line-height:1.2}
 .truth td.out .fix:empty{display:none}
+.truth th.exprh{padding:6px 10px}.exprrow{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.exprin{width:200px;max-width:100%;box-sizing:border-box;min-width:0;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:700 17px/1.4 var(--mono);text-align:center;padding:4px 6px}
+.exprin.empty{border-color:var(--mark)}.exprin.right{background:var(--right-soft);border-color:var(--right);color:var(--right-ink)}.exprin.wrong{background:var(--mark-soft);border-color:var(--mark);color:var(--mark)}
+.exprfix{display:block;width:fit-content;margin:6px auto 0;padding:2px 8px;border-radius:6px;background:var(--right-soft);color:var(--right-ink);font:700 15px var(--mono)}
 .addwrap{overflow-x:auto;padding-bottom:4px}
 .addt{border-collapse:separate;border-spacing:5px 6px;margin:4px 0}
 .addt th{font:700 13px var(--sans);color:var(--mute);text-align:right;padding:0 6px;white-space:nowrap}
@@ -601,6 +607,7 @@ body.is-th main,body.is-pair main,body.is-staff main{max-width:1420px}
   .swt[aria-pressed="true"] .knob::after{bottom:26px}
   .swt .bitv{font-size:17px}
   .gapin{width:130px}
+  .exprin{width:158px;font-size:16px;padding:4px 3px}
 }
 
 /* ---------- Topic 1 Version 7: learn screens with animations (prototype 31 Oct 2026) ---------- */
@@ -815,6 +822,7 @@ body.is-th main,body.is-pair main,body.is-staff main{max-width:1420px}
   .srtb{min-width:0;padding:6px 8px;font-size:14px}
   .ctx table{display:block;max-width:100%;overflow-x:auto;border-spacing:0;font-size:15px}
   .ctx th,.ctx td{padding:1px 3px}
+  .ctx .onerow tr{display:block}.ctx .onerow tr:first-child{display:none}.ctx .onerow td{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:3px 0}.ctx .onerow td::before{content:attr(data-h);font-weight:700}
   .tft td.vk{width:auto;padding:0}
   .tfb{padding:6px 7px;font-size:14px}
   /* longer words: the statement on its own line, the two buttons side by side under it */
