@@ -559,9 +559,31 @@
     },
     {
      "exam": {
-      "term": "The four terms",
-      "say": "**Decomposition:** breaking large, complex problems into smaller problems. **Abstraction:** removing details that are not required to solve the problem. **Pattern recognition:** observing key characteristics and trends in the data. That means spotting what stands out, what repeats and what goes up or down. **Algorithms:** the step-by-step instructions involved in the solution. That means the steps that solve the problem.",
-      "src": "2021 Q1(d) and 2023 Q4(a) mark schemes"
+      "parts": [
+       {
+        "head": "Decomposition",
+        "say": "Breaking large, complex problems into smaller problems."
+       },
+       {
+        "head": "Abstraction",
+        "say": "Removing details that are not required to solve the problem."
+       },
+       {
+        "head": "Pattern recognition",
+        "say": "Observing key characteristics and trends in the data.",
+        "points": [
+         "That means spotting what stands out, what repeats and what goes up or down."
+        ]
+       },
+       {
+        "head": "Algorithms",
+        "say": "The step-by-step instructions involved in the solution.",
+        "points": [
+         "That means the steps that solve the problem."
+        ],
+        "src": "2021 Q1(d) and 2023 Q4(a) mark schemes"
+       }
+      ]
      }
     },
     {
@@ -729,9 +751,23 @@
     },
     {
      "exam": {
-      "term": "Decision and process symbols",
-      "say": "**Decision symbol, what it is:** a decision box, drawn as a diamond. **What it does:** it asks a question, and the result determines the path. So the answer picks which arrow you follow. **Process symbol, what it is:** a process box, drawn as a rectangle. **What it does:** it represents a single step, action or calculation.",
-      "src": "2023 Q4(b) mark scheme"
+      "parts": [
+       {
+        "head": "Decision symbol",
+        "points": [
+         "**What it is:** a decision box, drawn as a diamond.",
+         "**What it does:** it asks a question, and the result determines the path. So the answer picks which arrow you follow."
+        ]
+       },
+       {
+        "head": "Process symbol",
+        "points": [
+         "**What it is:** a process box, drawn as a rectangle.",
+         "**What it does:** it represents a single step, action or calculation."
+        ],
+        "src": "2023 Q4(b) mark scheme"
+       }
+      ]
      }
     },
     {
@@ -1287,9 +1323,28 @@
     },
     {
      "exam": {
-      "term": "Completing a flowchart with a decision",
-      "say": "The 2026 question gave 1 mark for each of these: Start, input the first number, input the second number, the condition in the diamond, the output for True, the output for False, and Stop or End. The condition is the question. Stop means the same as End. The outputs must agree with your condition. If you ask score1 > score2, the True arrow must output score1.",
-      "src": "2026 Q7(b) mark scheme"
+      "parts": [
+       {
+        "head": "Completing a flowchart with a decision",
+        "say": "The 2026 question gave 1 mark for each of these:",
+        "points": [
+         "Start",
+         "Input the first number",
+         "Input the second number",
+         "The condition in the diamond. The condition is the question.",
+         "The output for True",
+         "The output for False",
+         "Stop or End. They mean the same."
+        ]
+       },
+       {
+        "head": "Make your outputs agree with your condition",
+        "points": [
+         "If you ask score1 > score2, the True arrow must output score1."
+        ],
+        "src": "2026 Q7(b) mark scheme"
+       }
+      ]
      }
     },
     {
@@ -1929,9 +1984,24 @@
     },
     {
      "exam": {
-      "term": "A flowchart that finds an average",
-      "say": "Each of these can earn a mark. Name the variables, which is called declaring them. Give them their first values. Check the counter in a diamond. Loop back, with Yes and No on the arrows. Add each number to a running total. Add 1 to the counter. Work out the average. Output it in an input/output box. Use the Start and End symbols.",
-      "src": "2021 Q4(c) mark scheme"
+      "parts": [
+       {
+        "head": "A flowchart that finds an average",
+        "say": "Each of these can earn a mark:",
+        "points": [
+         "Use the Start and End symbols.",
+         "Name the variables, which is called declaring them.",
+         "Give them their first values.",
+         "Check the counter in a diamond.",
+         "Loop back, with Yes and No on the arrows.",
+         "Add each number to a running total.",
+         "Add 1 to the counter.",
+         "Work out the average.",
+         "Output it in an input/output box."
+        ],
+        "src": "2021 Q4(c) mark scheme"
+       }
+      ]
      }
     },
     {
@@ -2116,9 +2186,18 @@
     },
     {
      "exam": {
-      "term": "Pseudo-code",
-      "say": "Pseudo-code is a set of language independent, English-like instructions which represent a solution step by step. It uses keywords and control structures in a similar way to a programming language. Control structures are parts such as IF and ELSE that choose which lines run. It is not a graphical representation, which means a drawing. It is not source code, which means the real program.",
-      "src": "2024 Q7(b) and 2026 Q8(b) mark schemes"
+      "parts": [
+       {
+        "head": "Pseudo-code",
+        "say": "Pseudo-code is a set of language independent, English-like instructions which represent a solution step by step.",
+        "points": [
+         "It uses keywords and control structures in a similar way to a programming language. Control structures are parts such as IF and ELSE that choose which lines run.",
+         "It is not a graphical representation, which means a drawing.",
+         "It is not source code, which means the real program."
+        ],
+        "src": "2024 Q7(b) and 2026 Q8(b) mark schemes"
+       }
+      ]
      }
     },
     {
@@ -2400,9 +2479,30 @@
     },
     {
      "exam": {
-      "term": "Dry run",
-      "say": "**What it is:** a manual, paper-based run through a solution, showing the results in a table. Manual means done by hand. The solution is the program or algorithm you are testing. **What it does:** it highlights errors in the logic, because the value of each variable is checked line by line. **To create one:** draw a trace table and choose sample values, which are numbers to test with. Go through the program line by line and write the results in the table. Each line that runs gets its own row. A skipped line has no row.",
-      "src": "2022 Q8(b) and 2025 Q5(a) mark schemes"
+      "parts": [
+       {
+        "head": "What a dry run is",
+        "say": "A manual, paper-based run through a solution, showing the results in a table.",
+        "points": [
+         "Manual means done by hand.",
+         "The solution is the program or algorithm you are testing."
+        ]
+       },
+       {
+        "head": "What it does",
+        "say": "It highlights errors in the logic, because the value of each variable is checked line by line."
+       },
+       {
+        "head": "How to create one",
+        "points": [
+         "Draw a trace table.",
+         "Choose sample values, which are numbers to test with.",
+         "Go through the program line by line and write the results in the table.",
+         "Each line that runs gets its own row. A skipped line has no row."
+        ],
+        "src": "2022 Q8(b) and 2025 Q5(a) mark schemes"
+       }
+      ]
      }
     },
     {
@@ -2792,9 +2892,19 @@
     },
     {
      "exam": {
-      "term": "Trace table for a loop",
-      "say": "Each line that runs gets its own row. A skipped line has no row, and a line in a loop gets a new row each time it runs. On each row, write the value every variable holds after that line. Write in the Output column only on the row for an output line. When the loop ends, its question is false. For example, A holds 10, and 10 < 10 is false.",
-      "src": "2022 Q8(b) and 2025 Q5 mark schemes"
+      "parts": [
+       {
+        "head": "Trace table for a loop",
+        "points": [
+         "Each line that runs gets its own row. A skipped line has no row.",
+         "A line in a loop gets a new row each time it runs.",
+         "On each row, write the value every variable holds after that line.",
+         "Write in the Output column only on the row for an output line.",
+         "When the loop ends, its question is false. For example, A holds 10, and 10 < 10 is false."
+        ],
+        "src": "2022 Q8(b) and 2025 Q5 mark schemes"
+       }
+      ]
      }
     },
     {
@@ -3010,9 +3120,29 @@
     },
     {
      "exam": {
-      "term": "A data requirements table",
-      "say": "For each data item, give a name, a data type, a sample value and what it is for. Pick a data type that fits, and a sample value that follows the rules in the question. A whole number is Integer. An amount of money is Real, such as 12.50. Text is String. True or False is Boolean. If the question gives a limit, your sample value must stay inside it. For 1 to 14 nights, write 4, not 20.",
-      "src": "2019 Q9(a)(ii) mark scheme"
+      "parts": [
+       {
+        "head": "A data requirements table",
+        "say": "For each data item, give a name, a data type, a sample value and what it is for."
+       },
+       {
+        "head": "Pick a data type that fits",
+        "points": [
+         "A whole number is Integer.",
+         "An amount of money is Real, such as 12.50.",
+         "Text is String.",
+         "True or False is Boolean."
+        ]
+       },
+       {
+        "head": "Pick a sample value that follows the rules",
+        "points": [
+         "If the question gives a limit, your sample value must stay inside it.",
+         "For 1 to 14 nights, write 4, not 20."
+        ],
+        "src": "2019 Q9(a)(ii) mark scheme"
+       }
+      ]
      }
     },
     {

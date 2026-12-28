@@ -941,6 +941,7 @@ b.term{color:var(--sw-ink);font-weight:900;border-bottom:3px solid var(--sw)}
 /* ---------- answer surfaces (shared by learn tries, past paper parts and partner rounds) ---------- */
 .sf{margin-top:6px}
 .sf.off{pointer-events:none}
+.sf.off .chrun{pointer-events:auto} /* a marked flowchart can still be run */
 .sf.off .opt,.sf.off .tfb,.sf.off .chip,.sf.off .gap,.sf.off .srtb,.sf.off .dot{cursor:default}
 .opts{display:grid;gap:8px}
 .opt{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:border-color .15s,background .15s}
@@ -991,6 +992,8 @@ b.term{color:var(--sw-ink);font-weight:900;border-bottom:3px solid var(--sw)}
 body.wordrag,body.wordrag *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
 .chip:hover{transform:translateY(-1px)}
 .chip.sel{background:var(--sw-ink);color:var(--white)}
+.sf.off .bank .chip:not(.used){color:var(--ink-2,#5B5675);border-color:#D9D4E6;transform:none}
+.sf.off>.hint{visibility:hidden}
 .chip.used{background:var(--grey-chip);border-color:var(--grey-chip);color:var(--mute);cursor:default;transform:none}
 .hint{font-size:15px;color:var(--mute);font-weight:700;margin-top:8px}
 .sort{display:grid;gap:8px}
@@ -1131,6 +1134,7 @@ body.wordrag,body.wordrag *{cursor:grabbing!important;user-select:none;-webkit-u
 .diffmark{outline:3px solid var(--watch-edge);outline-offset:-3px;border-radius:12px}
 p.diffmark{padding:9px 14px;margin:10px 0 0;font-weight:700}
 .vstrip{display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:14px;font-weight:900;font-size:19px;animation:cardIn .35s both}
+.vstrip + .acts{margin-top:16px}
 .vstrip.ok{background:var(--right-soft);color:var(--right)}
 .vstrip.no{background:var(--mark-soft);color:var(--mark)}
 .vstrip .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--white);font-size:22px;flex:none}
