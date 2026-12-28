@@ -458,17 +458,23 @@ function Surface(spec, o) {
     function isGiven(r, j) { return !!(tgv[r] && tgv[r][j] != null); }
     var tv = tin.map(function (_, r) { var a = []; for (var j = 0; j < nOut; j++) a.push(isGiven(r, j) ? String(tgv[r][j]) : ""); return a; });
     var xt = el("table.truth"), xhr = el("tr"); thd.forEach(function (h, i) { var hp = String(h).split(" = "); xhr.appendChild(el("th" + (i >= nIn ? ".out" : ""), { text: hp.length > 1 ? hp[0].replace(/ /g, "\u00a0") + "\u00a0= " + hp.slice(1).join(" = ").replace(/ /g, "\u00a0") : String(h).replace(/ /g, "\u00a0") }));   /* V29: "C = A OR B" breaks only after the =, never inside A OR B */ }); var xth = el("thead"); xth.appendChild(xhr); xt.appendChild(xth); var xtb = el("tbody"); xt.appendChild(xtb);
+    var exi = null, exn = thd[nIn], exth = null;   // spec.expr: the pupil also types the expression for the output column; it travels as one more row
+    if (spec.expr) { exth = xhr.lastChild; exth.classList.add("exprh"); exi = el("input.exprin", { type: "text", attr: { maxlength: "40", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": fmt("truth.expr.aria", { n: exn }) }, on: { input: function () { exi.classList.remove("empty"); change(); } } });
+      clear(exth).appendChild(el("span.exprrow", {}, [el("span", { text: exn + " =" }), exi])); }
     tin.forEach(function (row, r) { var tr = el("tr"); tbtn.push([]); row.forEach(function (v) { tr.appendChild(el("td.in", { text: v })); });
       for (var j = 0; j < nOut; j++) (function (j) { if (isGiven(r, j)) { tbtn[r].push(null); tr.appendChild(el("td.out.given", { text: tv[r][j], attr: { "aria-label": fmt("aria.cell", { r: r + 1, c: nIn + j + 1 }) } })); return; }
         var b = el("button.tcell", { type: "button", text: "", attr: { "aria-label": fmt("aria.cell", { r: r + 1, c: nIn + j + 1 }) }, on: { click: function () { if (locked) return; var ix = tvals.indexOf(tv[r][j]); tv[r][j] = tvals[(ix + 1) % tvals.length]; paintT(); change(); } } }); tbtn[r].push(b); var td = el("td.out"); td.appendChild(b); tr.appendChild(td); })(j);
       xtb.appendChild(tr); });
-    root.appendChild(xt); root.appendChild(el("p.hint", { text: S["part.truth.hint"] })); if (spec.given) root.appendChild(el("p.hint", { text: S["truth.given"] }));
+    root.appendChild(xt); if (exi) root.appendChild(el("p.hint", { text: fmt("truth.expr.hint", { n: exn }) })); root.appendChild(el("p.hint", { text: S["part.truth.hint"] })); if (spec.given) root.appendChild(el("p.hint", { text: S["truth.given"] }));
     function paintT() { tbtn.forEach(function (row, r) { row.forEach(function (b, j) { if (!b) return; b.textContent = tv[r][j]; b.classList.toggle("set", !!tv[r][j]); }); }); }
-    api.get = function () { var any = false; tbtn.forEach(function (row, r) { row.forEach(function (b, j) { if (b && tv[r][j]) any = true; }); }); return any ? tv.map(function (row) { return row.slice(); }) : ""; };
-    api.complete = function () { return tv.every(function (row) { return row.every(function (x) { return !!x; }); }); };
-    api.set = function (v) { var rows = Array.isArray(v) ? v : []; tv = tin.map(function (_, r) { var a = []; for (var j = 0; j < nOut; j++) a.push(isGiven(r, j) ? String(tgv[r][j]) : String((rows[r] || [])[j] || "")); return a; }); paintT(); };
-    api.verdict = function (res, rv) { var k = 0, all = true, want = (rv && rv.ansKey) || []; tbtn.forEach(function (row, r) { row.forEach(function (b, j) { if (!b) return; var ok = res.cells && res.cells[k++] === 1; if (!ok) all = false; b.classList.add(ok ? "right" : "wrong"); var td = b.parentNode, fx = td.querySelector(".fix") || td.appendChild(el("span.fix")); fx.textContent = !ok && want[r] && want[r][j] != null ? String(want[r][j]) : ""; }); }); return all; };
-    api.clearMarks = function () { tbtn.forEach(function (row) { row.forEach(function (b) { if (!b) return; b.classList.remove("right", "wrong"); var fx = b.parentNode.querySelector(".fix"); if (fx) fx.textContent = ""; }); }); };
+    api.get = function () { var any = false; tbtn.forEach(function (row, r) { row.forEach(function (b, j) { if (b && tv[r][j]) any = true; }); }); if (exi && exi.value.trim()) any = true; return any ? tv.map(function (row) { return row.slice(); }).concat(exi ? [[exi.value.trim()]] : []) : ""; };
+    api.complete = function () { return (!exi || !!exi.value.trim()) && tv.every(function (row) { return row.every(function (x) { return !!x; }); }); };
+    api.set = function (v) { var rows = Array.isArray(v) ? v : []; tv = tin.map(function (_, r) { var a = []; for (var j = 0; j < nOut; j++) a.push(isGiven(r, j) ? String(tgv[r][j]) : String((rows[r] || [])[j] || "")); return a; }); if (exi) exi.value = String((rows[tin.length] || [])[0] || ""); paintT(); };
+    api.verdict = function (res, rv) { var k = 0, all = true, want = (rv && rv.ansKey) || []; tbtn.forEach(function (row, r) { row.forEach(function (b, j) { if (!b) return; var ok = res.cells && res.cells[k++] === 1; if (!ok) all = false; b.classList.add(ok ? "right" : "wrong"); var td = b.parentNode, fx = td.querySelector(".fix") || td.appendChild(el("span.fix")); fx.textContent = !ok && want[r] && want[r][j] != null ? String(want[r][j]) : ""; }); });
+      if (exi) { var exOk = !!res.cells && res.cells[k] === 1 && res.cells[k + 1] === 1; if (!exOk) all = false; exi.classList.add(exOk ? "right" : "wrong"); if (!exOk && want[tin.length]) exth.appendChild(el("span.exprfix", { text: exn + " = " + want[tin.length][0] })); }
+      return all; };
+    api.clearMarks = function () { tbtn.forEach(function (row) { row.forEach(function (b) { if (!b) return; b.classList.remove("right", "wrong"); var fx = b.parentNode.querySelector(".fix"); if (fx) fx.textContent = ""; }); }); if (exi) { exi.classList.remove("right", "wrong", "empty"); var xf = exth.querySelector(".exprfix"); if (xf) xf.remove(); } };
+    if (exi) { api.markEmpty = function () { if (!exi.value.trim()) exi.classList.add("empty"); }; api.disable = function (b) { lock(b); exi.disabled = !!b; }; }
   }
 
   else if (kind === "add") {
@@ -557,7 +563,7 @@ function answerWords(spec, rv, sf) {
   if (spec.kind === "sort") return sf ? "" : rv.ansKey.join(", ");   // the sort rows already light the right column in green
   if (spec.kind === "tf") return rv.ansKey.join(", ");
   if (spec.kind === "gaps") return rv.ansKey.map(function (a) { return String(a).split("|")[0]; }).join(", ");
-  if (spec.kind === "match") return rv.ansKey.map(function (p) { return (spec.left[p[0]] || p[0] + 1) + ": " + spec.right[p[1]].replace(/\s+/g, " ").replace(/\.$/, ""); }).join(". ") + ".";
+  if (spec.kind === "match") return rv.ansKey.map(function (p) { return String(spec.left[p[0]] || p[0] + 1).replace(/\.$/, "") + ": " + spec.right[p[1]].replace(/\s+/g, " ").replace(/\.$/, ""); }).join(". ") + ".";
   if (spec.kind === "number") return rv.ansKey;
   if (spec.kind === "add") { var ak = rv.ansKey || {}, aw = [], cols = [], pv = [128, 64, 32, 16, 8, 4, 2, 1], g0 = spec.given || {};
     if (ak.overflow != null && (spec.overflow || g0.overflow)) aw.push(fmt("add.w.ovf", { b: ak.overflow })); if (ak.result != null) aw.push(fmt("add.w.res", { b: ak.result }));
@@ -567,6 +573,7 @@ function answerWords(spec, rv, sf) {
   if (spec.kind === "truth") { var tk = rv.ansKey || [], nI = spec.inputs[0].length, kc = 0, rows = [];
     spec.inputs.forEach(function (ins, r) { var outs = [], bad = false; for (var j = 0; j < spec.head.length - nI; j++) { if (spec.given && spec.given[r] && spec.given[r][j] != null) continue; if (!(rv.cells && rv.cells[kc++] === 1)) bad = true; outs.push(fmt("truth.w.out", { n: String(spec.head[nI + j]).split(" = ")[0], v: (tk[r] || [])[j] })); }
       if (bad) rows.push(fmt("truth.w.row", { ins: ins.map(function (v, i) { return fmt("truth.w.in", { n: spec.head[i], v: v }); }).join(", "), outs: outs.join(", ") })); });
+    if (spec.expr && !(rv.cells && rv.cells[kc] === 1 && rv.cells[kc + 1] === 1) && tk[spec.inputs.length]) rows.unshift(spec.head[nI] + " = " + tk[spec.inputs.length][0]);
     return rows.join(". "); }
   if (spec.kind === "output") return rv.ansKey.join(", ");
   if (rv.points && anyOf(spec, rv)) return rv.points.map(function (s) { return String(s || "").replace(/\.\s*$/, ""); }).filter(Boolean).join("; ") + ".";   // any N of these: semicolons, so the list reads as choices
@@ -582,7 +589,8 @@ function contextBlocks(ctx) {
     if (c.kind === "text") box.appendChild(el("p", { text: c.text }));
     else if (c.kind === "code") { var pre = el("pre"); (c.lines || String(c.text || "").split("\n")).forEach(function (ln, i) { var row = el("span.ln"); if (c.numbered !== false) row.appendChild(el("span.n", { text: String(i + 1) })); row.appendChild(document.createTextNode(ln)); pre.appendChild(row); }); var cb = el("div.codebox"); if (c.lang) cb.appendChild(el("div.lang", { text: c.lang })); cb.appendChild(pre); box.appendChild(cb); }
     else if (c.kind === "figure") { var f = el("div.fig", { html: c.svg || "" }); if (c.alt) f.setAttribute("aria-label", c.alt); box.appendChild(f); if (c.cap) box.appendChild(el("div.cap", { text: c.cap })); }
-    else if (c.kind === "table") { var t = el("table"); if (c.head) { var tr = el("tr"); c.head.forEach(function (h) { tr.appendChild(el("th", { text: h })); }); t.appendChild(tr); } (c.rows || []).forEach(function (r) { var tr2 = el("tr"); r.forEach(function (cell) { tr2.appendChild(el("td", { text: cell })); }); t.appendChild(tr2); }); box.appendChild(t); }
+    else if (c.kind === "table") { var one = !!c.head && c.head.length > 3 && (c.rows || []).length === 1, t = el(one ? "table.onerow" : "table");   // one wide row: a phone shows it as a list, so no column is cut off
+      if (c.head) { var tr = el("tr"); c.head.forEach(function (h) { tr.appendChild(el("th", { text: h })); }); t.appendChild(tr); } (c.rows || []).forEach(function (r) { var tr2 = el("tr"); r.forEach(function (cell, ci) { tr2.appendChild(el("td", one ? { text: cell, attr: { "data-h": c.head[ci] } } : { text: cell })); }); t.appendChild(tr2); }); box.appendChild(t); }
   });
   return box;
 }
@@ -982,7 +990,7 @@ function renderPart(t, qid) {
     function gate() { if (btnCheck && floor && !(vbox && vbox.childNodes.length)) btnCheck.disabled = !sf.complete(); }
     function bump(res) { best = res.best; attempts = res.attempts || attempts; attemptsLine.textContent = fmt("part.attempts", { n: attempts }); attemptsLine.classList.toggle("hidden", !attempts); if (ST.recs[t]) { if (!ST.recs[t].Q) ST.recs[t].Q = {}; if (!ST.recs[t].Q[p.round]) ST.recs[t].Q[p.round] = {}; ST.recs[t].Q[p.round][qid] = best; } }
     function msBox(ms, note) { var b = el("div.msbox"), ls = String(ms || "").split("\n"), seg = [], segT = null; b.appendChild(el("div.h", { text: S["part.ms"] }));
-      function isRow(s) { return /^\s*[01](\s+([01]|\[\d+\]))+\s*$/.test(s || ""); }
+      function isRow(s) { return /^\s*[01](\s+([01]|\[\d+\]))+\s*$|^\s*(\+|Carry|Answer|\(1\))(\s+[01])+\s*$/.test(s || ""); }
       function flush() { if (seg.length) b.appendChild(el(segT ? "pre.mstt" : "pre", { text: seg.join("\n") })); seg = []; }
       ls.forEach(function (ln, i) { var head = !isRow(ln) && /\S\s{2,}\S/.test(ln) && isRow(ls[i + 1]), tt = isRow(ln) || head; if (tt !== segT || head) { flush(); segT = tt; } seg.push(ln); });
       flush(); if (note) b.appendChild(el("p.msnote", { text: note })); return b; }
