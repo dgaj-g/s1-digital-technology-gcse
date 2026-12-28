@@ -1127,3 +1127,33 @@ html,body{overflow-x:clip;}
 .hw-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
 @media(max-width:600px){.hw-lane{grid-template-columns:90px 1fr 80px;font-size:.88rem}.hw-jobs{grid-template-columns:1fr}.hw-bins,.hw-shop{grid-template-columns:1fr 1fr}.hw-bin{min-height:100px}}
 @media(prefers-reduced-motion:reduce){.hw-fill{transition:none}}
+
+/* Short windows (a school PC, or the game inside the platform): keep the question and every answer in view */
+@media(max-height:720px) and (min-width:700px){
+.container{padding:8px 20px 24px}
+.progress-bar{margin:6px 0 8px}
+.round-heading{margin:0 0 6px;font-size:.95em}
+.gm-panel{padding:7px 12px;margin-bottom:7px}
+.dd-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dd-opts .mcq-btn{padding:9px 12px}
+.dd-opts.dd-side .mcq-btn{padding:10px 12px}
+.dd-opts:has(>:nth-child(3):last-child){grid-template-columns:1fr 1fr 1fr}
+.hw-screen{font-size:1.5rem;padding:9px 16px}
+.hw-pic{max-height:105px;margin-bottom:4px}
+.hw-spec td{padding:4px 10px}
+.hw-shop{gap:6px;grid-template-columns:repeat(auto-fit,minmax(102px,1fr))}
+.hw-dev b{font-size:.92em}
+.hw-dev{padding:5px;line-height:1.2}
+.hw-dev img{height:50px;margin-bottom:2px}
+.hw-jobs{gap:8px;margin:7px 0}
+.hw-job{padding:7px 10px}
+.hw-money{margin:4px 0}
+.arena{height:112px;margin-bottom:5px}
+.arena .boss-sprite{font-size:2.7em}
+.arena .boss-sprite.grave{font-size:2.3em}
+.boss-rule{margin:3px 0 6px}
+.task{padding-top:12px;padding-bottom:12px}
+.task .item-text{line-height:1.4;margin-bottom:8px}
+.task .mcq-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.task .mcq-btn{padding:8px 12px}
+}
