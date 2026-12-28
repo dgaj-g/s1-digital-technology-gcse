@@ -80,7 +80,8 @@ function confetti() {
   document.body.appendChild(wrap); setTimeout(function () { wrap.remove(); }, 1600);
 }
 function fetchJSON(u) { return fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
-function refresh(t) { return api("apiTheory", t ? { op: "state", t: t } : { op: "state" }).then(function (r) { ST = r; R = r.R || 10; ME.first = r.first; ME.owner = !!r.owner; who(); return r; }); }
+var routeN = 0, NEVER = new Promise(function () {});   // routeN goes up on every page change: a slow reply for a page she has left is dropped, so two pages never stack
+function refresh(t) { var g = routeN; return api("apiTheory", t ? { op: "state", t: t } : { op: "state" }).catch(function (e) { if (g !== routeN) { console.warn(e); return NEVER; } throw e; }).then(function (r) { if (g !== routeN) return NEVER; ST = r; R = r.R || 10; ME.first = r.first; ME.owner = !!r.owner; who(); return r; }); }
 function who() { if (!$who) return; clear($who); if (ME.owner) { $who.appendChild(el("a", { href: STAFF_URL, target: "_top", text: fmt("who.staff", { name: ME.first }) })); } else $who.textContent = ME.first; }
 function slotAt(t, i) { var a = (IDX[t - 1] || {}).slots; return (a && a[i - 1]) || i; }
 function posOf(t, s) { var a = (IDX[t - 1] || {}).slots, k = a ? a.indexOf(Number(s)) : -1; return k >= 0 ? k + 1 : Number(s); }
@@ -110,6 +111,7 @@ function ring(frac, lab) {
 /* ---------- router ---------- */
 var RX = /^#th(?:\/([1-7])(?:\/(learn|pair|pp)(?:\/([a-z0-9-]+))?)?)?$/;
 function route() {
+  routeN++;
   try { active.stop(); } catch (e) { console.warn(e); }
   active = { stop: function () {} }; window.scrollTo(0, 0); clear($app);
   var h = location.hash || "#";
@@ -292,13 +294,14 @@ function Surface(spec, o) {
       else g = el("span.gap", { attr: { "data-i": idx, role: "button", tabindex: "0" }, on: { click: function () { if (justDragged) return; gapClick(idx); }, pointerdown: function (ev) { if (filled[idx]) dragWord(ev, filled[idx], idx, null); }, keydown: function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); gapClick(idx); } } } }, [el("span.w", { text: "" }), el("span.fix")]);
       gapEls[idx] = g; txt.appendChild(g); });
     root.appendChild(txt);
-    if (!typed) { var bank = el("div.bank"); bank.appendChild(el("div.h", { text: S["part.gaps.bank"] })); var bankOrder = order(spec.bank.length, seed);
+    var nums = !typed && spec.bank.every(function (w) { return /^[\d.,]+$/.test(w); });
+    if (!typed) { var bank = el("div.bank"); bank.appendChild(el("div.h", { text: S[nums ? "part.gaps.bankNum" : "part.gaps.bank"] })); var bankOrder = order(spec.bank.length, seed);
       bankOrder.forEach(function (bi) { var w = spec.bank[bi]; var c = el("button.chip", { type: "button", text: w, on: { click: function () { if (justDragged || locked || c.classList.contains("used")) return; sel = (sel === c) ? null : c; chips.forEach(function (x) { x.classList.toggle("sel", x === sel); }); target(); }, pointerdown: function (ev) { if (!c.classList.contains("used")) dragWord(ev, w, null, c); } } }); chips.push(c); bank.appendChild(c); });
       root.appendChild(bank);
       /* V33: the word list pins to the bottom of the window only when the sentence is long enough to scroll; a short sentence keeps its words just under it, so the pinned list never sits on top of its own sentence */
       var fitBank = function () { if (!bank.isConnected) { window.removeEventListener("resize", fitBank); return; } bank.classList.toggle("stick", txt.offsetHeight > window.innerHeight * 0.4); };
       window.addEventListener("resize", fitBank); requestAnimationFrame(fitBank); }
-    root.appendChild(el("p.hint", { text: typed ? S["gaps.typed"] : S["part.gaps.hint"] }));
+    root.appendChild(el("p.hint", { text: S[typed ? "gaps.typed" : nums ? "part.gaps.hintNum" : "part.gaps.hint"] }));
     function target() { gapEls.forEach(function (g) { g.classList.toggle("target", !!sel); }); }
     function paint() { if (typed) { gapIns.forEach(function (inp, i) { if (inp.value.trim() !== filled[i]) inp.value = filled[i]; gapEls[i].classList.toggle("filled", !!filled[i]); }); return; }
       gapEls.forEach(function (g, i) { g.classList.toggle("filled", !!filled[i]); g.querySelector(".w").textContent = filled[i] || ""; }); var used = {}; filled.forEach(function (w) { if (w) used[w] = (used[w] || 0) + 1; }); chips.forEach(function (c) { var w = c.textContent; if (used[w]) { used[w]--; c.classList.add("used"); c.classList.remove("sel"); if (sel === c) sel = null; } else c.classList.remove("used"); }); target(); }
@@ -856,7 +859,11 @@ function picFit(pb, pg, tx, lines, more) {
 function picFig(im) { var f = el("figure.picimg"), img = el("img", { attr: { src: BASE + "img/" + im.src, alt: im.alt || "", loading: "lazy" } }); f.appendChild(img); var cap = el("figcaption"); if (im.cap) cap.appendChild(el("span.cp", { text: im.cap })); if (im.credit) { var cr = el("span.cr", { text: im.credit + ", " }); if (im.page) cr.appendChild(el("a", { text: S["learn.pic.via"], attr: { href: im.page, target: "_blank", rel: "noopener" } })); else cr.appendChild(document.createTextNode(S["learn.pic.via"])); cap.appendChild(cr); } f.appendChild(cap); return f; }
 function renderLearn(t, n) {
   setBody("is-th");
-  Promise.all([refresh(t), loadLearn(t)]).then(function (rr) {
+  /* inside a topic she already has open, the next screen shows at once; the server is asked in the background only whether the topic is still open. Her ticks are kept up to date by saved() */
+  var g = routeN, known = !!(ST && LEARN[t] && ST.meta && ST.meta[t] && prog(t).open);
+  if (known) api("apiTheory", { op: "state", t: t }).then(function (r) { if (g === routeN && !(r.tc && r.tc.open && r.tc.open[t])) { ST = r; go("#th"); } }).catch(function (e) { console.warn(e); });
+  Promise.all([known ? ST : refresh(t), loadLearn(t)]).then(function (rr) {
+    if (g !== routeN) return;
     var L = rr[1], p = prog(t); if (!p.open) return go("#th");
     var N = L.screens.length; if (n < 1 || n > N) return go("#th/" + t);
     var scr = L.screens[n - 1], sl = slotAt(t, n), ticked = !!(p.bits >> (sl - 1) & 1);
@@ -1239,8 +1246,9 @@ function renderPair(t) {
     form.addEventListener("submit", function (e) { e.preventDefault(); var txt = inp.value.trim(); if (!txt || chatClosed || solo) return; busy(sendBtn, function () { return say(txt); }); });
     function say(txt) { if (Date.now() - lastSent < 1000) { toast(S["pair.chat.tooFast"]); return; } if (BANNED.some(function (rx) { return rx.test(txt); })) { toast(S["pair.chat.banned"]); return; } if (nameHit(txt, P.nh)) { toast(S["pair.chat.name"]); return; } lastSent = Date.now(); inp.value = ""; return post("msg", txt.slice(0, 240)); }
     function addLine(s, txt, sys) { var m = el("div.msg" + (sys ? ".sys" : s === seat ? ".me" : "")); if (!sys) m.appendChild(el("b", { text: s === seat ? S["pair.chat.you"] : cnOf(s) })); m.appendChild(el("span", { text: txt })); lines.appendChild(m); lines.scrollTop = lines.scrollHeight; }
-    function paintQuick() { clear(quick); if (solo || chatClosed) return; var ph = phase === 1 ? "1" : phase === 4 ? "4" : "2"; var cs = (round.chips && round.chips[ph]) || []; if (!cs.length) return; quick.appendChild(el("div.h", { text: S["pair.chat.chips"] })); cs.forEach(function (c) { quick.appendChild(el("button.chip", { type: "button", text: c, on: { click: function (ev) { return busy(ev.currentTarget, function () { return say(c); }); } } })); }); }
-    function closeChat(msg) { chatClosed = true; chat.classList.add("off"); inp.disabled = true; sendBtn.disabled = true; clear(quick); chat.appendChild(el("p.small", { text: msg })); }
+    function toNewest() { lines.scrollTop = lines.scrollHeight; }   // the quick replies change height, so the newest message is brought back into view after them
+    function paintQuick() { clear(quick); toNewest(); if (solo || chatClosed || checked) return; var ph = phase === 1 ? "1" : phase === 4 ? "4" : "2"; var cs = (round.chips && round.chips[ph]) || []; if (!cs.length) return; quick.appendChild(el("div.h", { text: S["pair.chat.chips"] })); cs.forEach(function (c) { quick.appendChild(el("button.chip", { type: "button", text: c, on: { click: function (ev) { return busy(ev.currentTarget, function () { return say(c); }); } } })); }); toNewest(); }
+    function closeChat(msg) { chatClosed = true; chat.classList.add("off"); inp.disabled = true; sendBtn.disabled = true; clear(quick); chat.appendChild(el("p.small", { text: msg })); toNewest(); }
     if (solo) chat.appendChild(el("p.small", { text: S["pair.chat.off"] }));
     // posting
     function post(k, x) { if (solo) return Promise.resolve(); outbox.push({ p: room + "/ev.json", s: seat, k: k, x: String(x).slice(0, 240), t: Date.now() }); return flush(); }
@@ -1378,7 +1386,7 @@ function renderPair(t) {
     clear($app); $app.appendChild(head());
     var card = el("div.card.finish.tw-" + t); card.appendChild(el("h2", { text: S["pair.finish.head"] })); card.appendChild(el("div.score", { text: fmt("pair.finish.score", { m: f.m, R: f.R }) }));
     var names = f.names || [], txt = f.solo ? fmt("pair.finish.saySolo", { m: f.m, R: f.R }) : f.trio ? fmt("pair.finish.sayTrio", { m: f.m, R: f.R, name: names[0] || "?", name2: names[1] || "?" }) : fmt("pair.finish.say", { m: f.m, R: f.R, name: names[0] || "?" });
-    card.appendChild(el("p", { text: txt })); if (names.length) card.appendChild(el("div.names", { text: names.join(" · ") }));
+    card.appendChild(el("p", { text: txt })); if (names.length > 1) card.appendChild(el("div.names", { text: names.join(" · ") }));
     if (!f.solo) card.appendChild(el("p.small", { text: S["pair.chat.closed"] }));
     card.appendChild(el("div.acts", {}, [el("a.btn.big", { href: "#th/" + t, text: fmt("pair.finish.back", { t: t }) })]));
     $app.appendChild(card);
@@ -1529,11 +1537,11 @@ function show(host, who) {
 function timeWords(sec) { if (sec < 60) return S["staff.th.timeUnder"]; var mins = Math.round(sec / 60), h = Math.floor(mins / 60), rest = mins % 60; return !h ? fmt("staff.th.timeMin", { n: mins }) : rest ? fmt("staff.th.timeHrMin", { h: h, n: rest }) : fmt("staff.th.timeHr", { h: h }); }
 function seenWhen(m, now) { return AGO ? AGO(now, m) : "—"; }
 function staff(pane, cls, ago) {
-  if (!LIVE) mount({ base: (window.A2_CW || "") + "u4/" }); CLS = cls || CLS; AGO = ago || AGO;
+  if (!LIVE) mount({ base: (window.A2_CW || "") + "u4/" }); CLS = cls || CLS; AGO = ago || AGO; routeN++;
   try { active.stop(); } catch (e) { console.warn(e); }
   active = { stop: function () {} }; $app = pane; clear(pane); renderStaff(pane);
 }
-function stop() { try { active.stop(); } catch (e) { console.warn(e); } active = { stop: function () {} }; }
+function stop() { routeN++; try { active.stop(); } catch (e) { console.warn(e); } active = { stop: function () {} }; }
 /* Time on each Learn screen, for the staff view. Counted the way the coursework minutes are (D100): only while the page is on screen and she typed, clicked or scrolled in the last 3 minutes. Sent once a minute on its own, never with a mark; a failed send is kept for the next one and never bothers her. */
 var TM_TICK = 5000, TM_IDLE = 180000, TM_SEND = 60000, TM_CAP = 15000, TM_GAP = 600000, TM_ITEMS = 60, tmBuf = [], tmLast = Date.now(), tmAct = Date.now();
 function tmAdd(t, n, s, at) { var b = tmBuf[tmBuf.length - 1]; if (b && b[0] === t && b[1] === n && at - b[3] <= TM_GAP) { b[2] += s; b[3] = at; } else tmBuf.push([t, n, s, at]); }
