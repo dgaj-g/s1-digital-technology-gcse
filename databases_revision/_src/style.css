@@ -1,4 +1,5 @@
 *{margin:0;padding:0;box-sizing:border-box;}
+body{overflow-anchor:none;}/* a picture loading in must not shift the page */
 body{min-height:100vh;background:linear-gradient(135deg,#0a1628 0%,#1a3a5c 40%,#0d2a44 100%);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#e0e0e0;overflow-x:hidden;}
 .container{max-width:850px;margin:0 auto;padding:20px 20px 60px;position:relative;}
 a.back{display:inline-block;color:#64b5f6;text-decoration:none;font-size:0.9em;margin-bottom:18px;opacity:0.8;transition:opacity 0.3s;}

@@ -358,6 +358,8 @@ function showTask(){
   $('bossTask').innerHTML=`<div class="evidence-card task" data-src="${t.src}"><div class="task-count">Question ${taskIdx+1} of ${B.tasks.length}${t.ref?'':` · ${m} mark${m>1?'s':''}`}</div>${ref}<div id="taskBody"></div><div id="taskFeedback"></div><div id="taskNext"></div></div>`;
   ({classify:renderClassify,mcq:renderMcq,match:renderMatch,fill:renderFill,order:renderOrder,pick:renderPick})[t.type](t,B.L);
   chargeStart(m);
+  /* a new question always starts just under the banner, never behind it */
+  {const ar=$('arena'),c=$('bossTask');if(ar&&c.getBoundingClientRect){const fit=()=>{const gap=c.getBoundingClientRect().top-ar.offsetHeight-8;if(gap<-1)window.scrollBy({top:gap,behavior:'instant'});};fit();requestAnimationFrame(()=>requestAnimationFrame(fit));setTimeout(fit,120);setTimeout(fit,300);}}
 }
 function chargeStart(m){
   const f=$('chargeFill');if(!f)return;
@@ -383,6 +385,8 @@ function done(t,got){
   $('taskFeedback').innerHTML=`<div class="feedback-box ${cls}">${head} ${t.feedback||''}</div>`;
   const last=taskIdx===B.tasks.length-1;
   $('taskNext').innerHTML=`<button class="btn btn-primary next-btn" onclick="taskIdx++;showTask()">${last?'Finish the battle →':'Next question →'}</button>`;
+  /* short window: bring the answer and the button into view */
+  {const nb=$('taskNext'),fb=$('taskFeedback');if(nb.getBoundingClientRect){const b=nb.getBoundingClientRect().bottom,vh=window.innerHeight||document.documentElement.clientHeight;if(b>vh-8)window.scrollBy({top:Math.min(b-vh+14,Math.max(0,fb.getBoundingClientRect().top-8)),behavior:'instant'});}}
   $('taskNext').querySelector('button').focus({preventScroll:true});
 }
 function fireBolts(n,dmg,crit){
@@ -608,7 +612,7 @@ function showResults(){
   setProgress(100);showScreen('resultsScreen');if(pct>=50||newBest)fireConfetti();sfx('win');
   const tips=played.map(i=>marks[i]/maxMarks[i]<0.7?LEVELS[i].tip:null).filter(Boolean);
   const row=(L,i)=>{const st=stars[i]!=null?starStr(stars[i]):'';
-    const sc=L.mode==='sim'?(stars[i]!=null?'mini-game':'not played'):(played.includes(i)?`${marks[i]}/${maxMarks[i]}`:'not played');
+    const sc=L.mode==='sim'?(stars[i]!=null?'mini-game':'not played this time'):(played.includes(i)?`${marks[i]}/${maxMarks[i]}`:'not played this time');
     return `<div class="breakdown-row"><span>Level ${i+1}: ${L.title}</span><span><span class="row-stars">${st}</span> ${sc}</span></div>`;};
   $('resultsScreen').innerHTML=`<div class="results"><div class="results-icon">${icon}</div><h2>Mission Complete!</h2>
 <div class="pts-big">⚡ ${G.points.toLocaleString()} points</div>
