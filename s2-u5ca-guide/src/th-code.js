@@ -4,7 +4,7 @@
 "use strict";
 var Core = root.ThCodeCore;
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-var WORDS = /("[^"]*"|“[^”]*”)|\b(START|STOP|INPUT|OUTPUT|IF|THEN|ELSE|END|ENDIF|ELSEIF|FOR|TO|NEXT|WHILE|DO|FUNCTION|RETURN|CONSTANT|AND|OR|NOT|TRUE|FALSE)\b/gi;
+var WORDS = /("[^"]*(?:"|$)|“[^”]*(?:”|$))|\b(START|STOP|INPUT|OUTPUT|IF|THEN|ELSE|END|ENDIF|ELSEIF|FOR|TO|NEXT|WHILE|DO|FUNCTION|RETURN|CONSTANT|AND|OR|NOT|TRUE|FALSE|TRY|CATCH)\b/gi;
 function paint(t) { var out = "", at = 0; String(t).replace(WORDS, function (m, s, k, i) { out += esc(t.slice(at, i)) + '<span class="' + (s ? "s" : "k") + '">' + esc(m) + "</span>"; at = i + m.length; return m; }); return out + esc(t.slice(at)); }
 function still() { return document.documentElement.classList.contains("no-motion") || matchMedia("(prefers-reduced-motion:reduce)").matches; }
 
@@ -17,6 +17,7 @@ function say(st, H) { var e = st.ev, f = H.fmt, k = e.k, d = Object.assign({}, e
   if (e.k === "enter") { d.ps = e.ps.map(function (p, i) { return p + " = " + e.args[i]; }).join(", "); if (!e.ps.length) k = "enter.none"; }
   if (e.k === "call") { d.args = e.args.join(", "); if (!e.args.length) k = "call.none"; } if (e.copied) d.src = e.copied;
   if (k === "output" && !/^-?[\d.]+$/.test(String(d.v))) d.v = "“" + d.v + "”";   // text on the screen is quoted, so the sentence reads
+  if (k === "caught") d.why = f("run.why." + e.why, Object.assign({}, e.d));
   return f("run." + k, d); }
 function fault(b, H) { return H.fmt("run.bad." + b.k, Object.assign({}, b.d)); }
 
@@ -50,7 +51,7 @@ function runner(spec, H) {
     if (!vars.children.length) vars.appendChild(el("p.small", { text: S["run.novars"] }));
     clear(out); var o = show ? show.out : []; o.forEach(function (x, n) { out.appendChild(el("div" + (st && st.hot && st.hot.out && n === o.length - 1 ? ".hot" : ""), { text: x || " " })); }); if (!o.length) out.appendChild(el("div.none", { text: S["run.noout"] }));
     out.scrollTop = 1e5;
-    var note = st && (spec.notes || {})[st.line]; cap.textContent = i === 0 ? S["run.start"] : st ? note || say(st, H) : T.err ? fault(T.err, H) : T.bad ? fault(T.bad, H) : S["run.end"]; cap.classList.toggle("bad", !!(end && (T.bad || T.err)));
+    var note = st && (spec.notes || {})[st.line]; cap.textContent = i === 0 ? S[T.err ? "run.start.err" : "run.start"] : st ? note || say(st, H) : T.err ? fmt("run.err", { n: T.err.d.line }) + " " + ((spec.notes || {})[T.err.d.line] || fault(T.err, H).replace(S["run.bad.stops"], "")) : T.bad ? fault(T.bad, H) + (spec.crash ? " " + spec.crash : "") : S["run.end"]; cap.classList.toggle("bad", !!(end && (T.bad || T.err)));
     stepn.textContent = fmt("learn.anim.step", { i: i, N: last() }); var was = document.activeElement; back.disabled = i === 0; next.disabled = i === last(); if (was === next && next.disabled) replay.focus(); if (was === back && back.disabled) next.focus(); }
   again(); return { el: box, go: go, last: last, trace: function () { return T; }, at: function () { return i; } };
 }
@@ -60,7 +61,8 @@ function surface(spec, o, H) {
   var el = H.el, S = H.S, fmt = H.fmt, clear = H.clear, P = root.ThProgCore, by = {}, prog = [], at = null, locked = false, marks = null, helpN = 0; spec.lines.forEach(function (l) { by[l.id] = l; });
   var order = H.order(spec.lines.length, o.seed || "prog:" + spec.lines.map(function (l) { return l.id; }).join());
   var wrap = el("div.prog"), tray = el("div.ptray"), pad = el("div.ppad"), foot = el("div.pfoot"), msg = el("p.pmsg", { attr: { "aria-live": "polite" } }), runBox = el("div.prun");
-  wrap.appendChild(el("div.pcols", {}, [el("div.pside", {}, [el("p.phead", { text: S["prog.tray"] }), tray]), el("div.pmain", {}, [el("p.phead", { text: S["prog.pad"] }), pad])])); wrap.appendChild(foot); wrap.appendChild(msg); wrap.appendChild(runBox);
+  var given = spec.given && spec.given.length ? el("div.pgiven", {}, [el("p.small", { text: S["prog.given"] })].concat(spec.given.map(function (t) { return el("code.ptext", { html: paint(t) }); }))) : null;   // lines the question has already written
+  wrap.appendChild(el("div.pcols", {}, [el("div.pside", {}, [el("p.phead", { text: S["prog.tray"] }), tray]), el("div.pmain", {}, [el("p.phead", { text: S["prog.pad"] }), given, pad])])); wrap.appendChild(foot); wrap.appendChild(msg); wrap.appendChild(runBox);
   function changed() { marks = null; clear(runBox); draw(); (o.onChange || function () {})(); }
   function put(id, pos) { if (locked) return; var was = prog.indexOf(id); if (was >= 0) { prog.splice(was, 1); if (pos > was) pos--; } prog.splice(pos, 0, id); at = pos + 1; msg.textContent = ""; changed(); }
   function away(id) { if (locked) return; var n = prog.indexOf(id); if (n < 0) return; prog.splice(n, 1); at = n; changed(); }

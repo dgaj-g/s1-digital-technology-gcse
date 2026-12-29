@@ -40,6 +40,16 @@ function el(tag, props, kids) {
 }
 function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
 function api(fn, req) { req = Object.assign({ cls: CLS }, req || {}); if (fn === "apiStaff" && req.name == null) req.name = CLS; return window.OLS_TRANSPORT.call(fn, req).then(function (r) { var stuck = document.querySelector('#sys [data-sys="retry"]'); if (stuck) stuck.click();   /* the server answered, so the connection is back: clear the "could not reach" bar and send what waited */ if (!r || r.ok === false) { var e = new Error((r && r.err) || "server said no"); e.res = r; throw e; } return r; }); }
+/* A tick or a try on a Learn screen is sent one at a time and sent again if the connection drops. Each carries its own key, so the server counts it once however often it arrives. */
+var LEARNQ = [], learnBusy = false, LEARN_WAITS = [3000, 8000, 20000], LEARN_LOST = 30000;
+function learnSend(req) { return new Promise(function (res, rej) { req.k = Math.random().toString(36).slice(2, 9); LEARNQ.push({ req: req, res: res, rej: rej, n: 0 }); learnPump(); }); }
+function learnPump() {
+  if (learnBusy || !LEARNQ.length) return; learnBusy = true; var j = LEARNQ[0], late;
+  Promise.race([api("apiTheory", j.req), new Promise(function (_, no) { late = setTimeout(function () { no(new Error("learn-save")); }, LEARN_LOST); })]).then(function (r) { clearTimeout(late); LEARNQ.shift(); learnBusy = false; j.res(r); learnPump(); }, function (e) {
+    clearTimeout(late);
+    if (e.res || j.n >= LEARN_WAITS.length) { LEARNQ.shift(); learnBusy = false; j.rej(e); learnPump(); return; }   // the server said no, or it has been tried four times
+    setTimeout(function () { learnBusy = false; learnPump(); }, LEARN_WAITS[j.n++]); });
+}
 function toast(msg) { if (!$toast) return; $toast.textContent = msg; $toast.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { $toast.classList.remove("on"); }, 2600); }
 /* C1 (pairing fix): a click that waits says so. The button is disabled and aria-busy for at least 300 ms, its words stay and a ring turns after them;
    if the work fails she gets a toast and the button back. A button that should stay off after it worked carries data-keep-off. */
@@ -53,7 +63,7 @@ function busy(btn, work) {
 }
 function busyOn(fn) { return function (ev) { var b = ev && ev.currentTarget; return busy(b, function () { return fn(ev); }); }; }
 function go(h) { if (h === "#") h = HOME; if (location.hash === h) route(); else location.hash = h; }
-function termHtml(s) { return esc(s).replace(/\[\[([^|\]]+)\|\d+\]\]/g, '<b class="term">$1</b>').replace(/\[\[([^\]]+)\]\]/g, '<b class="term">$1</b>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); }
+function termHtml(s) { return esc(s).replace(/\[\[([^|\]]+)\|\d+\]\]/g, '<b class="term">$1</b>').replace(/\[\[([^\]]+)\]\]/g, '<b class="term">$1</b>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>'); }
 function setBody(cls) { document.body.className = (LIVE ? "sw-00 th-live " : "") + cls; }
 function crumbFrom(str, hrefs) {
   var parts = str.split(" › "), c = el("nav.crumb");
@@ -735,6 +745,7 @@ function learnPlay(pl) {
       gm.textContent = n < 0 ? "" : (M.out.length ? fmt("chart.goals.miss", { x: M.out.join(", "), y: goals[n].out, n: n + 1 }) : fmt("chart.goals.none", { y: goals[n].out, n: n + 1 })) + " " + S[(pl.chart.opts || []).length ? "chart.goals.card" : "chart.goals.input"]; gm.classList.toggle("hidden", n < 0); }
     var cp = Surface(Object.assign({ kind: "chart" }, pl.chart), { runFree: true, kinds: true, seed: "play", onRun: gl ? function (M, inp) { var hit = false; goals.forEach(function (g, i) { if (!met[i] && goalMet(g, M, inp)) { met[i] = hit = true; } }); if (hit) goalsPaint(); missPaint(M, inp, hit); } : null });
     if (gl) { goalsPaint(); box.appendChild(gl); } box.appendChild(cp.el); if (gl) { box.appendChild(gm); box.appendChild(gd); } return box; }
+  if (window.ThPlay5 && window.ThPlay5[pl.kind]) { box.classList.add("p3", "p4", "p5", "p5-" + pl.kind); window.ThPlay5[pl.kind](pl, box, { el: el, S: S, fmt: fmt, clear: clear, order: order }); return box; }
   if (window.ThPlay4 && window.ThPlay4[pl.kind]) { box.classList.add("p3", "p4", "p4-" + pl.kind); window.ThPlay4[pl.kind](pl, box, { el: el, S: S, fmt: fmt, clear: clear, order: order }); return box; }
   if (window.ThPlay3 && window.ThPlay3[pl.kind]) { box.classList.add("p3", "p3-" + pl.kind); window.ThPlay3[pl.kind](pl, box, { el: el, S: S, fmt: fmt }); return box; }
   var PV = [128, 64, 32, 16, 8, 4, 2, 1];
@@ -917,8 +928,8 @@ function renderLearn(t, n) {
     sc.appendChild(pills); if (scr.kicker) sc.appendChild(el("p.kicker", { text: scr.kicker })); sc.appendChild(el("h2", { text: scr.title })); sc.appendChild(el("p.goal", { text: scr.goal }));
     var saidHead = false, tickDone = ticked;
     function saved(r) { if (!ST.recs[t]) ST.recs[t] = {}; ST.recs[t].L = r.L; ST.recs[t].O = r.O; var pl = pills.children[n - 1]; if (pl) pl.classList.add("ok"); }
-    function tick() { if (tickDone) return Promise.resolve(); tickDone = true; return api("apiTheory", { op: "learn", t: t, n: sl }).then(saved).catch(function (e) { tickDone = false; console.error(e); toast(S["err.save"]); }); }
-    function checked(right) { var first = !tickDone; tickDone = true; return api("apiTheory", { op: "learn", t: t, n: sl, tried: 1, right: right ? 1 : 0 }).then(saved).catch(function (e) { console.error(e); if (first) { tickDone = false; toast(S["err.save"]); } }); }
+    function tick() { if (tickDone) return Promise.resolve(); tickDone = true; return learnSend({ op: "learn", t: t, n: sl }).then(saved).catch(function (e) { tickDone = false; console.error(e); toast(S["err.save"]); }); }
+    function checked(right) { var first = !tickDone; tickDone = true; return learnSend({ op: "learn", t: t, n: sl, tried: 1, right: right ? 1 : 0 }).then(saved).catch(function (e) { console.error(e); if (first) { tickDone = false; toast(S["err.save"]); } }); }
     markOpened(t, sl);
     scr.blocks.forEach(function (b) {
       if (b.say) { var sb = el("div.blk.say"); if (!saidHead) { sb.appendChild(el("div.head", { text: S["learn.head.means"] })); saidHead = true; } b.say.forEach(function (ln) { sb.appendChild(el("p", { html: termHtml(ln) })); }); sc.appendChild(sb); }
