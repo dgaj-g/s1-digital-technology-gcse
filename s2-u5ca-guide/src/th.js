@@ -551,7 +551,7 @@ function Surface(spec, o) {
 
   else if (kind === "prog") {   // a program built from lines: th-code.js draws it and runs it, ThProgCore places the lines
     var pg = window.ThCode.surface(spec, { seed: o.seed, runFree: o.runFree, onChange: function () { change(); } }, { el: el, S: S, fmt: fmt, order: order, clear: clear });
-    root.appendChild(pg.el); Object.keys(pg).forEach(function (k) { if (k !== "el") api[k] = pg[k]; });
+    root.appendChild(pg.el); Object.keys(pg).forEach(function (k) { if (k !== "el") Object.defineProperty(api, k, Object.getOwnPropertyDescriptor(pg, k)); });   // not a plain copy: emptyMsg is worked out when it is asked for
     api.disable = function (b) { lock(b); pg.disable(b); };
   }
 
@@ -1132,10 +1132,12 @@ function answerParts(spec, a, sf) {
   return null;
 }
 // Which lines of program `a` are also in program `b`, in the same order (the longest run of lines the two share).
+// Two programs can share more than one longest run. Both cards must use the SAME run, so the pair is always walked in one fixed order.
 function linesInCommon(a, b) {
-  var t = function (p) { return String(p.v).trim(); }, n = a.length, m = b.length, L = [], i, j, on = {};
-  for (i = n; i >= 0; i--) { L[i] = []; for (j = m; j >= 0; j--) L[i][j] = i === n || j === m ? 0 : t(a[i]) === t(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); }
-  for (i = 0, j = 0; i < n && j < m;) { if (t(a[i]) === t(b[j])) { on[i] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+  var t = function (p) { return String(p.v).trim(); }, w = function (x) { return x.map(t).join("\n"); }, flip = w(a) > w(b), x = flip ? b : a, y = flip ? a : b;
+  var n = x.length, m = y.length, L = [], i, j, on = {};
+  for (i = n; i >= 0; i--) { L[i] = []; for (j = m; j >= 0; j--) L[i][j] = i === n || j === m ? 0 : t(x[i]) === t(y[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); }
+  for (i = 0, j = 0; i < n && j < m;) { if (t(x[i]) === t(y[j])) { on[flip ? j : i] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
   return on;
 }
 // The same answer as something to read. `against`: the answers it is compared with, so the parts that differ stand out.
@@ -1426,7 +1428,7 @@ function renderPair(t) {
         (st.gone || []).forEach(function (gs) { if (others.indexOf(gs) !== -1) dropSeat(gs, (st.goneWhy || {})[gs] === "dropped"); }); }).catch(function () {}); });
       heart();
       // rebuild from the whole log once, then stream
-      fbGet(room + "/ev.json").then(function (o) { var any = !!o && Object.keys(o).length > 0; eat(o); if (!fresh && !sessionStorage.getItem("u4_seen_" + pid) && (r > 1 || any)) toast(fmt("pair.resume", { round: r, R: R })); sessionStorage.setItem("u4_seen_" + pid, "1"); paintPhase(); }).catch(function () { roomFailAt = Date.now() - 10001; roomBad = true; paintBanner(); paintPhase(); });
+      fbGet(room + "/ev.json").then(function (o) { var any = !!o && Object.keys(o).some(function (k) { return o[k] && o[k].s === seat; }); eat(o); if (!fresh && !sessionStorage.getItem("u4_seen_" + pid) && (r > 1 || any)) toast(fmt("pair.resume", { round: r, R: R })); sessionStorage.setItem("u4_seen_" + pid, "1"); paintPhase(); }).catch(function () { roomFailAt = Date.now() - 10001; roomBad = true; paintBanner(); paintPhase(); });
     } else {
       paintPhase();
       var soloStatus = function () { return api("apiPair", { op: "status", t: t, pid: pid }).then(function (st) { if (ended) return; if (st.ended) { endedGo(); return; } if (st.pairOn === false && !st.done) { reenter(false); return; } if (st.moved) { reenter(true); return; } P.back = st.back; paintBack(); }).catch(function () {}); }; rEvery(8000, soloStatus); wakeFn = soloStatus;
