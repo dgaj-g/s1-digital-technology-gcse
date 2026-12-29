@@ -1325,12 +1325,12 @@ io2022:{shape:'iot-meaning',needs:['iot','web'],type:'mcq',src:'PP 2022 Q8(a)',r
   feedback:'Mark scheme: (physical) devices connected to the internet.'},
 io2023:{shape:'iot-meaning',needs:['iot','intranet'],type:'mcq',src:'PP 2023 Q6(b)',ref:'2023 Q6(b) · 1 mark',
   q:'What is the Internet of Things? Choose the answer that gets the mark.',
-  options:['Digital devices connected by the internet, so that they can send and receive data','Objects','The internet and its websites','A private network that needs a password'],answer:0,
-  feedback:'“Objects” got no marks. The answer must say that the devices are connected to the internet.'},
+  options:['Digital devices connected by the internet, so that they can send and receive data','Objects in your house, such as chairs, tables, doors and windows','All of the websites that people can visit, joined together by hyperlinks','A private network that only the staff of one organisation can use'],answer:0,
+  feedback:'The word “objects” got no marks. The answer must say that the devices are connected to the internet.'},
 io2025:{shape:'iot-letters',needs:['iot'],type:'mcq',src:'PP 2025 Q8(a)',ref:'2025 Q8(a) · 1 mark',
   q:'What do the letters IoT stand for?',
   options:['Internet of Things','Internet of Technology','Intranet of Things','Internet or Telephone'],answer:0,
-  feedback:'Mark scheme: Internet of Things.'},
+  feedback:'Mark scheme: Internet of Things. It means everyday devices that are connected to the internet.'},
 iw2022:{shape:'web-net-sentence',needs:['web','internet'],type:'fill',src:'PP 2022 Q8(c)',ref:'2022 Q8(c) · 2 marks',
   q:'Place the following two words in the correct part of the sentence.',bank:['application','network'],
   text:'The Internet is the [[network]] that the World Wide Web uses to function and the World Wide Web is the [[application]] that runs on the Internet.',
@@ -1363,15 +1363,15 @@ bt2018:{shape:'bt-name',needs:['bt'],type:'mcq',src:'PP 2018 Q12',ref:'2018 Q12 
 bt2021:{shape:'bt-name',needs:['bt'],type:'mcq',src:'PP 2021 Q12',ref:'2021 Q12 · 1 mark',
   q:'Which term matches this description? “Wireless technology used for transmitting data over short distances.”',
   options:['Bluetooth','4G','Optical fibre','5G'],answer:0,
-  feedback:'Mark scheme: Bluetooth.'},
+  feedback:'Mark scheme: Bluetooth. It is the short-range one.'},
 bt2024:{shape:'bt-name',needs:['bt'],type:'mcq',src:'PP 2024 Q1(i)',ref:'2024 Q1(i) · 1 mark',keepOrder:true,
   q:'What is the name given to a short-range wireless communication technology?',
   options:['Intranet','Internet','Bluetooth','Router'],answer:2,
-  feedback:'Mark scheme: Bluetooth.'},
+  feedback:'Mark scheme: Bluetooth. It is the short-range one.'},
 bt2025:{shape:'bt-tasks',needs:['bt','fibre','mobile'],type:'pick',src:'PP 2025 Q8(c)',ref:'2025 Q8(c) · 2 marks',need:2,
   q:'Bluetooth is a communication medium designed to enable a range of portable devices to connect. List two tasks Bluetooth is commonly used for.',
   options:[{text:'Sending a photo to a phone that is beside yours',ok:true},{text:'Connecting wireless headphones to a phone',ok:true},{text:'Connecting a school in Newry to an office in Belfast',ok:false},{text:'Joining two countries with a cable under the sea',ok:false}],
-  feedback:'Mark scheme: transferring files or data; connecting peripherals or devices, or an example of this. Bluetooth is short-range, so both devices must be close together.'},
+  feedback:'Mark scheme: transferring files or data; connecting devices (peripherals), or an example of this, such as headphones. Bluetooth is short-range, so both devices must be close together.'},
 /* ---------- network resources ---------- */
 ro2018:{shape:'device-name',needs:['router','switch'],type:'mcq',src:'PP 2018 Q12',ref:'2018 Q12 · 1 mark',
   q:'Which term matches this description? “A device which connects a number of networks together.”',
@@ -1379,7 +1379,7 @@ ro2018:{shape:'device-name',needs:['router','switch'],type:'mcq',src:'PP 2018 Q1
   feedback:'Mark scheme: Router. A router joins networks. A switch joins the computers inside one network.'},
 sw2025:{shape:'device-name',needs:['router','switch'],type:'mcq',src:'PP 2025 Q12',ref:'2025 Q12 · 1 mark',
   q:'Which term matches this description? “Connects devices together on a wired network.”',
-  options:['Switch','Bluetooth','Backbone','Intranet'],answer:0,
+  options:['Switch','Bluetooth','File server','Intranet'],answer:0,
   feedback:'Mark scheme: Switch. Each device has a cable that goes to the switch.'},
 sw2026:{shape:'device-name',needs:['router','switch','server'],type:'mcq',src:'PP 2026 Q12',ref:'2026 Q12 · 1 mark',
   q:'Which term matches this description? “Manages communication between the file server and network computers.”',
@@ -1392,7 +1392,7 @@ sj2021:{shape:'switch-job',needs:['router','switch','server'],type:'pick',src:'P
 rj2021:{shape:'router-job',needs:['router','switch','server'],type:'pick',src:'PP 2021 Q6',ref:'2021 Q6 · 2 marks for the router',need:2,
   q:'Describe the functions of a router. Choose the two lines that get the two marks.',
   options:[{text:'It joins two or more networks together',ok:true},{text:'It works out the best route for the data',ok:true},{text:'It works only inside one network',ok:false},{text:'It stores the users’ files',ok:false}],
-  feedback:'ROUTEr has the word ROUTE in it: it finds the route from one network to another.'},
+  feedback:'The clue is in the name: ROUTE is inside the word ROUTER. It finds the route from one network to another.'},
 rs2023:{shape:'router-switch-gaps',needs:['router','switch'],type:'fill',src:'PP 2023 Q7(b)',ref:'2023 Q7(b) · 2 marks',
   q:'Complete the sentence about a LAN using the words listed.',bank:['Router','Switch'],
   text:'The [[Router]] is used to connect the network to the Internet. On a wired network each device will connect to a [[Switch]] using Ethernet cables.',
@@ -1404,7 +1404,7 @@ ni2023:{shape:'nic-purpose',needs:['nic','router','server'],type:'mcq',src:'PP 2
 sv2026:{shape:'server-name',needs:['router','switch','server','nic'],type:'mcq',src:'PP 2026 Q5(b)',ref:'2026 Q5(b) · 1 mark',
   q:'What is the name given to a powerful computer that acts as a central hub in a network?',
   options:['File server','Router','Workstation','Network interface card'],answer:0,
-  feedback:'Mark scheme: (File) Server.'},
+  feedback:'Mark scheme: (File) Server. It stores the files that the other computers use.'},
 sv2018:{shape:'server-role',needs:['server','router','nic'],type:'pick',src:'PP 2018 Q6(b)',ref:'2018 Q6(b) · 2 marks for the file server',need:2,
   q:'A school connects computers on a star network. Explain the role of the file server on the network. Choose the two lines that get the two marks.',
   options:[{text:'It stores the users’ files and software',ok:true},{text:'It manages access, so users see only the files they are allowed to open',ok:true},{text:'It is a card inside each computer with a port for a cable',ok:false},{text:'It is a list of the best routes to other networks',ok:false}],
@@ -1468,12 +1468,12 @@ sr2019adv:{shape:'star-advantage',needs:['star','bus'],type:'pick',src:'PP 2019 
   feedback:'Mark scheme points: increased security; one machine or cable fails and the others are not affected; new machines are easy to add; no collisions. One-word answers got no marks.'},
 sr2019dis:{shape:'star-disadvantage',needs:['star','ring','bus'],type:'mcq',src:'PP 2019 Q6(d)(iii)',ref:'2019 Q6(d)(iii) · 1 mark',
   q:'State one disadvantage of a star network.',
-  options:['If the file server fails, the whole network fails','If one computer fails, the whole network fails','Many data collisions happen','The signal bounces back if there are no terminators'],answer:0,
+  options:['If the file server fails, the whole network fails','If one workstation fails, the whole network fails','Many data collisions happen','The signal bounces back if there are no terminators'],answer:0,
   feedback:'Mark scheme: if the server fails, the network fails. The cost of the extra cable was also accepted.'},
 sr2024:{shape:'star-advantage',needs:['star'],fig:'2024_star.png',type:'pick',src:'PP 2024 Q6(a)',ref:'2024 Q6(a) · 2 marks',need:2,
   q:'The diagram shows a star network.[FIG]Which two statements are an advantage of a star network?',
   options:[{text:'If the server fails, then the network will continue to work',ok:false},{text:'A new workstation can be attached directly without shutting down the network',ok:true},{text:'If a workstation fails, then the network will continue to work',ok:true}],
-  feedback:'The first statement is not true. In a star, everything depends on the server.'},
+  feedback:'If the server fails, the whole network fails. In a star, everything depends on the server.'},
 /* ---------- LAN, WAN, good and bad points ---------- */
 la2019:{shape:'lan-meaning',needs:['lan','wan'],type:'pick',src:'PP 2019 Q6(a)(i)',ref:'2019 Q6(a)(i) · 2 marks',need:2,
   q:'What is a LAN? Choose the two lines that get the two marks.',
@@ -1494,7 +1494,7 @@ wa2022:{shape:'letters',needs:['wan'],type:'mcq',src:'PP 2022 Q12(a)',ref:'2022 
 wa2024:{shape:'letters',needs:['wan'],type:'mcq',src:'PP 2024 Q1(b)',ref:'2024 Q1(b) · 1 mark',keepOrder:true,
   q:'WAN stands for:',
   options:['World Area Network','Wired Application Network','Wide Area Network','World Applications Network'],answer:2,
-  feedback:'Mark scheme: Wide Area Network.'},
+  feedback:'Mark scheme: Wide Area Network. It covers a wide area.'},
 ad2019:{shape:'two-advantages',needs:['adv','dis'],type:'pick',src:'PP 2019 Q6(a)(ii)',ref:'2019 Q6(a)(ii) · 2 marks',need:2,
   q:'State two advantages of connecting computers together on a network.',
   options:[{text:'Hardware such as a printer can be shared',ok:true},{text:'Users can log on to any computer and open their files',ok:true},{text:'A virus cannot spread from one computer to another',ok:false},{text:'There is nothing to pay to set it up',ok:false}],
@@ -1645,14 +1645,14 @@ function nkMap(o){
 /* ACTIVITY 5: The Pitch (spec 1.6: LAN and WAN, good and bad points of a network) */
 const TP_LOST=['Grace says no, thank you','Read the lessons again, then come back with better answers.'];
 const TP_Q=[
-{s:0,q:'I have one shop with three computers in it. What kind of network would that be?',r:[['A LAN, which is a Local Area Network, because it is all in one building.','Good. You told me the name and the reason.'],['A small one.','A small what? You did not tell me the name.'],['A WAN, because it has wires.','My friend knows about networks. She says that the W does not mean wires.']],why:'a LAN covers a small area, such as one building.'},
-{s:0,q:'The three computers work well now. Why should I join them together?',r:[['Your staff can save bookings on a file server and open them on any of the three computers.','So nobody has to ask which computer the bookings are on? I like that.'],['Because it is better and faster.','Better how? Everybody says that.'],['Because a network cannot catch a virus.','That is not true. It happened to my sister’s shop.']],why:'say exactly what the staff can do: save work on the file server and open it on any computer.'},
-{s:0,q:'I was about to buy three laser printers, one for each computer.',r:[['Buy one. Every computer on the network can share it.','You have just saved me the price of two printers!'],['Printers are very useful.','I know. How many do I need?'],['You will need four, because the network needs one as well.','Four? You are costing me money.']],why:'expensive hardware, such as a laser printer, can be shared.'},
-{s:0,q:'And when my booking software needs an update?',r:[['You install it once, on the file server, and every computer can use it.','Once instead of three times. Good.'],['Updates are easy.','Easy for whom? I am the one who does them.'],['Software on a network never needs an update.','I do not think that can be right.']],why:'software and updates are installed once, on the file server.'},
-{s:0,q:'Be honest with me. What will I have to pay for?',r:[['A file server, a switch, a router and a network card for each computer. The set-up costs can be high.','Thank you. I can plan for that.'],['Not much.','That worries me. What am I paying for?'],['Nothing at all. You have the computers already.','Then where does the file server come from?']],why:'extra hardware must be bought, so the set-up costs can be high.'},
-{s:0,q:'What could go wrong?',r:[['A virus can spread quickly from one computer to the others, so you need anti-virus software.','Now I know what to look out for.'],['Things can break.','What things? You are not helping me.'],['Nothing can go wrong with a network.','Then why did my sister’s shop have a virus?']],why:'a virus can spread quickly across a network.'},
-{s:1,q:'I am opening a second shop, 60 miles away. Can the two shops be joined?',r:[['Yes. That is a WAN, a Wide Area Network. It uses a telecommunications link, such as a telephone line.','So both shops will see the same bookings. Lovely.'],['Yes, there is a way to do that.','What way? What is it called?'],['Yes. One long cable makes it all one LAN.','A cable 60 miles long? I do not think so.']],why:'a network over a large area is a WAN, and it uses a telecommunications link.'},
-{s:1,q:'On Saturdays, twelve of my staff will be logged on at once. Will I notice?',r:[['You might. When a lot of users are logged on, it can be slow to open files.','That is honest. I will tell my staff.'],['It depends.','On what?'],['Yes, it gets faster when more people log on.','That does not sound right to me.']],why:'access can be slow when many users are logged on.'}];
+{s:0,q:'I have one shop with three computers in it. What kind of network would that be?',r:[['A LAN, which is a Local Area Network, because it is all in one building.','Good. You told me the name and the reason.'],['A small one, because three computers is not very many for a shop.','A small what? You did not tell me the name.'],['A WAN, because it has wires.','My friend knows about networks. She says that the W does not mean wires.']],why:'a LAN covers a small area, such as one building.'},
+{s:0,q:'The three computers work well now. Why should I join them together?',r:[['Your staff can save bookings on a file server and open them on any of the three computers.','So nobody has to ask which computer the bookings are on? I like that.'],['Because it is better and faster, and most other businesses like yours have done it already.','Better how? Everybody says that.'],['Because a network cannot catch a virus.','That is not true. It happened to my sister’s shop.']],why:'say exactly what the staff can do: save work on the file server and open it on any computer.'},
+{s:0,q:'I was about to buy three laser printers, one for each computer.',r:[['Buy one. Every computer on the network can share it.','You have just saved me the price of two printers!'],['Printers are very useful.','I know. How many do I need?'],['You will need four: one for each computer, and one more for the network itself to use.','Four? You are costing me money.']],why:'expensive hardware, such as a laser printer, can be shared.'},
+{s:0,q:'And when my booking software needs an update?',r:[['You install it once, on the file server, and every computer can use it.','Once instead of three times. Good.'],['Updates are easy. They do not take long, and there is really nothing to worry about.','Easy for whom? I am the one who does them.'],['Software on a network never needs an update.','I do not think that can be right.']],why:'software and updates are installed once, on the file server.'},
+{s:0,q:'Be honest with me. What will I have to pay for?',r:[['A file server, a switch, a router and a network card for each computer. The set-up costs can be high.','Thank you. I can plan for that.'],['Not much. Most of it is quite cheap these days, and you may find that it costs less than you expect to pay.','That worries me. What am I paying for?'],['Nothing at all. You have the computers already.','Then where does the file server come from?']],why:'extra hardware must be bought, so the set-up costs can be high.'},
+{s:0,q:'What could go wrong?',r:[['A virus can spread quickly from one computer to the others, so you need anti-virus software.','Now I know what to look out for.'],['Things can break, as they can in any business, so it is good to be careful with all of it.','What things? You are not helping me.'],['Nothing can go wrong with a network.','Then why did my sister’s shop have a virus?']],why:'a virus can spread quickly across a network.'},
+{s:1,q:'I am opening a second shop, 60 miles away. Can the two shops be joined?',r:[['Yes. That is a WAN, a Wide Area Network. It uses a telecommunications link, such as a telephone line.','So both shops will see the same bookings. Lovely.'],['Yes, there is a way to do that.','What way? What is it called?'],['Yes. We can run one long cable from the first shop to the second shop, which makes it all one LAN.','A cable 60 miles long? I do not think so.']],why:'a network over a large area is a WAN, and it uses a telecommunications link.'},
+{s:1,q:'On Saturdays, twelve of my staff will be logged on at once. Will I notice?',r:[['You might. When a lot of users are logged on, it can be slow to open files.','That is honest. I will tell my staff.'],['It depends. Some days are different from other days, and some people notice more.','On what?'],['Yes, it gets faster when more people log on.','That does not sound right to me.']],why:'access can be slow when many users are logged on.'}];
 function sim_pitch(area,finish){
   gmOpen(area,{title:'The Pitch',icon:'💇',stages:['One shop','Two shops'],lives:0,finish,bot:'💇'});
   GM.sure=4;
@@ -1673,7 +1673,7 @@ function tpStep(i,said){
     gmGo(last?'Will she say yes? →':'Next question →',()=>{
       if(!last)return tpStep(i+1);
       if(GM.sure<5)return gmEnd(0,'Grace wants to think about it','You gave too many vague or wrong answers. Say exactly what a network does for her, then try again.');
-      gmEnd(GM.sure>=9?3:GM.sure>=7?2:1,'Grace says yes!','Your answers were clear, so both of her shops are getting a network. Clear answers get the marks in the exam as well.');
+      gmEnd(GM.sure>=9?3:GM.sure>=7?2:1,'Grace says yes!','You made Grace sure enough, so both of her shops are getting a network. Clear answers get the marks in the exam as well.');
     });
   });
 }

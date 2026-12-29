@@ -38,7 +38,7 @@ function ccStep(list,i){
     setTimeout(()=>{
       if(!pcs[0].isConnected)return;GM.state='fb';pcs.forEach((b,n)=>{if(!c.hit.includes(n))b.classList.add('live');});
       const ok=c.hit.length===pick.size&&c.hit.every(n=>pick.has(n)),last=i+1>=list.length;
-      const next=()=>last?gmEnd(gmStars(GM.lives,3),'You know what breaks and why','In a star, one broken cable stops one computer. In a bus or a ring, one break stops everybody. That is why the festival chose a star.'):ccStep(list,i+1);
+      const next=()=>last?gmEnd(gmStars(GM.lives,3),'You know what breaks and why','In a star, one broken cable stops one computer. In a bus, a broken backbone stops everybody. In a ring, any one break stops everybody. That is why the festival chose a star.'):ccStep(list,i+1);
       if(ok){sfx('good');say('Exactly ✅');gmMsg('Right: '+c.why,'correct');return gmGo(last?'Finish →':'Next test →',next);}
       const out=gmLose();gmMsg(`${c.hit.length===6?'All six computers stopped.':c.hit.length===1?'Only one computer stopped.':'Only two computers stopped.'} ${hwCap(c.why)}`,'wrong');
       gmGo(out?'See what happened →':last?'Finish →':'Next test →',out?()=>gmEnd(0,CC_LOST[0],CC_LOST[1]):next);
@@ -56,7 +56,7 @@ const CC_ADD=[
 const CC_SAY=[
 {t:'“Data kept crashing into other data. It got slower every time we added a computer.”',a:'bus',why:'on a bus, every computer sends data along one backbone, so there are collisions.'},
 {t:'“The engineer fitted a terminator at each end of the main cable.”',a:'bus',why:'only a bus has a backbone with terminators.'},
-{t:'“A digger went through one computer’s cable. Nobody else even noticed.”',a:'star',why:'in a star each computer has its own cable, so the others are not affected.'},
+{t:'“A digger went through the cable from one computer to the file server. Nobody else even noticed.”',a:'star',why:'in a star each computer has its own cable, so the others are not affected.'},
 {t:'“We paid for a lot of cable, and everything depends on the file server in the middle.”',a:'star',why:'every computer in a star needs its own cable to the file server.'},
 {t:'“We had to stop everybody working while a new computer was joined in between two others.”',a:'ring',why:'to add a computer to a ring, the cable between two computers must be broken.'},
 {t:'“Our data only goes one way, and it visits the other computers before it reaches me.”',a:'ring',why:'in a ring, data travels in one direction from computer to computer.'}];
@@ -89,7 +89,7 @@ next:{href:'activity5.html',label:'Next: The Pitch'},
 teach:[
 {teaches:['star'],html:`<div class="teach-card"><h3>⭐ Star</h3><p><span class="term">Topology</span> means the layout of a network. In a <span class="term">star</span>, each computer has <b>its own cable</b> to the <b>file server</b> in the middle. All the data goes through the file server.</p><table class="gm-tbl"><tr><th>Good points</th><th>Bad points</th></tr><tr><td>One cable breaks: the others are not affected</td><td>The file server fails: the whole network fails</td></tr><tr><td>Easy to add a computer. No data collisions</td><td>A lot of cable, so it costs more</td></tr></table></div>`},
 {teaches:['bus'],html:`<div class="teach-card"><h3>🚌 Bus</h3><p>In a <span class="term">bus</span>, all the computers are joined to one main cable called the <span class="term">backbone</span>. There is a <span class="term">terminator</span> at each end. It <b>stops the signal bouncing back</b>.</p><table class="gm-tbl"><tr><th>Good point</th><th>Bad points</th></tr><tr><td>To add a computer, you attach its cable to the backbone</td><td>The backbone breaks: the whole network stops</td></tr><tr><td></td><td>Data collisions. More computers make it slower</td></tr></table></div>`},
-{teaches:['ring'],html:`<div class="teach-card"><h3>💍 Ring</h3><p>In a <span class="term">ring</span>, each computer is joined to the <b>one on each side of it</b>. Data travels in <b>one direction</b> and visits each computer until it reaches the right one.</p><table class="gm-tbl"><tr><th>Good point</th><th>Bad points</th></tr><tr><td>All the data goes one way, so it does not collide</td><td>One cable or computer fails: the whole network fails</td></tr><tr><td></td><td>Adding a computer disrupts the network</td></tr></table><div class="tip-box">Exam focus: say <b>what breaks</b> and <b>what happens to the network</b>. “It breaks down” got no marks.</div></div>`}],
+{teaches:['ring'],html:`<div class="teach-card"><h3>💍 Ring</h3><p>In a <span class="term">ring</span>, each computer is joined to the <b>one on each side of it</b>. Data travels in <b>one direction</b> and visits each computer until it reaches the right one.</p><table class="gm-tbl"><tr><th>Good point</th><th>Bad points</th></tr><tr><td>All the data goes one way, so it does not collide</td><td>One cable or computer fails: the whole network fails</td></tr><tr><td>All the computers have equal access to the network</td><td>Adding a computer disrupts the network</td></tr></table><div class="tip-box">Exam focus: say <b>what breaks</b> and <b>what happens to the network</b>. “It breaks down” got no marks.</div></div>`}],
 rounds:[
 {title:'Break it',teachAt:[0,1,2],mode:'sim',sim:'cut',heading:'Which computers will stop?',tip:'Follow the cable with your finger. Is it shared, or does it belong to one computer?',tasks:[]},
 {title:'Add and name',teachAt:[],mode:'sim',sim:'addone',heading:'Add a computer, then name the network',tip:'The name is the shape: a star has a middle and a ring goes round.',tasks:[]},
@@ -102,11 +102,11 @@ rounds:[
  {type:'classify',text:'All the computers share one main cable',answer:'bus',src:'NT Bus network',feedback:'The shared cable is the backbone.'},
  {type:'classify',text:'Each computer has its own cable to the file server',answer:'star',src:'NT Star network',feedback:'The cables spread out from the middle like a star.'},
  {type:'classify',text:'All the data goes through the file server',answer:'star',src:'PP 2018 Q6(b)',feedback:'The file server is in the middle of a star.'},
- {type:'classify',text:'One cable breaks and only one computer stops',answer:'star',src:'PP 2019 Q6(d)',feedback:'The other computers have their own cables.'},
+ {type:'classify',text:'One computer’s cable to the file server breaks, and only that computer stops',answer:'star',src:'PP 2019 Q6(d)',feedback:'The other computers have their own cables.'},
  {type:'classify',text:'It costs more because it needs a lot of cable',answer:'star',src:'PP 2019 Q6(d)',feedback:'Every computer needs its own cable to the file server.'},
  {type:'classify',text:'Data travels in one direction',answer:'ring',src:'PP 2026 Q5(d)',feedback:'The data goes one way round the ring.'},
  {type:'classify',text:'Each computer is joined to the one on each side of it',answer:'ring',src:'NT Ring network',feedback:'Joined side to side, they make a ring.'},
- {type:'classify',text:'One computer fails and the whole network fails',answer:'ring',src:'PP 2022 Q7(a)',feedback:'Each computer passes the data on, so one failure stops everything.'},
+ {type:'classify',text:'One ordinary computer, not a file server, fails and the whole network fails',answer:'ring',src:'PP 2022 Q7(a)',feedback:'Each computer passes the data on, so one failure stops everything.'},
  {type:'classify',text:'A cable between two computers must be broken to add a new one',answer:'ring',src:'NT Ring network',feedback:'The new computer goes in between the two.'}]},
 {title:'Exam Room',heading:'Real CCEA exam questions',teachAt:[],boss:{icon:'🐀',name:'The Cable Rat'},tip:'Look at the picture first. Name the layout, then answer.',
  pool:[[[PP.bu2019i,PP.bu2019ii,PP.bu2019iii,PP.bu2024,PP.bb2025,PP.bd2023,PP.rt2019,PP.rg2022i,PP.rg2022ii,PP.rt2026,PP.so2018,PP.sr2019label,PP.sr2019adv,PP.sr2019dis,PP.sr2024],7]],tasks:[]}

@@ -1325,12 +1325,12 @@ io2022:{shape:'iot-meaning',needs:['iot','web'],type:'mcq',src:'PP 2022 Q8(a)',r
   feedback:'Mark scheme: (physical) devices connected to the internet.'},
 io2023:{shape:'iot-meaning',needs:['iot','intranet'],type:'mcq',src:'PP 2023 Q6(b)',ref:'2023 Q6(b) · 1 mark',
   q:'What is the Internet of Things? Choose the answer that gets the mark.',
-  options:['Digital devices connected by the internet, so that they can send and receive data','Objects','The internet and its websites','A private network that needs a password'],answer:0,
-  feedback:'“Objects” got no marks. The answer must say that the devices are connected to the internet.'},
+  options:['Digital devices connected by the internet, so that they can send and receive data','Objects in your house, such as chairs, tables, doors and windows','All of the websites that people can visit, joined together by hyperlinks','A private network that only the staff of one organisation can use'],answer:0,
+  feedback:'The word “objects” got no marks. The answer must say that the devices are connected to the internet.'},
 io2025:{shape:'iot-letters',needs:['iot'],type:'mcq',src:'PP 2025 Q8(a)',ref:'2025 Q8(a) · 1 mark',
   q:'What do the letters IoT stand for?',
   options:['Internet of Things','Internet of Technology','Intranet of Things','Internet or Telephone'],answer:0,
-  feedback:'Mark scheme: Internet of Things.'},
+  feedback:'Mark scheme: Internet of Things. It means everyday devices that are connected to the internet.'},
 iw2022:{shape:'web-net-sentence',needs:['web','internet'],type:'fill',src:'PP 2022 Q8(c)',ref:'2022 Q8(c) · 2 marks',
   q:'Place the following two words in the correct part of the sentence.',bank:['application','network'],
   text:'The Internet is the [[network]] that the World Wide Web uses to function and the World Wide Web is the [[application]] that runs on the Internet.',
@@ -1363,15 +1363,15 @@ bt2018:{shape:'bt-name',needs:['bt'],type:'mcq',src:'PP 2018 Q12',ref:'2018 Q12 
 bt2021:{shape:'bt-name',needs:['bt'],type:'mcq',src:'PP 2021 Q12',ref:'2021 Q12 · 1 mark',
   q:'Which term matches this description? “Wireless technology used for transmitting data over short distances.”',
   options:['Bluetooth','4G','Optical fibre','5G'],answer:0,
-  feedback:'Mark scheme: Bluetooth.'},
+  feedback:'Mark scheme: Bluetooth. It is the short-range one.'},
 bt2024:{shape:'bt-name',needs:['bt'],type:'mcq',src:'PP 2024 Q1(i)',ref:'2024 Q1(i) · 1 mark',keepOrder:true,
   q:'What is the name given to a short-range wireless communication technology?',
   options:['Intranet','Internet','Bluetooth','Router'],answer:2,
-  feedback:'Mark scheme: Bluetooth.'},
+  feedback:'Mark scheme: Bluetooth. It is the short-range one.'},
 bt2025:{shape:'bt-tasks',needs:['bt','fibre','mobile'],type:'pick',src:'PP 2025 Q8(c)',ref:'2025 Q8(c) · 2 marks',need:2,
   q:'Bluetooth is a communication medium designed to enable a range of portable devices to connect. List two tasks Bluetooth is commonly used for.',
   options:[{text:'Sending a photo to a phone that is beside yours',ok:true},{text:'Connecting wireless headphones to a phone',ok:true},{text:'Connecting a school in Newry to an office in Belfast',ok:false},{text:'Joining two countries with a cable under the sea',ok:false}],
-  feedback:'Mark scheme: transferring files or data; connecting peripherals or devices, or an example of this. Bluetooth is short-range, so both devices must be close together.'},
+  feedback:'Mark scheme: transferring files or data; connecting devices (peripherals), or an example of this, such as headphones. Bluetooth is short-range, so both devices must be close together.'},
 /* ---------- network resources ---------- */
 ro2018:{shape:'device-name',needs:['router','switch'],type:'mcq',src:'PP 2018 Q12',ref:'2018 Q12 · 1 mark',
   q:'Which term matches this description? “A device which connects a number of networks together.”',
@@ -1379,7 +1379,7 @@ ro2018:{shape:'device-name',needs:['router','switch'],type:'mcq',src:'PP 2018 Q1
   feedback:'Mark scheme: Router. A router joins networks. A switch joins the computers inside one network.'},
 sw2025:{shape:'device-name',needs:['router','switch'],type:'mcq',src:'PP 2025 Q12',ref:'2025 Q12 · 1 mark',
   q:'Which term matches this description? “Connects devices together on a wired network.”',
-  options:['Switch','Bluetooth','Backbone','Intranet'],answer:0,
+  options:['Switch','Bluetooth','File server','Intranet'],answer:0,
   feedback:'Mark scheme: Switch. Each device has a cable that goes to the switch.'},
 sw2026:{shape:'device-name',needs:['router','switch','server'],type:'mcq',src:'PP 2026 Q12',ref:'2026 Q12 · 1 mark',
   q:'Which term matches this description? “Manages communication between the file server and network computers.”',
@@ -1392,7 +1392,7 @@ sj2021:{shape:'switch-job',needs:['router','switch','server'],type:'pick',src:'P
 rj2021:{shape:'router-job',needs:['router','switch','server'],type:'pick',src:'PP 2021 Q6',ref:'2021 Q6 · 2 marks for the router',need:2,
   q:'Describe the functions of a router. Choose the two lines that get the two marks.',
   options:[{text:'It joins two or more networks together',ok:true},{text:'It works out the best route for the data',ok:true},{text:'It works only inside one network',ok:false},{text:'It stores the users’ files',ok:false}],
-  feedback:'ROUTEr has the word ROUTE in it: it finds the route from one network to another.'},
+  feedback:'The clue is in the name: ROUTE is inside the word ROUTER. It finds the route from one network to another.'},
 rs2023:{shape:'router-switch-gaps',needs:['router','switch'],type:'fill',src:'PP 2023 Q7(b)',ref:'2023 Q7(b) · 2 marks',
   q:'Complete the sentence about a LAN using the words listed.',bank:['Router','Switch'],
   text:'The [[Router]] is used to connect the network to the Internet. On a wired network each device will connect to a [[Switch]] using Ethernet cables.',
@@ -1404,7 +1404,7 @@ ni2023:{shape:'nic-purpose',needs:['nic','router','server'],type:'mcq',src:'PP 2
 sv2026:{shape:'server-name',needs:['router','switch','server','nic'],type:'mcq',src:'PP 2026 Q5(b)',ref:'2026 Q5(b) · 1 mark',
   q:'What is the name given to a powerful computer that acts as a central hub in a network?',
   options:['File server','Router','Workstation','Network interface card'],answer:0,
-  feedback:'Mark scheme: (File) Server.'},
+  feedback:'Mark scheme: (File) Server. It stores the files that the other computers use.'},
 sv2018:{shape:'server-role',needs:['server','router','nic'],type:'pick',src:'PP 2018 Q6(b)',ref:'2018 Q6(b) · 2 marks for the file server',need:2,
   q:'A school connects computers on a star network. Explain the role of the file server on the network. Choose the two lines that get the two marks.',
   options:[{text:'It stores the users’ files and software',ok:true},{text:'It manages access, so users see only the files they are allowed to open',ok:true},{text:'It is a card inside each computer with a port for a cable',ok:false},{text:'It is a list of the best routes to other networks',ok:false}],
@@ -1468,12 +1468,12 @@ sr2019adv:{shape:'star-advantage',needs:['star','bus'],type:'pick',src:'PP 2019 
   feedback:'Mark scheme points: increased security; one machine or cable fails and the others are not affected; new machines are easy to add; no collisions. One-word answers got no marks.'},
 sr2019dis:{shape:'star-disadvantage',needs:['star','ring','bus'],type:'mcq',src:'PP 2019 Q6(d)(iii)',ref:'2019 Q6(d)(iii) · 1 mark',
   q:'State one disadvantage of a star network.',
-  options:['If the file server fails, the whole network fails','If one computer fails, the whole network fails','Many data collisions happen','The signal bounces back if there are no terminators'],answer:0,
+  options:['If the file server fails, the whole network fails','If one workstation fails, the whole network fails','Many data collisions happen','The signal bounces back if there are no terminators'],answer:0,
   feedback:'Mark scheme: if the server fails, the network fails. The cost of the extra cable was also accepted.'},
 sr2024:{shape:'star-advantage',needs:['star'],fig:'2024_star.png',type:'pick',src:'PP 2024 Q6(a)',ref:'2024 Q6(a) · 2 marks',need:2,
   q:'The diagram shows a star network.[FIG]Which two statements are an advantage of a star network?',
   options:[{text:'If the server fails, then the network will continue to work',ok:false},{text:'A new workstation can be attached directly without shutting down the network',ok:true},{text:'If a workstation fails, then the network will continue to work',ok:true}],
-  feedback:'The first statement is not true. In a star, everything depends on the server.'},
+  feedback:'If the server fails, the whole network fails. In a star, everything depends on the server.'},
 /* ---------- LAN, WAN, good and bad points ---------- */
 la2019:{shape:'lan-meaning',needs:['lan','wan'],type:'pick',src:'PP 2019 Q6(a)(i)',ref:'2019 Q6(a)(i) · 2 marks',need:2,
   q:'What is a LAN? Choose the two lines that get the two marks.',
@@ -1494,7 +1494,7 @@ wa2022:{shape:'letters',needs:['wan'],type:'mcq',src:'PP 2022 Q12(a)',ref:'2022 
 wa2024:{shape:'letters',needs:['wan'],type:'mcq',src:'PP 2024 Q1(b)',ref:'2024 Q1(b) · 1 mark',keepOrder:true,
   q:'WAN stands for:',
   options:['World Area Network','Wired Application Network','Wide Area Network','World Applications Network'],answer:2,
-  feedback:'Mark scheme: Wide Area Network.'},
+  feedback:'Mark scheme: Wide Area Network. It covers a wide area.'},
 ad2019:{shape:'two-advantages',needs:['adv','dis'],type:'pick',src:'PP 2019 Q6(a)(ii)',ref:'2019 Q6(a)(ii) · 2 marks',need:2,
   q:'State two advantages of connecting computers together on a network.',
   options:[{text:'Hardware such as a printer can be shared',ok:true},{text:'Users can log on to any computer and open their files',ok:true},{text:'A virus cannot spread from one computer to another',ok:false},{text:'There is nothing to pay to set it up',ok:false}],
@@ -1666,7 +1666,7 @@ function stStep(list,i){
   $('gmMain').innerHTML=`<div class="gm-q"><span class="dd-count">Data ${i+1} of ${list.length}</span> ${j.lab?'Send it to the place on the label.':'There is no label now. Where does this data have to go?'}</div>
 <div class="nk-sw"><div><div class="nk-pkt" id="stPkt"><i>📦 Data</i>${j.lab?`<span>From ${j.from}: ${j.t}</span><b>To: ${ST_DEV[j.a].n}</b>`:`<b>${j.t}</b>`}</div><div id="stTime"></div></div>
 <div class="nk-ports">${Object.entries(ST_DEV).map(([k,d])=>`<button class="nk-port" data-k="${k}"><img src="img/${d.i}" alt=""><span>${d.n}</span></button>`).join('')}</div></div>`;
-  const last=i+1>=list.length,next=()=>last?gmEnd(gmStars(GM.lives,3),'No jams all day','You sent every piece of data to the right place, and you used the router when the data had to leave the network.'):stStep(list,i+1);
+  const last=i+1>=list.length,next=()=>last?gmEnd(gmStars(GM.lives,3),'No jams all day','You got through all the data. Remember: the switch works inside one network, and the router sends data out to another network.'):stStep(list,i+1);
   const end=(k)=>{
     if(GM.state!=='play')return;GM.state='fb';gmStop();
     document.querySelectorAll('.nk-port').forEach(b=>{b.disabled=true;if(b.dataset.k===j.a)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('bad');});
@@ -1680,7 +1680,7 @@ function stStep(list,i){
 /* level 2: the router. Another network or this one? Then the quickest route round the broken and busy links */
 const RT_N={F:[60,130],A:[220,45],B:[220,215],C:[395,45],D:[395,215],G:[560,130]};
 const RT_L=[['F','A'],['F','B'],['A','B'],['A','C'],['B','D'],['A','D'],['C','D'],['C','G'],['D','G']];
-const RT_OUT=[['a film for the TV studio in Belfast','TV studio'],['an email to a band in Dublin','The band'],['tonight’s prices, for the ticket website','Ticket website'],['a food order for a shop in Newry','Food shop'],['a photo for a newspaper in Derry','Newspaper']];
+const RT_OUT=[['a film for the TV studio in Belfast','TV studio'],['an email to a band in Dublin','The band'],['tonight’s price list for the ticket website','Ticket website'],['a food order for a shop in Newry','Food shop'],['a photo for a newspaper in Derry','Newspaper']];
 const RT_IN=[['a menu for the printer in the site office','the printer is in this network.'],['a playlist for the festival’s file server','the file server is in this network.'],['a photo for Ellen’s laptop in the food tent','Ellen’s laptop is in this network.']];
 function rtPaths(T){
   const out=[],go=(p,s)=>{const c=p[p.length-1];if(c==='G')return out.push({p,s});RT_L.forEach((l,i)=>{const n=l[0]===c?l[1]:l[1]===c?l[0]:null;if(n&&T[i]&&!p.includes(n))go([...p,n],s+T[i]);});};
@@ -1701,13 +1701,13 @@ function sim_router(area,finish){
 }
 function rtStep(list,i){
   const j=list[i],last=i+1>=list.length,lab=last?'Finish →':'Next data →';gmStage(0);GM.state='play';gmMsg('');
-  const next=()=>last?gmEnd(gmStars(GM.lives,3),'Everything arrived','You joined networks together and found the best route every time a link was broken or busy. That is the job of a router.'):rtStep(list,i+1);
+  const next=()=>last?gmEnd(gmStars(GM.lives,3),'Everything arrived','You joined networks together and got all the data through. Finding the best route is the job of a router.'):rtStep(list,i+1);
   const lose=t=>{GM.state='fb';const out=gmLose();gmMsg(t,'wrong');gmGo(out?'See what happened →':lab,out?()=>gmEnd(0,ST_LOST[0],ST_LOST[1]):next);};
   $('gmMain').innerHTML=`<div class="gm-q"><span class="dd-count">Data ${i+1} of ${list.length}</span> Here is <b>${j.t}</b>. Where is it going?</div><div class="nk-two"><button class="nk-mem" data-o="0"><span>🔀</span>To this network. Give it to the switch.</button><button class="nk-mem" data-o="1"><span>🌍</span>To another network. Find a route.</button></div>`;
   document.querySelectorAll('.nk-two .nk-mem').forEach(b=>b.onclick=()=>{
     if(GM.state!=='play')return;const o=b.dataset.o==='1';
     if(o===!!j.out){sfx('good');if(j.out)return rtRoute(j,i,list,lab,next,lose);GM.state='fb';b.classList.add('ok');gmMsg('Right: '+j.why+' The switch can deliver it.','correct');return gmGo(lab,next);}
-    b.classList.add('bad');lose(j.out?'That data is for somebody outside the festival. Only the router can send it to another network.':hwCap(j.why)+' It does not need to leave, so the switch can deliver it.');
+    b.classList.add('bad');lose(j.out?'That data is for somebody outside the festival. Only the router can send it to another network.':hwCap(j.why)+' The data does not need to leave, so the switch can deliver it.');
   });
 }
 function rtRoute(j,i,list,lab,next,lose){
@@ -1716,7 +1716,7 @@ function rtRoute(j,i,list,lab,next,lose){
   const draw=(show)=>{
     const on=(p)=>p.slice(1).map((n,k)=>idx(p[k],n)),used=on(path),bst=show?on(best.p):[];
     const cur=path[path.length-1],can=n=>GM.state==='play'&&!path.includes(n)&&idx(cur,n)>=0;
-    $('gmMain').innerHTML=`<div class="gm-q"><span class="dd-count">Data ${i+1} of ${list.length}</span> Send <b>${j.t}</b> by the quickest route. Click the routers one at a time.</div>
+    $('gmMain').innerHTML=`<div class="gm-q"><span class="dd-count">Data ${i+1} of ${list.length}</span> Send <b>${j.t}</b> by the quickest route. Click the routers one at a time, then click the 🏁 to finish.</div>
 ${nkMap({w:620,h:260,nodes:Object.entries(RT_N).map(([k,p])=>({id:k,x:p[0],y:p[1],off:!can(k),cls:`rt ${k==='F'?'me':k==='G'?'goal':''} ${path.includes(k)?'on':can(k)?'can':''}`,html:k==='F'?'🎪<b>You</b>':k==='G'?`🏁<b>${j.to}</b>`:`<b>Router ${k}</b>`})),
  links:RT_L.map((l,n)=>({a:l[0],b:l[1],f:l[0]==='A'&&l[1]==='D'?.62:.5,label:T[n]?T[n]+' s':'✖ broken',cls:(T[n]?T[n]>3?'busy':'':'cut')+(used.includes(n)?' used':'')+(bst.includes(n)?' best':'')}))})}
 <div class="nk-sum"><span>Time so far: <b>${sum} s</b></span>${GM.state==='play'&&path.length>1?'<button class="btn btn-primary" id="rtBack">↩ Start the route again</button>':''}</div>`;
@@ -1750,12 +1750,12 @@ rounds:[
  choices:[{key:'nic',label:'Network card'},{key:'sw',label:'Switch'},{key:'ro',label:'Router'},{key:'fs',label:'File server'}],tasks:[
  {type:'classify',text:'It is a circuit board inside the computer',answer:'nic',src:'NT Network card',feedback:'A network interface card is inside the computer.'},
  {type:'classify',text:'It lets a computer connect to a network',answer:'nic',src:'PP 2023 Q7(e)',feedback:'Without a network interface card, the computer cannot join the network.'},
- {type:'classify',text:'It has the port that the network cable plugs into, on the back of your PC',answer:'nic',src:'NT Network card',feedback:'The card has a port for an Ethernet cable.'},
+ {type:'classify',text:'It has the port that the network cable plugs into, on the back of your PC',answer:'nic',src:'NT Network card',feedback:'The card has a port for a network cable.'},
  {type:'classify',text:'It sends data only to the right computer in one network',answer:'sw',src:'NT Switch',feedback:'The switch checks where the data is going.'},
  {type:'classify',text:'It connects devices together on a wired network',answer:'sw',src:'PP 2025 Q12',feedback:'Each device has a cable to the switch.'},
  {type:'classify',text:'It manages communication between the file server and the computers',answer:'sw',src:'PP 2026 Q12',feedback:'They are all in one network, so this is the switch.'},
  {type:'classify',text:'It joins a school’s network to the internet',answer:'ro',src:'PP 2023 Q7(b)',feedback:'The internet is another network, so you need a router.'},
- {type:'classify',text:'It works out the best route for the data',answer:'ro',src:'PP 2021 Q6',feedback:'ROUTEr has the word route in it.'},
+ {type:'classify',text:'It works out the best route for the data',answer:'ro',src:'PP 2021 Q6',feedback:'The clue is in the name: ROUTE is inside the word ROUTER.'},
  {type:'classify',text:'It connects a number of networks together',answer:'ro',src:'PP 2018 Q12',feedback:'Joining networks is the job of a router.'},
  {type:'classify',text:'It is a powerful computer that stores the users’ files',answer:'fs',src:'NT File server',feedback:'A file server serves files to the users.'},
  {type:'classify',text:'It checks which files each user is allowed to open',answer:'fs',src:'PP 2018 Q6(b)',feedback:'The file server manages access and security.'},

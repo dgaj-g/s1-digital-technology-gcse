@@ -22,7 +22,7 @@ function stStep(list,i){
   $('gmMain').innerHTML=`<div class="gm-q"><span class="dd-count">Data ${i+1} of ${list.length}</span> ${j.lab?'Send it to the place on the label.':'There is no label now. Where does this data have to go?'}</div>
 <div class="nk-sw"><div><div class="nk-pkt" id="stPkt"><i>📦 Data</i>${j.lab?`<span>From ${j.from}: ${j.t}</span><b>To: ${ST_DEV[j.a].n}</b>`:`<b>${j.t}</b>`}</div><div id="stTime"></div></div>
 <div class="nk-ports">${Object.entries(ST_DEV).map(([k,d])=>`<button class="nk-port" data-k="${k}"><img src="img/${d.i}" alt=""><span>${d.n}</span></button>`).join('')}</div></div>`;
-  const last=i+1>=list.length,next=()=>last?gmEnd(gmStars(GM.lives,3),'No jams all day','You sent every piece of data to the right place, and you used the router when the data had to leave the network.'):stStep(list,i+1);
+  const last=i+1>=list.length,next=()=>last?gmEnd(gmStars(GM.lives,3),'No jams all day','You got through all the data. Remember: the switch works inside one network, and the router sends data out to another network.'):stStep(list,i+1);
   const end=(k)=>{
     if(GM.state!=='play')return;GM.state='fb';gmStop();
     document.querySelectorAll('.nk-port').forEach(b=>{b.disabled=true;if(b.dataset.k===j.a)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('bad');});
@@ -36,7 +36,7 @@ function stStep(list,i){
 /* level 2: the router. Another network or this one? Then the quickest route round the broken and busy links */
 const RT_N={F:[60,130],A:[220,45],B:[220,215],C:[395,45],D:[395,215],G:[560,130]};
 const RT_L=[['F','A'],['F','B'],['A','B'],['A','C'],['B','D'],['A','D'],['C','D'],['C','G'],['D','G']];
-const RT_OUT=[['a film for the TV studio in Belfast','TV studio'],['an email to a band in Dublin','The band'],['tonight’s prices, for the ticket website','Ticket website'],['a food order for a shop in Newry','Food shop'],['a photo for a newspaper in Derry','Newspaper']];
+const RT_OUT=[['a film for the TV studio in Belfast','TV studio'],['an email to a band in Dublin','The band'],['tonight’s price list for the ticket website','Ticket website'],['a food order for a shop in Newry','Food shop'],['a photo for a newspaper in Derry','Newspaper']];
 const RT_IN=[['a menu for the printer in the site office','the printer is in this network.'],['a playlist for the festival’s file server','the file server is in this network.'],['a photo for Ellen’s laptop in the food tent','Ellen’s laptop is in this network.']];
 function rtPaths(T){
   const out=[],go=(p,s)=>{const c=p[p.length-1];if(c==='G')return out.push({p,s});RT_L.forEach((l,i)=>{const n=l[0]===c?l[1]:l[1]===c?l[0]:null;if(n&&T[i]&&!p.includes(n))go([...p,n],s+T[i]);});};
@@ -57,13 +57,13 @@ function sim_router(area,finish){
 }
 function rtStep(list,i){
   const j=list[i],last=i+1>=list.length,lab=last?'Finish →':'Next data →';gmStage(0);GM.state='play';gmMsg('');
-  const next=()=>last?gmEnd(gmStars(GM.lives,3),'Everything arrived','You joined networks together and found the best route every time a link was broken or busy. That is the job of a router.'):rtStep(list,i+1);
+  const next=()=>last?gmEnd(gmStars(GM.lives,3),'Everything arrived','You joined networks together and got all the data through. Finding the best route is the job of a router.'):rtStep(list,i+1);
   const lose=t=>{GM.state='fb';const out=gmLose();gmMsg(t,'wrong');gmGo(out?'See what happened →':lab,out?()=>gmEnd(0,ST_LOST[0],ST_LOST[1]):next);};
   $('gmMain').innerHTML=`<div class="gm-q"><span class="dd-count">Data ${i+1} of ${list.length}</span> Here is <b>${j.t}</b>. Where is it going?</div><div class="nk-two"><button class="nk-mem" data-o="0"><span>🔀</span>To this network. Give it to the switch.</button><button class="nk-mem" data-o="1"><span>🌍</span>To another network. Find a route.</button></div>`;
   document.querySelectorAll('.nk-two .nk-mem').forEach(b=>b.onclick=()=>{
     if(GM.state!=='play')return;const o=b.dataset.o==='1';
     if(o===!!j.out){sfx('good');if(j.out)return rtRoute(j,i,list,lab,next,lose);GM.state='fb';b.classList.add('ok');gmMsg('Right: '+j.why+' The switch can deliver it.','correct');return gmGo(lab,next);}
-    b.classList.add('bad');lose(j.out?'That data is for somebody outside the festival. Only the router can send it to another network.':hwCap(j.why)+' It does not need to leave, so the switch can deliver it.');
+    b.classList.add('bad');lose(j.out?'That data is for somebody outside the festival. Only the router can send it to another network.':hwCap(j.why)+' The data does not need to leave, so the switch can deliver it.');
   });
 }
 function rtRoute(j,i,list,lab,next,lose){
@@ -72,7 +72,7 @@ function rtRoute(j,i,list,lab,next,lose){
   const draw=(show)=>{
     const on=(p)=>p.slice(1).map((n,k)=>idx(p[k],n)),used=on(path),bst=show?on(best.p):[];
     const cur=path[path.length-1],can=n=>GM.state==='play'&&!path.includes(n)&&idx(cur,n)>=0;
-    $('gmMain').innerHTML=`<div class="gm-q"><span class="dd-count">Data ${i+1} of ${list.length}</span> Send <b>${j.t}</b> by the quickest route. Click the routers one at a time.</div>
+    $('gmMain').innerHTML=`<div class="gm-q"><span class="dd-count">Data ${i+1} of ${list.length}</span> Send <b>${j.t}</b> by the quickest route. Click the routers one at a time, then click the 🏁 to finish.</div>
 ${nkMap({w:620,h:260,nodes:Object.entries(RT_N).map(([k,p])=>({id:k,x:p[0],y:p[1],off:!can(k),cls:`rt ${k==='F'?'me':k==='G'?'goal':''} ${path.includes(k)?'on':can(k)?'can':''}`,html:k==='F'?'🎪<b>You</b>':k==='G'?`🏁<b>${j.to}</b>`:`<b>Router ${k}</b>`})),
  links:RT_L.map((l,n)=>({a:l[0],b:l[1],f:l[0]==='A'&&l[1]==='D'?.62:.5,label:T[n]?T[n]+' s':'✖ broken',cls:(T[n]?T[n]>3?'busy':'':'cut')+(used.includes(n)?' used':'')+(bst.includes(n)?' best':'')}))})}
 <div class="nk-sum"><span>Time so far: <b>${sum} s</b></span>${GM.state==='play'&&path.length>1?'<button class="btn btn-primary" id="rtBack">↩ Start the route again</button>':''}</div>`;
@@ -106,12 +106,12 @@ rounds:[
  choices:[{key:'nic',label:'Network card'},{key:'sw',label:'Switch'},{key:'ro',label:'Router'},{key:'fs',label:'File server'}],tasks:[
  {type:'classify',text:'It is a circuit board inside the computer',answer:'nic',src:'NT Network card',feedback:'A network interface card is inside the computer.'},
  {type:'classify',text:'It lets a computer connect to a network',answer:'nic',src:'PP 2023 Q7(e)',feedback:'Without a network interface card, the computer cannot join the network.'},
- {type:'classify',text:'It has the port that the network cable plugs into, on the back of your PC',answer:'nic',src:'NT Network card',feedback:'The card has a port for an Ethernet cable.'},
+ {type:'classify',text:'It has the port that the network cable plugs into, on the back of your PC',answer:'nic',src:'NT Network card',feedback:'The card has a port for a network cable.'},
  {type:'classify',text:'It sends data only to the right computer in one network',answer:'sw',src:'NT Switch',feedback:'The switch checks where the data is going.'},
  {type:'classify',text:'It connects devices together on a wired network',answer:'sw',src:'PP 2025 Q12',feedback:'Each device has a cable to the switch.'},
  {type:'classify',text:'It manages communication between the file server and the computers',answer:'sw',src:'PP 2026 Q12',feedback:'They are all in one network, so this is the switch.'},
  {type:'classify',text:'It joins a school’s network to the internet',answer:'ro',src:'PP 2023 Q7(b)',feedback:'The internet is another network, so you need a router.'},
- {type:'classify',text:'It works out the best route for the data',answer:'ro',src:'PP 2021 Q6',feedback:'ROUTEr has the word route in it.'},
+ {type:'classify',text:'It works out the best route for the data',answer:'ro',src:'PP 2021 Q6',feedback:'The clue is in the name: ROUTE is inside the word ROUTER.'},
  {type:'classify',text:'It connects a number of networks together',answer:'ro',src:'PP 2018 Q12',feedback:'Joining networks is the job of a router.'},
  {type:'classify',text:'It is a powerful computer that stores the users’ files',answer:'fs',src:'NT File server',feedback:'A file server serves files to the users.'},
  {type:'classify',text:'It checks which files each user is allowed to open',answer:'fs',src:'PP 2018 Q6(b)',feedback:'The file server manages access and security.'},

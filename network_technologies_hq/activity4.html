@@ -1325,12 +1325,12 @@ io2022:{shape:'iot-meaning',needs:['iot','web'],type:'mcq',src:'PP 2022 Q8(a)',r
   feedback:'Mark scheme: (physical) devices connected to the internet.'},
 io2023:{shape:'iot-meaning',needs:['iot','intranet'],type:'mcq',src:'PP 2023 Q6(b)',ref:'2023 Q6(b) · 1 mark',
   q:'What is the Internet of Things? Choose the answer that gets the mark.',
-  options:['Digital devices connected by the internet, so that they can send and receive data','Objects','The internet and its websites','A private network that needs a password'],answer:0,
-  feedback:'“Objects” got no marks. The answer must say that the devices are connected to the internet.'},
+  options:['Digital devices connected by the internet, so that they can send and receive data','Objects in your house, such as chairs, tables, doors and windows','All of the websites that people can visit, joined together by hyperlinks','A private network that only the staff of one organisation can use'],answer:0,
+  feedback:'The word “objects” got no marks. The answer must say that the devices are connected to the internet.'},
 io2025:{shape:'iot-letters',needs:['iot'],type:'mcq',src:'PP 2025 Q8(a)',ref:'2025 Q8(a) · 1 mark',
   q:'What do the letters IoT stand for?',
   options:['Internet of Things','Internet of Technology','Intranet of Things','Internet or Telephone'],answer:0,
-  feedback:'Mark scheme: Internet of Things.'},
+  feedback:'Mark scheme: Internet of Things. It means everyday devices that are connected to the internet.'},
 iw2022:{shape:'web-net-sentence',needs:['web','internet'],type:'fill',src:'PP 2022 Q8(c)',ref:'2022 Q8(c) · 2 marks',
   q:'Place the following two words in the correct part of the sentence.',bank:['application','network'],
   text:'The Internet is the [[network]] that the World Wide Web uses to function and the World Wide Web is the [[application]] that runs on the Internet.',
@@ -1363,15 +1363,15 @@ bt2018:{shape:'bt-name',needs:['bt'],type:'mcq',src:'PP 2018 Q12',ref:'2018 Q12 
 bt2021:{shape:'bt-name',needs:['bt'],type:'mcq',src:'PP 2021 Q12',ref:'2021 Q12 · 1 mark',
   q:'Which term matches this description? “Wireless technology used for transmitting data over short distances.”',
   options:['Bluetooth','4G','Optical fibre','5G'],answer:0,
-  feedback:'Mark scheme: Bluetooth.'},
+  feedback:'Mark scheme: Bluetooth. It is the short-range one.'},
 bt2024:{shape:'bt-name',needs:['bt'],type:'mcq',src:'PP 2024 Q1(i)',ref:'2024 Q1(i) · 1 mark',keepOrder:true,
   q:'What is the name given to a short-range wireless communication technology?',
   options:['Intranet','Internet','Bluetooth','Router'],answer:2,
-  feedback:'Mark scheme: Bluetooth.'},
+  feedback:'Mark scheme: Bluetooth. It is the short-range one.'},
 bt2025:{shape:'bt-tasks',needs:['bt','fibre','mobile'],type:'pick',src:'PP 2025 Q8(c)',ref:'2025 Q8(c) · 2 marks',need:2,
   q:'Bluetooth is a communication medium designed to enable a range of portable devices to connect. List two tasks Bluetooth is commonly used for.',
   options:[{text:'Sending a photo to a phone that is beside yours',ok:true},{text:'Connecting wireless headphones to a phone',ok:true},{text:'Connecting a school in Newry to an office in Belfast',ok:false},{text:'Joining two countries with a cable under the sea',ok:false}],
-  feedback:'Mark scheme: transferring files or data; connecting peripherals or devices, or an example of this. Bluetooth is short-range, so both devices must be close together.'},
+  feedback:'Mark scheme: transferring files or data; connecting devices (peripherals), or an example of this, such as headphones. Bluetooth is short-range, so both devices must be close together.'},
 /* ---------- network resources ---------- */
 ro2018:{shape:'device-name',needs:['router','switch'],type:'mcq',src:'PP 2018 Q12',ref:'2018 Q12 · 1 mark',
   q:'Which term matches this description? “A device which connects a number of networks together.”',
@@ -1379,7 +1379,7 @@ ro2018:{shape:'device-name',needs:['router','switch'],type:'mcq',src:'PP 2018 Q1
   feedback:'Mark scheme: Router. A router joins networks. A switch joins the computers inside one network.'},
 sw2025:{shape:'device-name',needs:['router','switch'],type:'mcq',src:'PP 2025 Q12',ref:'2025 Q12 · 1 mark',
   q:'Which term matches this description? “Connects devices together on a wired network.”',
-  options:['Switch','Bluetooth','Backbone','Intranet'],answer:0,
+  options:['Switch','Bluetooth','File server','Intranet'],answer:0,
   feedback:'Mark scheme: Switch. Each device has a cable that goes to the switch.'},
 sw2026:{shape:'device-name',needs:['router','switch','server'],type:'mcq',src:'PP 2026 Q12',ref:'2026 Q12 · 1 mark',
   q:'Which term matches this description? “Manages communication between the file server and network computers.”',
@@ -1392,7 +1392,7 @@ sj2021:{shape:'switch-job',needs:['router','switch','server'],type:'pick',src:'P
 rj2021:{shape:'router-job',needs:['router','switch','server'],type:'pick',src:'PP 2021 Q6',ref:'2021 Q6 · 2 marks for the router',need:2,
   q:'Describe the functions of a router. Choose the two lines that get the two marks.',
   options:[{text:'It joins two or more networks together',ok:true},{text:'It works out the best route for the data',ok:true},{text:'It works only inside one network',ok:false},{text:'It stores the users’ files',ok:false}],
-  feedback:'ROUTEr has the word ROUTE in it: it finds the route from one network to another.'},
+  feedback:'The clue is in the name: ROUTE is inside the word ROUTER. It finds the route from one network to another.'},
 rs2023:{shape:'router-switch-gaps',needs:['router','switch'],type:'fill',src:'PP 2023 Q7(b)',ref:'2023 Q7(b) · 2 marks',
   q:'Complete the sentence about a LAN using the words listed.',bank:['Router','Switch'],
   text:'The [[Router]] is used to connect the network to the Internet. On a wired network each device will connect to a [[Switch]] using Ethernet cables.',
@@ -1404,7 +1404,7 @@ ni2023:{shape:'nic-purpose',needs:['nic','router','server'],type:'mcq',src:'PP 2
 sv2026:{shape:'server-name',needs:['router','switch','server','nic'],type:'mcq',src:'PP 2026 Q5(b)',ref:'2026 Q5(b) · 1 mark',
   q:'What is the name given to a powerful computer that acts as a central hub in a network?',
   options:['File server','Router','Workstation','Network interface card'],answer:0,
-  feedback:'Mark scheme: (File) Server.'},
+  feedback:'Mark scheme: (File) Server. It stores the files that the other computers use.'},
 sv2018:{shape:'server-role',needs:['server','router','nic'],type:'pick',src:'PP 2018 Q6(b)',ref:'2018 Q6(b) · 2 marks for the file server',need:2,
   q:'A school connects computers on a star network. Explain the role of the file server on the network. Choose the two lines that get the two marks.',
   options:[{text:'It stores the users’ files and software',ok:true},{text:'It manages access, so users see only the files they are allowed to open',ok:true},{text:'It is a card inside each computer with a port for a cable',ok:false},{text:'It is a list of the best routes to other networks',ok:false}],
@@ -1468,12 +1468,12 @@ sr2019adv:{shape:'star-advantage',needs:['star','bus'],type:'pick',src:'PP 2019 
   feedback:'Mark scheme points: increased security; one machine or cable fails and the others are not affected; new machines are easy to add; no collisions. One-word answers got no marks.'},
 sr2019dis:{shape:'star-disadvantage',needs:['star','ring','bus'],type:'mcq',src:'PP 2019 Q6(d)(iii)',ref:'2019 Q6(d)(iii) · 1 mark',
   q:'State one disadvantage of a star network.',
-  options:['If the file server fails, the whole network fails','If one computer fails, the whole network fails','Many data collisions happen','The signal bounces back if there are no terminators'],answer:0,
+  options:['If the file server fails, the whole network fails','If one workstation fails, the whole network fails','Many data collisions happen','The signal bounces back if there are no terminators'],answer:0,
   feedback:'Mark scheme: if the server fails, the network fails. The cost of the extra cable was also accepted.'},
 sr2024:{shape:'star-advantage',needs:['star'],fig:'2024_star.png',type:'pick',src:'PP 2024 Q6(a)',ref:'2024 Q6(a) · 2 marks',need:2,
   q:'The diagram shows a star network.[FIG]Which two statements are an advantage of a star network?',
   options:[{text:'If the server fails, then the network will continue to work',ok:false},{text:'A new workstation can be attached directly without shutting down the network',ok:true},{text:'If a workstation fails, then the network will continue to work',ok:true}],
-  feedback:'The first statement is not true. In a star, everything depends on the server.'},
+  feedback:'If the server fails, the whole network fails. In a star, everything depends on the server.'},
 /* ---------- LAN, WAN, good and bad points ---------- */
 la2019:{shape:'lan-meaning',needs:['lan','wan'],type:'pick',src:'PP 2019 Q6(a)(i)',ref:'2019 Q6(a)(i) · 2 marks',need:2,
   q:'What is a LAN? Choose the two lines that get the two marks.',
@@ -1494,7 +1494,7 @@ wa2022:{shape:'letters',needs:['wan'],type:'mcq',src:'PP 2022 Q12(a)',ref:'2022 
 wa2024:{shape:'letters',needs:['wan'],type:'mcq',src:'PP 2024 Q1(b)',ref:'2024 Q1(b) · 1 mark',keepOrder:true,
   q:'WAN stands for:',
   options:['World Area Network','Wired Application Network','Wide Area Network','World Applications Network'],answer:2,
-  feedback:'Mark scheme: Wide Area Network.'},
+  feedback:'Mark scheme: Wide Area Network. It covers a wide area.'},
 ad2019:{shape:'two-advantages',needs:['adv','dis'],type:'pick',src:'PP 2019 Q6(a)(ii)',ref:'2019 Q6(a)(ii) · 2 marks',need:2,
   q:'State two advantages of connecting computers together on a network.',
   options:[{text:'Hardware such as a printer can be shared',ok:true},{text:'Users can log on to any computer and open their files',ok:true},{text:'A virus cannot spread from one computer to another',ok:false},{text:'There is nothing to pay to set it up',ok:false}],
@@ -1682,7 +1682,7 @@ function ccStep(list,i){
     setTimeout(()=>{
       if(!pcs[0].isConnected)return;GM.state='fb';pcs.forEach((b,n)=>{if(!c.hit.includes(n))b.classList.add('live');});
       const ok=c.hit.length===pick.size&&c.hit.every(n=>pick.has(n)),last=i+1>=list.length;
-      const next=()=>last?gmEnd(gmStars(GM.lives,3),'You know what breaks and why','In a star, one broken cable stops one computer. In a bus or a ring, one break stops everybody. That is why the festival chose a star.'):ccStep(list,i+1);
+      const next=()=>last?gmEnd(gmStars(GM.lives,3),'You know what breaks and why','In a star, one broken cable stops one computer. In a bus, a broken backbone stops everybody. In a ring, any one break stops everybody. That is why the festival chose a star.'):ccStep(list,i+1);
       if(ok){sfx('good');say('Exactly ✅');gmMsg('Right: '+c.why,'correct');return gmGo(last?'Finish →':'Next test →',next);}
       const out=gmLose();gmMsg(`${c.hit.length===6?'All six computers stopped.':c.hit.length===1?'Only one computer stopped.':'Only two computers stopped.'} ${hwCap(c.why)}`,'wrong');
       gmGo(out?'See what happened →':last?'Finish →':'Next test →',out?()=>gmEnd(0,CC_LOST[0],CC_LOST[1]):next);
@@ -1700,7 +1700,7 @@ const CC_ADD=[
 const CC_SAY=[
 {t:'“Data kept crashing into other data. It got slower every time we added a computer.”',a:'bus',why:'on a bus, every computer sends data along one backbone, so there are collisions.'},
 {t:'“The engineer fitted a terminator at each end of the main cable.”',a:'bus',why:'only a bus has a backbone with terminators.'},
-{t:'“A digger went through one computer’s cable. Nobody else even noticed.”',a:'star',why:'in a star each computer has its own cable, so the others are not affected.'},
+{t:'“A digger went through the cable from one computer to the file server. Nobody else even noticed.”',a:'star',why:'in a star each computer has its own cable, so the others are not affected.'},
 {t:'“We paid for a lot of cable, and everything depends on the file server in the middle.”',a:'star',why:'every computer in a star needs its own cable to the file server.'},
 {t:'“We had to stop everybody working while a new computer was joined in between two others.”',a:'ring',why:'to add a computer to a ring, the cable between two computers must be broken.'},
 {t:'“Our data only goes one way, and it visits the other computers before it reaches me.”',a:'ring',why:'in a ring, data travels in one direction from computer to computer.'}];
@@ -1733,7 +1733,7 @@ next:{href:'activity5.html',label:'Next: The Pitch'},
 teach:[
 {teaches:['star'],html:`<div class="teach-card"><h3>⭐ Star</h3><p><span class="term">Topology</span> means the layout of a network. In a <span class="term">star</span>, each computer has <b>its own cable</b> to the <b>file server</b> in the middle. All the data goes through the file server.</p><table class="gm-tbl"><tr><th>Good points</th><th>Bad points</th></tr><tr><td>One cable breaks: the others are not affected</td><td>The file server fails: the whole network fails</td></tr><tr><td>Easy to add a computer. No data collisions</td><td>A lot of cable, so it costs more</td></tr></table></div>`},
 {teaches:['bus'],html:`<div class="teach-card"><h3>🚌 Bus</h3><p>In a <span class="term">bus</span>, all the computers are joined to one main cable called the <span class="term">backbone</span>. There is a <span class="term">terminator</span> at each end. It <b>stops the signal bouncing back</b>.</p><table class="gm-tbl"><tr><th>Good point</th><th>Bad points</th></tr><tr><td>To add a computer, you attach its cable to the backbone</td><td>The backbone breaks: the whole network stops</td></tr><tr><td></td><td>Data collisions. More computers make it slower</td></tr></table></div>`},
-{teaches:['ring'],html:`<div class="teach-card"><h3>💍 Ring</h3><p>In a <span class="term">ring</span>, each computer is joined to the <b>one on each side of it</b>. Data travels in <b>one direction</b> and visits each computer until it reaches the right one.</p><table class="gm-tbl"><tr><th>Good point</th><th>Bad points</th></tr><tr><td>All the data goes one way, so it does not collide</td><td>One cable or computer fails: the whole network fails</td></tr><tr><td></td><td>Adding a computer disrupts the network</td></tr></table><div class="tip-box">Exam focus: say <b>what breaks</b> and <b>what happens to the network</b>. “It breaks down” got no marks.</div></div>`}],
+{teaches:['ring'],html:`<div class="teach-card"><h3>💍 Ring</h3><p>In a <span class="term">ring</span>, each computer is joined to the <b>one on each side of it</b>. Data travels in <b>one direction</b> and visits each computer until it reaches the right one.</p><table class="gm-tbl"><tr><th>Good point</th><th>Bad points</th></tr><tr><td>All the data goes one way, so it does not collide</td><td>One cable or computer fails: the whole network fails</td></tr><tr><td>All the computers have equal access to the network</td><td>Adding a computer disrupts the network</td></tr></table><div class="tip-box">Exam focus: say <b>what breaks</b> and <b>what happens to the network</b>. “It breaks down” got no marks.</div></div>`}],
 rounds:[
 {title:'Break it',teachAt:[0,1,2],mode:'sim',sim:'cut',heading:'Which computers will stop?',tip:'Follow the cable with your finger. Is it shared, or does it belong to one computer?',tasks:[]},
 {title:'Add and name',teachAt:[],mode:'sim',sim:'addone',heading:'Add a computer, then name the network',tip:'The name is the shape: a star has a middle and a ring goes round.',tasks:[]},
@@ -1746,11 +1746,11 @@ rounds:[
  {type:'classify',text:'All the computers share one main cable',answer:'bus',src:'NT Bus network',feedback:'The shared cable is the backbone.'},
  {type:'classify',text:'Each computer has its own cable to the file server',answer:'star',src:'NT Star network',feedback:'The cables spread out from the middle like a star.'},
  {type:'classify',text:'All the data goes through the file server',answer:'star',src:'PP 2018 Q6(b)',feedback:'The file server is in the middle of a star.'},
- {type:'classify',text:'One cable breaks and only one computer stops',answer:'star',src:'PP 2019 Q6(d)',feedback:'The other computers have their own cables.'},
+ {type:'classify',text:'One computer’s cable to the file server breaks, and only that computer stops',answer:'star',src:'PP 2019 Q6(d)',feedback:'The other computers have their own cables.'},
  {type:'classify',text:'It costs more because it needs a lot of cable',answer:'star',src:'PP 2019 Q6(d)',feedback:'Every computer needs its own cable to the file server.'},
  {type:'classify',text:'Data travels in one direction',answer:'ring',src:'PP 2026 Q5(d)',feedback:'The data goes one way round the ring.'},
  {type:'classify',text:'Each computer is joined to the one on each side of it',answer:'ring',src:'NT Ring network',feedback:'Joined side to side, they make a ring.'},
- {type:'classify',text:'One computer fails and the whole network fails',answer:'ring',src:'PP 2022 Q7(a)',feedback:'Each computer passes the data on, so one failure stops everything.'},
+ {type:'classify',text:'One ordinary computer, not a file server, fails and the whole network fails',answer:'ring',src:'PP 2022 Q7(a)',feedback:'Each computer passes the data on, so one failure stops everything.'},
  {type:'classify',text:'A cable between two computers must be broken to add a new one',answer:'ring',src:'NT Ring network',feedback:'The new computer goes in between the two.'}]},
 {title:'Exam Room',heading:'Real CCEA exam questions',teachAt:[],boss:{icon:'🐀',name:'The Cable Rat'},tip:'Look at the picture first. Name the layout, then answer.',
  pool:[[[PP.bu2019i,PP.bu2019ii,PP.bu2019iii,PP.bu2024,PP.bb2025,PP.bd2023,PP.rt2019,PP.rg2022i,PP.rg2022ii,PP.rt2026,PP.so2018,PP.sr2019label,PP.sr2019adv,PP.sr2019dis,PP.sr2024],7]],tasks:[]}
