@@ -1595,9 +1595,9 @@ function mount(o) {
   if (o.base) BASE = o.base; CLS = o.cls || ""; HOME = "#home"; if (o.staffUrl) STAFF_URL = o.staffUrl;
   if (!$toast) { $toast = el("div.toast", { attr: { role: "status", "aria-live": "polite" } }); document.body.appendChild($toast); }
 }
-function show(host, who) {
+function show(host, whoBox) {
   if (!LIVE) mount({});
-  $app = host; $who = who || null; if (S["th.wait"]) host.setAttribute("data-wait", S["th.wait"]); route();
+  $app = host; $who = whoBox || null; who(); if (S["th.wait"]) host.setAttribute("data-wait", S["th.wait"]); route();
 }
 function timeWords(sec) { if (sec < 60) return S["staff.th.timeUnder"]; var mins = Math.round(sec / 60), h = Math.floor(mins / 60), rest = mins % 60; return !h ? fmt("staff.th.timeMin", { n: mins }) : rest ? fmt("staff.th.timeHrMin", { h: h, n: rest }) : fmt("staff.th.timeHr", { h: h }); }
 function seenWhen(m, now) { return AGO ? AGO(now, m) : "—"; }

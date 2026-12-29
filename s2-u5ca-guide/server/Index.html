@@ -2360,7 +2360,11 @@ button.chpill:not(:disabled){cursor:pointer;touch-action:none}
 .runtop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,1fr);gap:16px;align-items:stretch}
 .runner .codebox,.prun .codebox{background:var(--sc-card);color:var(--ink);border:2px solid var(--line);padding:10px 0}
 .runner .codebox{max-height:380px}
-.runner .codebox pre,.prun .codebox pre{font-size:17px;line-height:1.6;white-space:pre}
+.runner .codebox pre,.prun .codebox pre{font-size:17px;line-height:1.6;white-space:pre-wrap}
+/* a long line carries on underneath itself: its last words never hide at the edge of the box */
+.runner .codebox .ln,.prun .codebox .ln{width:auto}
+.runner .codebox .ln > :not(.n),.prun .codebox .ln > :not(.n){min-width:0;overflow-wrap:anywhere}
+.prun .runner .runtop{grid-template-columns:minmax(0,1.75fr) minmax(250px,1fr)}
 .runner .codebox .ln .n,.prun .codebox .ln .n{color:var(--mute)}
 .runner .codebox .k,.prun .codebox .k,.ptile .k,.ptext .k,.pghost .k{color:var(--th-4);font-weight:800}
 .runner .codebox .s,.prun .codebox .s,.ptile .s,.ptext .s,.pghost .s{color:var(--right)}
@@ -2410,7 +2414,7 @@ button.chpill:not(:disabled){cursor:pointer;touch-action:none}
 .ppts{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}.ppts li{display:flex;gap:10px;border-radius:8px;padding:7px 12px;font-weight:700}
 .ppts li .sr{flex:0 0 auto;white-space:nowrap}.ppts li.right{background:var(--ok-bg)}.ppts li.right b{color:var(--ok)}.ppts li.wrong{background:var(--bad-bg)}.ppts li.wrong b{color:var(--mark)}
 .p3.p4{--p3c:var(--th-4)}
-@media (max-width:900px){.runtop,.pcols{grid-template-columns:minmax(0,1fr)}.runner .cap{font-size:18px}.ppad{min-height:120px}.pnone{padding:34px 10px}.runner .codebox pre,.prun .codebox pre{font-size:15px;white-space:pre-wrap}.ptext{border-left-width:calc(var(--d)*16px)}}
+@media (max-width:900px){.runtop,.prun .runner .runtop,.pcols{grid-template-columns:minmax(0,1fr)}.runner .cap{font-size:18px}.ppad{min-height:120px}.pnone{padding:34px 10px}.runner .codebox pre,.prun .codebox pre{font-size:15px;white-space:pre-wrap}.ptext{border-left-width:calc(var(--d)*16px)}}
 /* Topic 4 Play boxes (th-play4.js) */
 .p4bun b{display:grid;place-items:center;width:50px;height:34px;border-radius:26px 26px 12px 12px;background:var(--p4-bun);border:2px solid var(--p4-crust);font:900 16px var(--mono);color:var(--ink)}
 .p4row{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
@@ -2533,7 +2537,7 @@ button.p5ln.in{background:var(--p5-in);border-left-color:var(--p5-in-edge)}.p5tr
 <body>
 <script>window.OLS_BOOT = { classCode: "<?= classCode ?>", baseUrl: "<?= baseUrl ?>" };
 window.A2_VENDOR = ["https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/","https://dgaj-g.github.io/ols-digital-skills/a2-ssd/platform/vendor/"];
-window.A2_DEPLOY = "a2ssd-s2-2026-12-29-064d3ca4";
+window.A2_DEPLOY = "a2ssd-s2-2026-12-29-09fa0915";
 window.A2_CW = "https://dgaj-g.github.io/s1-digital-technology-gcse/s2-u5ca-guide/content/";
 /* These are public web identifiers, not secrets: the database rules are the only guard. No pupil identity is ever written here or to the database. */
 window.U4_LIVE = {"base":"https://ols-ks3-dt-live-default-rtdb.europe-west1.firebasedatabase.app"};
@@ -7359,9 +7363,9 @@ function mount(o) {
   if (o.base) BASE = o.base; CLS = o.cls || ""; HOME = "#home"; if (o.staffUrl) STAFF_URL = o.staffUrl;
   if (!$toast) { $toast = el("div.toast", { attr: { role: "status", "aria-live": "polite" } }); document.body.appendChild($toast); }
 }
-function show(host, who) {
+function show(host, whoBox) {
   if (!LIVE) mount({});
-  $app = host; $who = who || null; if (S["th.wait"]) host.setAttribute("data-wait", S["th.wait"]); route();
+  $app = host; $who = whoBox || null; who(); if (S["th.wait"]) host.setAttribute("data-wait", S["th.wait"]); route();
 }
 function timeWords(sec) { if (sec < 60) return S["staff.th.timeUnder"]; var mins = Math.round(sec / 60), h = Math.floor(mins / 60), rest = mins % 60; return !h ? fmt("staff.th.timeMin", { n: mins }) : rest ? fmt("staff.th.timeHrMin", { h: h, n: rest }) : fmt("staff.th.timeHr", { h: h }); }
 function seenWhen(m, now) { return AGO ? AGO(now, m) : "\u2014"; }
