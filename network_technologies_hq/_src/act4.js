@@ -48,11 +48,11 @@ function ccStep(list,i){
 /* level 2: add a computer, then name the network from what people say about it */
 const CC_ADD=[
 {k:'star',at:[205,240],to:['s'],why:'the new computer gets its own cable to the file server. Nobody else is disturbed.',
- spots:[{x:310,y:138,ok:1},{x:90,y:225,no:'In a star, computers are not joined to each other.'},{x:420,y:94,no:'In a star, computers do not share a cable. Each one has its own.'}]},
+ spots:[{x:250,y:150,ok:1},{x:148,y:212,no:'In a star, computers are not joined to each other.'},{x:420,y:94,no:'In a star, computers do not share a cable. Each one has its own.'}]},
 {k:'bus',at:[220,232],to:[[220,138]],why:'the new computer’s cable is attached to the backbone.',
- spots:[{x:220,y:138,ok:1},{x:34,y:138,no:'That is a terminator. It stops the signal bouncing back.'},{x:130,y:232,no:'In a bus, computers are not joined straight to each other.'}]},
+ spots:[{x:220,y:138,ok:1},{x:34,y:104,no:'That is a terminator. It stops the signal bouncing back.'},{x:166,y:206,no:'In a bus, computers are not joined straight to each other.'}]},
 {k:'ring',at:[310,185],to:['c3','c4'],gone:'r3',why:'the cable between two computers is broken and both ends go to the new computer. The whole network has to stop while you do it.',
- spots:[{x:310,y:230,ok:1},{x:310,y:138,no:'There is nothing in the middle of a ring to connect to.'},{x:75,y:138,no:'One cable to one computer would not make a ring. The new computer must join on to two others.'}]}];
+ spots:[{x:310,y:230,ok:1},{x:310,y:138,no:'There is nothing in the middle of a ring to connect to.'},{x:138,y:150,no:'One cable to one computer would not make a ring. The new computer must join on to two others.'}]}];
 const CC_SAY=[
 {t:'“Data kept crashing into other data. It got slower every time we added a computer.”',a:'bus',why:'on a bus, every computer sends data along one backbone, so there are collisions.'},
 {t:'“The engineer fitted a terminator at each end of the main cable.”',a:'bus',why:'only a bus has a backbone with terminators.'},

@@ -22,7 +22,7 @@ const KIND_HOW={fall:'Cards fall. Click the right box (or press 1, 2, 3) before 
   belt:'Cards ride a conveyor belt. Send each one to the right box before it drops off the end. 3 lives.',
   pop:'Cards pop up anywhere and fade away. Click the right box before each card vanishes. 3 lives.',
   boss:'Real CCEA exam questions. Every mark you score hits the boss. A new set of questions every time you play.',
-  sim:'Do the computer\'s job yourself.'};
+  sim:'Play your part in the story. Every turn is a fact you need for the exam.'};
 const lvIcon=L=>L.icon||KIND_ICON[L.kind];
 const lvName=L=>L.kindName||KIND_NAME[L.kind];
 

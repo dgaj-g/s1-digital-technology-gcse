@@ -83,7 +83,7 @@ ${nkMap({w:620,h:260,nodes:Object.entries(RT_N).map(([k,p])=>({id:k,x:p[0],y:p[1
       gmMsg('');path.push(n);sum+=T[k];sfx('tick');
       if(n!=='G')return draw();
       GM.state='fb';
-      if(sum===best.s){draw();sfx('good');say('Delivered ✅');gmMsg(`Right: ${sum} seconds is the quickest route. You kept away from the broken and busy links.`,'correct');return gmGo(lab,next);}
+      if(sum===best.s){draw();sfx('good');say('Delivered ✅');gmMsg(`Right: ${sum} seconds is the quickest route. A router looks for the best route round links that are broken or busy.`,'correct');return gmGo(lab,next);}
       draw(1);lose(`It arrived, but it was late. Your route took ${sum} seconds. The green route takes ${best.s} seconds.`);
     });
   };
