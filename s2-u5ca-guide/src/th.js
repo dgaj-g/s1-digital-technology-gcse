@@ -549,6 +549,12 @@ function Surface(spec, o) {
     api.disable = function (b) { lock(b); ch.disable(b); };
   }
 
+  else if (kind === "prog") {   // a program built from lines: th-code.js draws it and runs it, ThProgCore places the lines
+    var pg = window.ThCode.surface(spec, { seed: o.seed, runFree: o.runFree, onChange: function () { change(); } }, { el: el, S: S, fmt: fmt, order: order, clear: clear });
+    root.appendChild(pg.el); Object.keys(pg).forEach(function (k) { if (k !== "el") api[k] = pg[k]; });
+    api.disable = function (b) { lock(b); pg.disable(b); };
+  }
+
   else { console.error("question type not built: " + kind); root.appendChild(el("p", { text: S["err.notBuilt"] })); api.get = function () { return ""; }; api.set = function () {}; api.verdict = function () { return false; }; api.clearMarks = function () {}; }
   return api;
 }
@@ -560,6 +566,8 @@ function answerWords(spec, rv, sf) {
   if (spec.kind === "one") return [].concat(rv.ansKey).map(function (L) { return sf ? sf.label(L) : L; }).join(", ");
   if (spec.kind === "tf" && sf && sf.order) return sf.order.map(function (i) { return rv.ansKey[i]; }).join(", ");
   if (spec.kind === "chart") return sf && rv.ansKey ? sf.words(rv) : "";
+  if (spec.kind === "prog") return "";   // the full-mark program is drawn under her own, line by line
+  if (spec.kind === "trace") return "";   // each wrong box already shows its right value
   if (spec.kind === "sort") return sf ? "" : rv.ansKey.join(", ");   // the sort rows already light the right column in green
   if (spec.kind === "tf") return rv.ansKey.join(", ");
   if (spec.kind === "gaps") return rv.ansKey.map(function (a) { return String(a).split("|")[0]; }).join(", ");
@@ -581,13 +589,32 @@ function answerWords(spec, rv, sf) {
     return po.length ? po.join(". ") + "." : ""; }
   return "";
 }
+function examBox(ex) {
+  var eb = el("div.blk.exam"); eb.appendChild(el("div.head", { text: S["learn.head.exam"] }));
+        if (ex.parts) ex.parts.forEach(function (ep) { var pt = el("div.part"); if (ep.head) pt.appendChild(el("h4", { text: ep.head })); if (ep.term) pt.appendChild(el("div.tl", { text: ep.term })); if (ep.say) pt.appendChild(el("p.def", { html: termHtml(ep.say) }));
+          if (ep.sample) { var sm = el("div.sample"); ep.sample.forEach(function (r) { sm.appendChild(el("div", {}, [el("span", { html: termHtml(r[0]) }), el("span.tag", { text: r[1] })])); }); pt.appendChild(sm); }
+          if (ep.points) { var pu = el("ul"); ep.points.forEach(function (x) { pu.appendChild(el("li", { html: termHtml(x) })); }); pt.appendChild(pu); }
+          if (ep.src) pt.appendChild(el("div.src", { text: fmt("learn.exam.src", { src: ep.src }) })); eb.appendChild(pt); });
+        else { eb.appendChild(el("div.term", { text: ex.term })); eb.appendChild(el("p.def", { html: termHtml(ex.say) })); if (ex.src) eb.appendChild(el("div.src", { text: fmt("learn.exam.src", { src: ex.src }) })); }
+        return eb;
+}
+/* Stuck on a past paper question: the exam box of the screen that teaches it opens under the question, so her answer stays where it is */
+function stuckBox(t, part) {
+  var n = Array.isArray(part.screen) ? part.screen[0] : part.screen; if (!n || part.surface.kind === "prog" || part.surface.kind === "chart") return null;
+  var out = el("div.stuckout"), b = el("button.chstuck", { type: "button", text: S["part.stuck"], attr: { "aria-expanded": "false" }, on: { click: busyOn(function () {
+    if (out.childNodes.length) { clear(out); b.textContent = S["part.stuck"]; b.setAttribute("aria-expanded", "false"); return; }
+    return loadLearn(t).then(function (L) { var sc = L.screens[posOf(t, n) - 1]; out.appendChild(el("p.stuckfrom", { text: fmt("part.stuck.from", { n: posOf(t, n), title: sc.title }) })); sc.blocks.forEach(function (x) { if (x.exam) out.appendChild(examBox(x.exam)); }); b.textContent = S["part.stuck.hide"]; b.setAttribute("aria-expanded", "true"); }).catch(function (e) { console.error(e); toast(S["err.server"]); }); }) } });
+  return el("div.stuckwrap", {}, [b, out]);
+}
+var BUL = /^\s*[\u2022-]\s+/;
+/* a stem that ends in a colon ("so that:", "which will:") is finished by the task list, so that list goes under it */
+function stemParts(pt) { var c = (pt.context || []).slice(), last = c[c.length - 1], after = null; if (/:\s*$/.test(pt.stem || "") && last && last.kind === "text" && BUL.test(last.text)) after = contextBlocks([c.pop()]); return { before: contextBlocks(c), after: after }; }
 function contextBlocks(ctx) {
   var box = el("div.ctx"), ul = null; if (!ctx || !ctx.length) return null;
   ctx.forEach(function (c) {
-    if (c.kind === "text" && /^\s*\u2022/.test(c.text)) { if (!ul) { ul = el("ul.ctxlist"); box.appendChild(ul); } String(c.text).split("\n").forEach(function (s) { s = s.replace(/^\s*\u2022\s*/, "").trim(); if (s) ul.appendChild(el("li", { text: s })); }); return; }
+    if (c.kind === "text") { String(c.text).split("\n").forEach(function (s) { if (!s.trim()) return; if (BUL.test(s)) { if (!ul) { ul = el("ul.ctxlist"); box.appendChild(ul); } ul.appendChild(el("li", { text: s.replace(BUL, "").trim() })); } else { ul = null; box.appendChild(el("p", { text: s })); } }); return; }
     ul = null;
-    if (c.kind === "text") box.appendChild(el("p", { text: c.text }));
-    else if (c.kind === "code") { var pre = el("pre"); (c.lines || String(c.text || "").split("\n")).forEach(function (ln, i) { var row = el("span.ln"); if (c.numbered !== false) row.appendChild(el("span.n", { text: String(i + 1) })); row.appendChild(document.createTextNode(ln)); pre.appendChild(row); }); var cb = el("div.codebox"); if (c.lang) cb.appendChild(el("div.lang", { text: c.lang })); cb.appendChild(pre); box.appendChild(cb); }
+    if (c.kind === "code") { var pre = el("pre"); (c.lines || String(c.text || "").split("\n")).forEach(function (ln, i) { var row = el("span.ln"); if (c.numbered !== false) row.appendChild(el("span.n", { text: String(i + 1) })); row.appendChild(document.createTextNode(ln)); pre.appendChild(row); }); var cb = el("div.codebox"); if (c.lang) cb.appendChild(el("div.lang", { text: c.lang })); cb.appendChild(pre); box.appendChild(cb); }
     else if (c.kind === "figure") { var f = el("div.fig", { html: c.svg || "" }); if (c.alt) f.setAttribute("aria-label", c.alt); box.appendChild(f); if (c.cap) box.appendChild(el("div.cap", { text: c.cap })); }
     else if (c.kind === "table") { var one = !!c.head && c.head.length > 3 && (c.rows || []).length === 1, t = el(one ? "table.onerow" : "table");   // one wide row: a phone shows it as a list, so no column is cut off
       if (c.head) { var tr = el("tr"); c.head.forEach(function (h) { tr.appendChild(el("th", { text: h })); }); t.appendChild(tr); } (c.rows || []).forEach(function (r) { var tr2 = el("tr"); r.forEach(function (cell, ci) { tr2.appendChild(el("td", one ? { text: cell, attr: { "data-h": c.head[ci] } } : { text: cell })); }); t.appendChild(tr2); }); box.appendChild(t); }
@@ -641,6 +668,7 @@ function learnTry(tr, t, n, onChecked) {
     if (tp.verbatim) { var vm = /^(\d{4})\s+Q(\S+)$/.exec(tp.verbatim); pt.appendChild(el("p.src", { text: vm ? fmt("learn.try.from", { year: vm[1], label: "Question " + vm[2] }) : tp.verbatim })); }
     pt.appendChild(el("p.stem", { text: tp.stem }));
     if (tp.fig && window.SCENES && SCENES[tp.fig]) { var fg = el("div.fig.scn", { attr: { "data-fig": tp.fig } }); SCENES[tp.fig](fg, 0, { static: true }); pt.appendChild(fg); }
+    if (Array.isArray(tp.code)) pt.appendChild(contextBlocks([{ kind: "code", lines: tp.code }]));
     if (tp.prog && window.__t3lib) pt.appendChild(el("div.scn.t3prog", { html: window.__t3lib.lines(tp.prog) }));
     var hd = (tp.surface && tp.surface.heads) || [S["learn.match.left"], S["learn.match.right"]];
     var sf = Surface(tp.surface, { runFree: true, seed: "try:" + ME.first + ":" + t + ":" + n + (pi ? ":" + pi : ""), leftHead: hd[0], rightHead: hd[1] }); pt.appendChild(sf.el);
@@ -656,8 +684,12 @@ function learnTry(tr, t, n, onChecked) {
       else if (sp.kind === "match") { var pr = {}; sf.get().split(",").forEach(function (p) { var mm = /^(\d+)-(\d+)$/.exec(p); if (mm) pr[mm[1]] = parseInt(mm[2], 10); }); cells = k.answer.map(function (r, l) { return pr[l] === r ? 1 : 0; }); rv.ansKey = k.answer.map(function (r, l) { return [l, r]; }); a = k.answer.map(function (r, l) { return sp.left[l] + " is " + sp.right[r]; }).join(". "); right = cells.every(function (c) { return c === 1; }); }
       else if (sp.kind === "list") { var lines = sf.get().split("\n"), used = {}; cells = lines.map(function (ln) { var nl = norm(ln); if (!nl) return 0; if ((k.reject || []).some(function (rj) { return norm(rj) === nl; })) return 0; for (var gi = 0; gi < k.accept.length; gi++) { if (used[gi]) continue; var hit = k.accept[gi].some(function (acc) { var na = norm(acc); return na === nl || (nl.length >= 4 && na.indexOf(nl) !== -1) || (na.length >= 4 && nl.indexOf(na) !== -1); }); if (hit) { used[gi] = 1; return 1; } } return 0; }); var cnt = cells.filter(function (c) { return c === 1; }).length; right = cnt >= (sp.n || k.accept.length); rv.points = k.accept.map(function (gr) { return gr[0]; }); a = rv.points.join(", "); }
       else if (sp.kind === "chart") { cells = window.ThChartCore.chartMark(sp, k, sf.get()).cells; rv.ansKey = k; right = cells.every(function (c) { return c === 1; }); a = right ? "" : sf.words(rv); }
-      sf.disable(true); sf.verdict({ cells: cells }, rv); btn.disabled = true;
-      clear(out).classList.remove("hidden"); out.appendChild(el("p.b" + (right ? ".okline" : ".noline"), { text: right ? S["learn.try.right"] : fmt("learn.try.wrong", { a: a }) }));
+      else if (sp.kind === "prog") { cells = window.ThProgCore.progMark(sp, k, sf.get()).points; rv.ansKey = k.show; rv.points = k.points.map(function (q) { return q.text; }); right = cells.every(function (c) { return c === 1; }); if (right && !window.ThProgCore.progWorks(sp, k, sf.get(), window.ThCodeCore)) { right = false; rv.held = 1; } }
+      else if (sp.kind === "trace") { var tr1 = sf.get() || []; k.answer.forEach(function (row, r) { row.forEach(function (w, j) { if (w == null || ((sp.given || [])[r] || [])[j] != null) return; cells.push(norm(String((tr1[r] || [])[j])) === norm(String(w)) ? 1 : 0); }); }); rv.ansKey = k.answer; right = cells.every(function (c) { return c === 1; }); }
+      else if (sp.kind === "output") { var ol = String(sf.get()).split("\n"); cells = k.answer.map(function (w, i) { return norm(ol[i] || "") === norm(String(w)) ? 1 : 0; }); rv.ansKey = k.answer; a = k.answer.join(", "); right = cells.every(function (c) { return c === 1; }); }
+      sf.disable(true); sf.verdict({ cells: cells, held: rv.held }, rv); btn.disabled = true;
+      clear(out).classList.remove("hidden"); out.appendChild(el("p.b" + (right ? ".okline" : ".noline"), { text: right ? S["learn.try.right"] : a ? fmt("learn.try.wrong", { a: a }) : S["learn.try.wrongShown"] }));
+      if (tp.run) { var rh = el("div"); out.appendChild(el("button.btn.sec", { type: "button", text: S["prog.run"], on: { click: function () { clear(rh); rh.appendChild(runView(tp.run)); } } })); out.appendChild(rh); }
       if (tp.why) out.appendChild(el("p.why", { text: fmt("learn.try.why", { why: tp.why }) }));
       if (!toldTick) { toldTick = true; out.appendChild(el("p.small", { text: S["learn.try.ticked"] })); }
       if (!right) acts.appendChild(el("button.btn.quiet", { type: "button", text: S["learn.try.again"], on: { click: function () { buildTry(pt, tp, pi, label); } } }));
@@ -666,6 +698,9 @@ function learnTry(tr, t, n, onChecked) {
   }
   return box;
 }
+function runView(r) { return window.ThCode.runner(r, { el: el, S: S, fmt: fmt, order: order, clear: clear }).el; }
+/* A program to watch: the runner itself, with its title and one line of what to look for */
+function learnRun(v) { var box = el("div.blk.anim.runblk"); box.appendChild(el("div.head", { text: S["learn.head.watchit"] })); if (v.title) box.appendChild(el("h4", { text: v.title })); if (v.lead) box.appendChild(el("p.lead", { html: termHtml(v.lead) })); box.appendChild(runView(v)); return box; }
 function learnAnim(v) {
   var N = v.steps.length, i = 0, SC = window.SCENES || {};
   var box = el("div.blk.anim", { attr: { "data-scene": v.scene } }); box.appendChild(el("div.head", { text: S["learn.head.watchit"] }));
@@ -700,6 +735,7 @@ function learnPlay(pl) {
       gm.textContent = n < 0 ? "" : (M.out.length ? fmt("chart.goals.miss", { x: M.out.join(", "), y: goals[n].out, n: n + 1 }) : fmt("chart.goals.none", { y: goals[n].out, n: n + 1 })) + " " + S[(pl.chart.opts || []).length ? "chart.goals.card" : "chart.goals.input"]; gm.classList.toggle("hidden", n < 0); }
     var cp = Surface(Object.assign({ kind: "chart" }, pl.chart), { runFree: true, kinds: true, seed: "play", onRun: gl ? function (M, inp) { var hit = false; goals.forEach(function (g, i) { if (!met[i] && goalMet(g, M, inp)) { met[i] = hit = true; } }); if (hit) goalsPaint(); missPaint(M, inp, hit); } : null });
     if (gl) { goalsPaint(); box.appendChild(gl); } box.appendChild(cp.el); if (gl) { box.appendChild(gm); box.appendChild(gd); } return box; }
+  if (window.ThPlay4 && window.ThPlay4[pl.kind]) { box.classList.add("p3", "p4", "p4-" + pl.kind); window.ThPlay4[pl.kind](pl, box, { el: el, S: S, fmt: fmt, clear: clear, order: order }); return box; }
   if (window.ThPlay3 && window.ThPlay3[pl.kind]) { box.classList.add("p3", "p3-" + pl.kind); window.ThPlay3[pl.kind](pl, box, { el: el, S: S, fmt: fmt }); return box; }
   var PV = [128, 64, 32, 16, 8, 4, 2, 1];
   function state(on) { return on ? S["play.on"] : S["play.off"]; }
@@ -889,6 +925,7 @@ function renderLearn(t, n) {
       else if (b.note) { var nt = b.note, nb = el("div.blk.note" + (nt.kind ? "." + nt.kind : "")); if (nt.title) nb.appendChild(el("h4", { text: nt.title })); arr(nt.lines).forEach(function (ln) { nb.appendChild(el("p", { html: termHtml(ln) })); }); sc.appendChild(nb); }
       else if (b.bridge) { sc.appendChild(el("p.blk.bridge", { html: termHtml(b.bridge) })); }
       else if (b.anim) { sc.appendChild(learnAnim(b.anim)); }
+      else if (b.run) { sc.appendChild(learnRun(b.run)); }
       else if (b.picture) { var pc = b.picture, pb = el("div.blk.pic"), plines = null; pb.appendChild(el("div.head", { text: S["learn.head.picture"] })); if (pc.title) pb.appendChild(el("h4", { text: pc.title })); if (pc.fig && window.SCENES && SCENES[pc.fig]) { var pf = el("div.fig.scn", { attr: { "data-fig": pc.fig } }); SCENES[pc.fig](pf, 0, { static: true }); pb.appendChild(pf); var slot = pf.querySelector("[data-slot=lines]"); if (slot) { plines = el("div.piclines.inscn"); slot.appendChild(plines); } }
         var ptxt = pb, pg = null, pmore = []; if (pc.img && pc.img.src) { pg = el("div.picgrid"); ptxt = el("div.pictxt"); plines = el("div.piclines"); ptxt.appendChild(plines); pg.appendChild(ptxt); pg.appendChild(picFig(pc.img)); pb.appendChild(pg); }
         arr(pc.lines).forEach(function (ln) { (plines || ptxt).appendChild(el("p", { html: termHtml(ln) })); });
@@ -902,13 +939,7 @@ function renderLearn(t, n) {
           cbk.appendChild(cp); showPart(0); }
         if (arr(cd.names).length) { var cn = el("div.cnames"); cn.appendChild(el("div.h", { text: S["code.namesHead"] })); arr(cd.names).forEach(function (nm) { cn.appendChild(el("div.cname", {}, [el("code", { text: nm[0] }), el("span", { html: termHtml(nm[1]) })])); }); cbk.appendChild(cn); }
         sc.appendChild(cbk); }
-      else if (b.exam) { var ex = b.exam, eb = el("div.blk.exam"); eb.appendChild(el("div.head", { text: S["learn.head.exam"] }));
-        if (ex.parts) ex.parts.forEach(function (ep) { var pt = el("div.part"); if (ep.head) pt.appendChild(el("h4", { text: ep.head })); if (ep.term) pt.appendChild(el("div.tl", { text: ep.term })); if (ep.say) pt.appendChild(el("p.def", { html: termHtml(ep.say) }));
-          if (ep.sample) { var sm = el("div.sample"); ep.sample.forEach(function (r) { sm.appendChild(el("div", {}, [el("span", { html: termHtml(r[0]) }), el("span.tag", { text: r[1] })])); }); pt.appendChild(sm); }
-          if (ep.points) { var pu = el("ul"); ep.points.forEach(function (x) { pu.appendChild(el("li", { html: termHtml(x) })); }); pt.appendChild(pu); }
-          if (ep.src) pt.appendChild(el("div.src", { text: fmt("learn.exam.src", { src: ep.src }) })); eb.appendChild(pt); });
-        else { eb.appendChild(el("div.term", { text: ex.term })); eb.appendChild(el("p.def", { html: termHtml(ex.say) })); if (ex.src) eb.appendChild(el("div.src", { text: fmt("learn.exam.src", { src: ex.src }) })); }
-        sc.appendChild(eb); }
+      else if (b.exam) { sc.appendChild(examBox(b.exam)); }
       else if (b.watch) { sc.appendChild(el("div.blk.watch", {}, [el("span.ic", { text: "!" }), el("div", {}, [el("div.lab", { text: S["learn.head.watch"] }), el("p", { html: termHtml(b.watch) })])])); }
       else if (b.side) { var sd = b.side, sb2 = el("div.blk.side"); [sd.left, sd.right].forEach(function (col) { if (!col) return; var c = el("div.col"); c.appendChild(el("h4", { text: col.title })); var ul = el("ul"); arr(col.rows).forEach(function (r) { ul.appendChild(el("li", { html: termHtml(r) })); }); c.appendChild(ul); sb2.appendChild(c); }); sc.appendChild(sb2); }
       else if (b.play) { sc.appendChild(learnPlay(b.play)); }
@@ -967,8 +998,8 @@ function renderPart(t, qid) {
     var paper = el("article.paper.tw-" + t);
     paper.appendChild(el("div.phead", {}, [el("span.src", { text: fmt("part.head", { year: part.year, label: part.label, x: part.marks }) }), el("span.form", { text: formName(part.form) })]));
     /* V33: the question's lead-in comes first, then the part line, the way the paper and the staff view lay it out */
-    var ctx = contextBlocks(part.context); if (ctx) paper.appendChild(ctx);
-    paper.appendChild(el("p.stem", {}, [document.createTextNode(part.stem + " "), el("span.mk", { text: "[" + part.marks + "]" })]));
+    var lead = stemParts(part); if (lead.before) paper.appendChild(lead.before);
+    paper.appendChild(el("p.stem", {}, [document.createTextNode(part.stem + " "), el("span.mk", { text: "[" + part.marks + "]" })])); if (lead.after) paper.appendChild(lead.after);
     var isWU = !!part.writeUp;
     if (isWU) { paper.appendChild(el("div.wuintro", {}, [el("p", { text: S["wu.intro"] }), el("p.b", { text: S["wu.step1"] })])); }
     if (sp.how) paper.appendChild(el("p.how", { text: sp.how }));
@@ -977,6 +1008,7 @@ function renderPart(t, qid) {
     var sf = Surface(sp, { keepOrder: true, floor: floor, leftHead: (sp.heads || [])[0], rightHead: (sp.heads || [])[1], onChange: function () { gate(); if (isWrite || isLong) { clearTimeout(draftT); draftT = setTimeout(function () { api("apiTheory", { op: "draft", t: t, qid: qid, text: sf.get() }).then(function () { draftNote.classList.remove("hidden"); }).catch(function () {}); }, 800); } } });
     if ((isWrite || isLong) && r.draft) sf.set(r.draft);
     paper.appendChild(sf.el); if (isWrite || isLong) paper.appendChild(draftNote);
+    var stuck = stuckBox(t, part); if (stuck) paper.appendChild(stuck);
     var btnCheck = el("button.btn", { text: S["part.check"], on: { click: busyOn(check) } }), btnClear = el("button.btn.quiet", { text: S["part.clear"], on: { click: reset } });
     paper.appendChild(el("div.acts", {}, [btnCheck, btnClear])); gate();
     var vbox = el("div.vwrap.hidden"); paper.appendChild(vbox);
@@ -1093,6 +1125,7 @@ function answerParts(spec, a, sf) {
   var out = [], k = spec.kind, v;
   if (k === "one") { if (spec.pick || spec.opts.some(function (op) { return Array.isArray(op) && op[2]; })) return null; if (!a) return out; var o = spec.opts.map(function (op, i) { return Array.isArray(op) ? { L: op[0], t: op[1] } : { L: letters(i), t: op }; }).filter(function (x) { return x.L === a; })[0]; out.push({ k: 0, v: sf.label(a) + " · " + (o ? o.t : "") }); return out; }
   if (k === "chart") return a ? sf.parts(a) : out;
+  if (k === "prog") { if (a) window.ThProgCore.progPlace(spec, a).rows.forEach(function (r, i) { out.push({ k: i, h: String(i + 1), v: new Array(r.depth + 1).join("\u2003") + r.t }); }); return out; }
   if (k === "match") { var pr = {}; String(a || "").split(",").forEach(function (x) { var m = /^(\d+)-(\d+)$/.exec(x); if (m) pr[m[1]] = m[2]; }); spec.left.forEach(function (l, i) { out.push({ k: i, h: l, v: pr[i] != null ? spec.right[pr[i]] : "—" }); }); return out; }
   if (k === "sort") { v = String(a || "").split(","); (sf.order || spec.items.map(function (_, i) { return i; })).forEach(function (ii) { var ci = "ABCDEFGH".indexOf(v[ii] || "?"); out.push({ k: ii, h: spec.items[ii], v: ci >= 0 ? spec.cols[ci] : "—" }); }); return out; }
   if (k === "tf") { v = String(a || "").split(","); (sf.order || spec.rows.map(function (_, i) { return i; })).forEach(function (ri) { out.push({ k: ri, h: spec.rows[ri], v: v[ri] || "—" }); }); return out; }
@@ -1308,7 +1341,7 @@ function renderPair(t) {
     function runCheck(ans) { settling = true;
       return api("apiPair", { op: "check", t: t, pid: pid, r: r, ans: ans }).then(function (res) { if (res.state === "ended") { settling = false; endedGo(); return; } if (res.state === "paused") { settling = false; reenter(false); return; } checked = res; A[r] = { a: res.a, ok: res.right }; if (res.a && res.a !== sf.get()) sf.set(res.a); sf.disable(true); sf.verdict(res, res); cmp.classList.add("hidden"); strip.classList.remove("hidden"); strip.classList.add(res.right ? "ok" : "no"); clear(strip);
         strip.appendChild(el("span.ic", { text: res.right ? "✓" : "✗" })); var L = ansLetter(sf, spec, res.keyShown && spec.kind === "one" ? res.keyShown : null);
-        strip.appendChild(el("div", {}, [el("div.b", { text: res.right ? (solo ? S["pair.rightSolo"] : trio ? S["pair.rightTrio"] : S["pair.right"]) : (L ? fmt("pair.wrong", { letter: L }) : S["pair.wrongAny"]) }), res.why ? el("div.why", { text: fmt("pair.why", { why: res.why }) }) : null]));
+        strip.appendChild(el("div", {}, [el("div.b", { text: res.right ? (solo ? S["pair.rightSolo"] : trio ? S["pair.rightTrio"] : S["pair.right"]) : (L ? fmt("pair.wrong", { letter: L }) : S[spec.kind === "prog" ? "pair.wrongProg" : "pair.wrongAny"]) }), res.why ? el("div.why", { text: fmt("pair.why", { why: res.why }) }) : null]));
         if (solo) strip.appendChild(el("div.small", { text: S["pair.soloStrip"] }));
         if (!solo) addLine(null, fmt(res.right ? "pair.chat.lockedRight" : "pair.chat.lockedWrong", { r: r }), true);
         clear(nextBox).classList.remove("hidden");
@@ -1491,7 +1524,7 @@ function renderStaff($app) {
         }
         dr.appendChild(el("h3.staffsec", { text: S["staff.th.ppHead"] }));
         if (!d.parts.length) dr.appendChild(el("p.small", { text: S["staff.th.noParts"] }));
-        var partHead = function (pt) { return el("h4", { text: pt.year + " · " + pt.label + " · " + fmt("staff.th.partMarks", { n: pt.marks }) }); }, wording = function (box, pt) { box.appendChild(partHead(pt)); var ctx = contextBlocks(pt.context); if (ctx) box.appendChild(ctx); box.appendChild(el("p.stem", { text: pt.stem })); };
+        var partHead = function (pt) { return el("h4", { text: pt.year + " · " + pt.label + " · " + fmt("staff.th.partMarks", { n: pt.marks }) }); }, wording = function (box, pt) { box.appendChild(partHead(pt)); var ld = stemParts(pt); if (ld.before) box.appendChild(ld.before); box.appendChild(el("p.stem", { text: pt.stem })); if (ld.after) box.appendChild(ld.after); };
         var tried = d.parts.filter(function (pt) { return pt.best || (pt.said || []).length; }), notYet = d.parts.filter(function (pt) { return !(pt.best || (pt.said || []).length); });
         tried.forEach(function (pt) { var card = el("div.ppcard"); wording(card, pt);
           var ans = el("div.ans"); ans.appendChild(el("p.ansh", { text: pt.ansMark ? fmt("staff.th.latestMarks", { m: pt.ansMark[0], x: pt.ansMark[1] }) : S["staff.th.latest"] }));

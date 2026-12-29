@@ -16,18 +16,18 @@ var P = {};
 
 /* parts: a big job, its small jobs in a mixed pile, and the parts to put them in. {big, parts:[…], items:[[text, part index, why]], done} */
 P.parts = function (pl, box, H) {
-  var K = kit(box, H), el = H.el, S = H.S, at = {}, ok = {}, pick = null, ord = mix(pl.items.length, pl.big), pile = el("div.p3pile"), cols = el("div.p3cols"), chk = K.btn("", "p3.check", check);
+  var K = kit(box, H), el = H.el, S = H.S, W = pl.words || "p3.parts.", at = {}, ok = {}, pick = null, ord = mix(pl.items.length, pl.big), pile = el("div.p3pile"), cols = el("div.p3cols"), chk = K.btn("", "p3.check", check);
   function done() { return pl.items.every(function (_, i) { return ok[i]; }); }
   function card(i) { var b = el("button.p3card" + (pick === i ? ".sel" : "") + (ok[i] ? ".ok" : ""), { type: "button", text: (ok[i] ? "✓ " : "") + pl.items[i][0], attr: { "data-i": i, "aria-pressed": pick === i ? "true" : "false" }, on: { click: function (e) { e.stopPropagation(); if (ok[i]) return; if (at[i] != null) { delete at[i]; pick = i; } else pick = pick === i ? null : i; K.tell(""); paint(); var n = box.querySelector('.p3card[data-i="' + i + '"]'); if (n) n.focus({ preventScroll: true }); } } }); if (ok[i]) b.disabled = true; return b; }
-  function drop(c) { if (pick === null) { K.tell(S["p3.parts.first"]); return; } at[pick] = c; pick = null; K.tell(""); paint(); }
+  function drop(c) { if (pick === null) { K.tell(S[W + "first"]); return; } at[pick] = c; pick = null; K.tell(""); paint(); }
   function paint() {
     pile.innerHTML = ""; cols.innerHTML = ""; ord.forEach(function (i) { if (at[i] == null) pile.appendChild(card(i)); });
     var left = pl.items.length - Object.keys(at).length; pile.classList.toggle("hidden", !left); chk.classList.toggle("hidden", !!left || done()); hb.classList.toggle("hidden", done());
     pl.parts.forEach(function (p, c) { var d = el("div.p3col.c" + c + (pick !== null ? ".aim" : ""), { on: { click: function () { drop(c); } } }, [el("button.p3colh", { type: "button", text: p, attr: { "data-c": c }, on: { click: function (e) { e.stopPropagation(); drop(c); } } })]); ord.forEach(function (i) { if (at[i] === c) d.appendChild(card(i)); }); cols.appendChild(d); });
-    K.setJob(done() ? pl.done : pick !== null ? H.fmt("p3.parts.where", { x: pl.items[pick][0] }) : left ? H.fmt("p3.parts.pick", { n: left }) : S["p3.parts.ready"]);
+    K.setJob(done() ? pl.done : pick !== null ? H.fmt(W + "where", { x: pl.items[pick][0] }) : left ? H.fmt(W + "pick", { n: left }) : S[W + "ready"]);
     box.classList.toggle("p3done", done());
   }
-  function check() { var bad = []; pl.items.forEach(function (it, i) { if (at[i] === it[1]) ok[i] = 1; else { bad.push(i); delete at[i]; } }); pick = null; paint(); K.tell(bad.length ? H.fmt("p3.parts.back", { n: bad.length }) + " " + pl.items[bad[0]][2] : "", bad.length ? "no" : ""); }
+  function check() { var bad = []; pl.items.forEach(function (it, i) { if (at[i] === it[1]) ok[i] = 1; else { bad.push(i); delete at[i]; } }); pick = null; paint(); K.tell(bad.length ? H.fmt(W + "back", { n: bad.length }) + " " + pl.items[bad[0]][2] : "", bad.length ? "no" : ""); }
   var hb = K.help(function () { var i = pick; if (i === null) i = ord.filter(function (k) { return at[k] == null; })[0]; if (i === undefined) { K.pulse(chk); return; } pick = i; paint(); K.tell(pl.items[i][2]); K.pulse(cols.children[pl.items[i][1]]); });
   box.appendChild(K.job); box.appendChild(el("div.p3big", { text: pl.big })); box.appendChild(cols); box.appendChild(pile); box.appendChild(K.say); K.foot.appendChild(chk); K.foot.appendChild(hb); box.appendChild(K.foot); paint();
 };

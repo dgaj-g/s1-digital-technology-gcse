@@ -1,0 +1,4914 @@
+{
+ "t": 4,
+ "title": "Programming constructs",
+ "everyday": "The building blocks of code: variables, choices, loops, lists and text.",
+ "weight": 44,
+ "swatch": "#D1601A",
+ "screens": [
+  {
+   "n": 1,
+   "kicker": "Part 1: Storing and working out",
+   "title": "Variables and constants: names for stored values",
+   "goal": "I can say what a variable and a constant are, and why programs use constants.",
+   "blocks": [
+    {
+     "run": {
+      "title": "The money from a baking competition",
+      "lead": "Press Next to run one line at a time. Each baker pays £3 to enter. The sign * means times. OUTPUT shows a value on the screen.",
+      "code": [
+       "CONSTANT EntryFee = 3",
+       "Bakers = 4",
+       "Total = Bakers * EntryFee",
+       "OUTPUT Total",
+       "Bakers = 5",
+       "Total = Bakers * EntryFee",
+       "OUTPUT Total"
+      ],
+      "inputs": [],
+      "notes": {
+       "2": "4 is stored in Bakers. Bakers is a variable, so its value can change later.",
+       "5": "One more baker joins. 5 replaces the 4 in Bakers."
+      }
+     }
+    },
+    {
+     "say": [
+      "Bakers and Total are [[variables|1]]. Their values changed while the program was running.",
+      "EntryFee is a [[constant|1]]. It held 3 the whole time.",
+      "The sign = stores a value. The value on the right goes into the name on the left. This is called an [[assignment|1]].",
+      "Adding and taking away look the same as in maths. In a program, * means multiply and / means divide."
+     ]
+    },
+    {
+     "run": {
+      "title": "Next year the fee goes up to £4",
+      "lead": "Only line 1 has been changed. Everything else is the same program. Press Next and watch both sums use 4.",
+      "code": [
+       "CONSTANT EntryFee = 4",
+       "Bakers = 4",
+       "Total = Bakers * EntryFee",
+       "OUTPUT Total",
+       "Bakers = 5",
+       "Total = Bakers * EntryFee",
+       "OUTPUT Total"
+      ],
+      "inputs": [],
+      "notes": {
+       "1": "The programmer typed the new fee here before running the program. The program itself cannot change it."
+      }
+     }
+    },
+    {
+     "say": [
+      "This is why a constant is useful. The fee is changed in one place, and every line that uses EntryFee gets it.",
+      "The name helps too. EntryFee tells you what the 3 is for."
+     ]
+    },
+    {
+     "picture": {
+      "title": "The prices on a stall",
+      "lines": [
+       "Many of the boxes on this stall have a price card. Imagine those prices stay the same all day.",
+       "Now think of the money tin. The amount in it changes every time somebody buys fruit.",
+       "In a program you could call them Price and Money. Each name holds one number."
+      ],
+      "match": [
+       [
+        "The price on the card",
+        "The constant Price"
+       ],
+       [
+        "The money in the tin",
+        "The variable Money"
+       ]
+      ],
+      "breaks": "There is one difference. A person could change a price card during the day. A program cannot change a constant while it is running.",
+      "heads": [
+       "Fruit stall",
+       "Program"
+      ],
+      "img": {
+       "src": "t4-s1-fruit-stall.jpg",
+       "alt": "A market stall covered in boxes of fruit and vegetables. Bright yellow cards stand in the boxes, each with a price written on it.",
+       "cap": "A fruit stall. Each yellow card shows a price.",
+       "credit": "Photo: Canadian2006, CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Fruit_market_stall_showing_prices_London_June_2023.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "parts",
+      "title": "Variable or constant?",
+      "lead": "A program runs the scoreboard at a netball match. Decide how each value should be stored.",
+      "big": "Netball scoreboard",
+      "words": "p4.parts.",
+      "parts": [
+       "Variable",
+       "Constant"
+      ],
+      "items": [
+       [
+        "Goals scored by the home team",
+        0,
+        "The score goes up during the match."
+       ],
+       [
+        "Players on court for each team: 7",
+        1,
+        "A full team on court is 7. The rules fix that number."
+       ],
+       [
+        "Minutes left in this quarter",
+        0,
+        "The time goes down as they play."
+       ],
+       [
+        "Number of quarters in a match: 4",
+        1,
+        "A match always has 4 quarters."
+       ],
+       [
+        "Name of the last player to score",
+        0,
+        "The name can change after a goal."
+       ],
+       [
+        "Points for one goal: 1",
+        1,
+        "Every goal is worth the same."
+       ]
+      ],
+      "done": "The values that change are variables. The values that stay the same for the whole match are constants."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Variable",
+        "say": "A variable is a memory location, given a name, used to hold data. Its value can change.",
+        "src": "2019 Q2(b) mark scheme",
+        "points": [
+         "A memory location is a place in the computer's memory."
+        ]
+       },
+       {
+        "head": "Constant",
+        "say": "A constant is a memory location, given a name, used to hold data. Its value cannot be changed while the program is running.",
+        "src": "2019 Q2(b) and 2023 Q3(b) mark schemes"
+       },
+       {
+        "head": "Why use a constant?",
+        "say": "If the value ever needs updated, it is changed in one place and the whole program uses the new value.",
+        "src": "2023 Q3(b) and 2025 Q6(c) mark schemes",
+        "points": [
+         "It cannot be changed by accident.",
+         "The program is easier to read, because a name says what the number means.",
+         "The program is easier to maintain, which means keep up to date."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "A swimming club program stores four values. Which one should be a constant?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "The number of swimmers in the pool now"
+          ],
+          [
+           "B",
+           "The length of the pool in metres"
+          ],
+          [
+           "C",
+           "The name of the swimmer in lane 3"
+          ],
+          [
+           "D",
+           "The best time so far today"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "The pool stays the same length while the program is running. The other three can change."
+       },
+       {
+        "form": "mcq",
+        "stem": "A swimming lesson now costs more. The program stores the cost in a constant. Its name is used in 12 other lines. How many lines must be changed?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "None"
+          ],
+          [
+           "B",
+           "1"
+          ],
+          [
+           "C",
+           "6"
+          ],
+          [
+           "D",
+           "12"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "Only the line that sets the constant is changed. The other 12 use its name, so they all get the new cost."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "kicker": "Part 1: Storing and working out",
+   "title": "Sequence: one line after another",
+   "goal": "I can put lines in the right order to work out an answer and show it.",
+   "blocks": [
+    {
+     "run": {
+      "title": "The average mark from three judges",
+      "lead": "Choose the three marks, then press Next. INPUT reads a value typed by the user. Words in quotes are shown exactly as they are.",
+      "code": [
+       "OUTPUT \"Enter the three marks\"",
+       "INPUT Mark1",
+       "INPUT Mark2",
+       "INPUT Mark3",
+       "Total = Mark1 + Mark2 + Mark3",
+       "Average = Total / 3",
+       "OUTPUT \"The average is \", Average"
+      ],
+      "ask": [
+       {
+        "label": "Mark1",
+        "start": 9
+       },
+       {
+        "label": "Mark2",
+        "start": 6
+       },
+       {
+        "label": "Mark3",
+        "start": 6
+       }
+      ]
+     }
+    },
+    {
+     "say": [
+      "The lines run from top to bottom, one after another. This is called [[sequence|1]].",
+      "The order matters. Average uses Total, so Total must be worked out first.",
+      "A comma in an OUTPUT line shows two things, one after the other."
+     ]
+    },
+    {
+     "run": {
+      "title": "Why brackets matter",
+      "lead": "This time the marks are 9, 6 and 6, and the sum is on one line. The right answer is 7.",
+      "code": [
+       "Mark1 = 9",
+       "Mark2 = 6",
+       "Mark3 = 6",
+       "Wrong = Mark1 + Mark2 + Mark3 / 3",
+       "Right = (Mark1 + Mark2 + Mark3) / 3",
+       "OUTPUT Wrong",
+       "OUTPUT Right"
+      ],
+      "inputs": [],
+      "notes": {
+       "4": "There are no brackets, so the divide is done first. 6 / 3 = 2. Then 9 + 6 + 2 = 17. That is wrong.",
+       "5": "Brackets are done first. 9 + 6 + 6 = 21. Then 21 / 3 = 7. That is right."
+      }
+     }
+    },
+    {
+     "say": [
+      "A program divides and multiplies before it adds and takes away. Brackets are done before everything else."
+     ]
+    },
+    {
+     "run": {
+      "title": "Using the old value to make the new one",
+      "lead": "A box holds 12 eggs. One cake uses 3 of them. Press Next.",
+      "code": [
+       "Eggs = 12",
+       "Used = 3",
+       "Eggs = Eggs - Used",
+       "OUTPUT Eggs"
+      ],
+      "inputs": [],
+      "notes": {
+       "3": "The right side is worked out first. 12 - 3 = 9. Then 9 is stored back in Eggs, in place of 12."
+      }
+     }
+    },
+    {
+     "picture": {
+      "title": "Getting ready to bake",
+      "lines": [
+       "Baking a cake is a list of steps, and some steps must come in order.",
+       "You cannot put the mixture in the oven before you have made it.",
+       "A program is the same. It cannot use a value before the value is stored."
+      ],
+      "match": [
+       [
+        "Collect the ingredients",
+        "INPUT the values"
+       ],
+       [
+        "Mix and bake",
+        "Work out the answer"
+       ],
+       [
+        "Put the cake on the table",
+        "OUTPUT the answer"
+       ]
+      ],
+      "breaks": "There is one difference. A baker would notice a step in the wrong place. A computer runs the lines exactly as they are written.",
+      "heads": [
+       "Baking",
+       "Program"
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "build",
+      "title": "Money for the school hall",
+      "lead": "Each person buys one £2 ticket to watch the final. The hall costs £20 to hire. The program shows the money left.",
+      "job": "Build a program that asks for the number of tickets, then shows the money left.",
+      "lines": [
+       {
+        "id": "a",
+        "t": "INPUT Tickets"
+       },
+       {
+        "id": "b",
+        "t": "Money = Tickets * 2"
+       },
+       {
+        "id": "c",
+        "t": "Left = Money - 20"
+       },
+       {
+        "id": "d",
+        "t": "OUTPUT Left"
+       },
+       {
+        "id": "e",
+        "t": "Left = 20 - Money"
+       },
+       {
+        "id": "f",
+        "t": "OUTPUT Tickets"
+       }
+      ],
+      "need": 4,
+      "hints": [
+       "The program must know how many tickets there are first. Which line reads that number?",
+       "Work out the money from the tickets before you take anything away.",
+       "Start with the money that came in. Then take away the £20 for the hall.",
+       "The last line shows the answer. Which name holds the money left?"
+      ],
+      "done": "Your program reads a value, works out the money and shows the answer. That is a sequence.",
+      "tests": [
+       {
+        "in": [
+         30
+        ],
+        "out": "40"
+       },
+       {
+        "in": [
+         15
+        ],
+        "out": "10"
+       },
+       {
+        "in": [
+         10
+        ],
+        "out": "0"
+       }
+      ],
+      "inHead": "Tickets"
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Sequence",
+        "say": "Sequence means executing all the lines of code in a program in order. Execute means run.",
+        "src": "2019 Q4 mark scheme"
+       },
+       {
+        "head": "Finding an average",
+        "say": "Input every value, add them into a total, divide by how many there are, then output the average.",
+        "src": "2019 Q1(c) and 2023 Q3(c) mark schemes",
+        "points": [
+         "Put the adding in brackets if it is all on one line.",
+         "The name goes on the left of the = sign. The sum goes on the right."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "Read the program. What does it show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "3"
+          ],
+          [
+           "B",
+           "8"
+          ],
+          [
+           "C",
+           "9"
+          ],
+          [
+           "D",
+           "12"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "Each gets 12 / 4, which is 3. Then Eggs gets 12 - 3, which is 9.",
+        "code": [
+         "Eggs = 12",
+         "Cakes = 4",
+         "Each = Eggs / Cakes",
+         "Eggs = Eggs - Each",
+         "OUTPUT Eggs"
+        ],
+        "run": {
+         "code": [
+          "Eggs = 12",
+          "Cakes = 4",
+          "Each = Eggs / Cakes",
+          "Eggs = Eggs - Each",
+          "OUTPUT Eggs"
+         ],
+         "inputs": []
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "Mark1 is 4 and Mark2 is 10. Which line stores their average, 7?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Average = Mark1 + Mark2 / 2"
+          ],
+          [
+           "B",
+           "Average = (Mark1 + Mark2) / 2"
+          ],
+          [
+           "C",
+           "Average = (Mark1 + Mark2) * 2"
+          ],
+          [
+           "D",
+           "(Mark1 + Mark2) / 2 = Average"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "Brackets make 4 + 10 = 14 happen first. Then 14 / 2 = 7. The name being given a value goes on the left.",
+        "code": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "kicker": "Part 2: Choosing",
+   "title": "IF and ELSE: choose which lines run",
+   "goal": "I can write a condition and say which lines of an IF will run.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Who gets through to the final?",
+      "lead": "A baker needs a mark of 5 or more. The sign >= means is greater than or equal to. Press Next. Then try a mark of 3.",
+      "code": [
+       "INPUT Mark",
+       "IF Mark >= 5 THEN",
+       "    OUTPUT \"You are in the final\"",
+       "ELSE",
+       "    OUTPUT \"Thank you for baking\"",
+       "END IF",
+       "OUTPUT \"See you next year\""
+      ],
+      "ask": [
+       {
+        "label": "Mark",
+        "start": 5
+       }
+      ]
+     }
+    },
+    {
+     "say": [
+      "Choosing which lines run is called [[selection|1]]. The question after IF is the [[condition|1]]. It is either true or false.",
+      "If it is true, the lines under IF run. If it is false, the lines under ELSE run.",
+      "Those lines are moved to the right. END IF shows where the choosing finishes. The line after END IF always runs."
+     ]
+    },
+    {
+     "anim": {
+      "scene": "p4signs",
+      "title": "Six signs to compare numbers",
+      "lead": "Press Next. The buns that make each condition true are lit up.",
+      "steps": [
+       "In a condition, = means is equal to. It stores nothing here. Only bun 5 makes Bun = 5 true.",
+       "!= means is not equal to. Every bun except bun 5 makes it true.",
+       "> means is greater than. Bun 5 is not lit, because 5 is not greater than 5.",
+       ">= means is greater than or equal to. Now bun 5 is lit as well.",
+       "< means is less than. Buns 1, 2, 3 and 4 are lit.",
+       "<= means is less than or equal to. Bun 5 is lit again."
+      ]
+     }
+    },
+    {
+     "run": {
+      "title": "Money off a big order",
+      "lead": "Bags of flour cost £2 each. Spend more than £20 and get 10% off. Times by 0.1 to find 10%. So 10% of 30 is 30 * 0.1 = 3.",
+      "code": [
+       "INPUT Bags",
+       "Cost = Bags * 2",
+       "Discount = 0",
+       "IF Cost > 20 THEN",
+       "    Discount = Cost * 0.1",
+       "END IF",
+       "ToPay = Cost - Discount",
+       "OUTPUT ToPay"
+      ],
+      "ask": [
+       {
+        "label": "Bags",
+        "start": 15
+       }
+      ],
+      "notes": {
+       "3": "Discount starts at 0. It stays at 0 if there is no money off."
+      }
+     }
+    },
+    {
+     "say": [
+      "An IF does not need an ELSE. With no ELSE, a false condition sends the program to the line after END IF."
+     ]
+    },
+    {
+     "picture": {
+      "title": "A pedestrian crossing",
+      "lines": [
+       "At a crossing you look at the light and ask one question. Is the green man lit?",
+       "If the answer is yes, you walk across.",
+       "If the answer is no, you wait. You never do both."
+      ],
+      "match": [
+       [
+        "Is the green man lit?",
+        "The condition"
+       ],
+       [
+        "Walk across",
+        "The lines under IF"
+       ],
+       [
+        "Wait",
+        "The lines under ELSE"
+       ]
+      ],
+      "breaks": "There is one difference. You keep looking at the light. An IF asks its question once and then moves on.",
+      "heads": [
+       "Crossing",
+       "Program"
+      ],
+      "img": {
+       "src": "t4-s3-crossing.jpg",
+       "alt": "The box at a pedestrian crossing. The word WAIT is lit up. Below it are a red figure for wait and a green figure for cross with care.",
+       "cap": "The box at a crossing. The word WAIT is lit, so the answer to the question is no.",
+       "credit": "Photo: Secretlondon, CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Pedestrian_crossing_WAIT_sign.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "guess",
+      "title": "Which lines run?",
+      "lead": "Read each program and say what appears on the screen. Then watch it run.",
+      "rounds": [
+       {
+        "code": [
+         "INPUT Eggs",
+         "IF Eggs < 6 THEN",
+         "    OUTPUT \"Buy eggs\"",
+         "ELSE",
+         "    OUTPUT \"Start baking\"",
+         "END IF"
+        ],
+        "in": [
+         6
+        ],
+        "q": "The user types 6. What appears?",
+        "opts": [
+         "Buy eggs",
+         "Start baking",
+         "Buy eggs, Start baking"
+        ],
+        "a": "Start baking",
+        "hint": "Is 6 less than 6?",
+        "why": "6 is not less than 6, so the condition is false. The line under ELSE runs."
+       },
+       {
+        "code": [
+         "INPUT Eggs",
+         "IF Eggs <= 6 THEN",
+         "    OUTPUT \"Buy eggs\"",
+         "ELSE",
+         "    OUTPUT \"Start baking\"",
+         "END IF"
+        ],
+        "in": [
+         6
+        ],
+        "q": "The sign has changed. The user types 6 again. What appears?",
+        "opts": [
+         "Buy eggs",
+         "Start baking",
+         "Buy eggs, Start baking"
+        ],
+        "a": "Buy eggs",
+        "hint": "<= means is less than or equal to. Is 6 equal to 6?",
+        "why": "6 is equal to 6, so the condition is true. The line under IF runs."
+       },
+       {
+        "code": [
+         "INPUT Eggs",
+         "IF Eggs = 0 THEN",
+         "    OUTPUT \"Go to the shop\"",
+         "END IF",
+         "OUTPUT \"Put on your apron\""
+        ],
+        "in": [
+         2
+        ],
+        "q": "The user types 2. What appears?",
+        "opts": [
+         "Go to the shop",
+         "Put on your apron",
+         "Go to the shop, Put on your apron",
+         "Nothing"
+        ],
+        "a": "Put on your apron",
+        "hint": "Is 2 equal to 0? Then look at the line after END IF.",
+        "why": "2 is not 0, so line 3, inside the IF, is skipped. The line after END IF always runs."
+       }
+      ],
+      "done": "The condition decides which lines run. Lines after END IF always run."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Selection",
+        "say": "Selection means executing lines of code based on the outcome of an IF statement.",
+        "src": "2019 Q4 mark scheme",
+        "points": [
+         "Selection uses a condition to choose which lines run.",
+         "Some lines may be skipped. With IF and ELSE, only one part runs."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "Here is a new program. The user types 40. What appears?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Use the big hall"
+          ],
+          [
+           "B",
+           "Use the drama room"
+          ],
+          [
+           "C",
+           "Use the big hall, Use the drama room"
+          ],
+          [
+           "D",
+           "Nothing"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "40 is not greater than 40, so the line under ELSE runs.",
+        "code": [
+         "INPUT Seats",
+         "IF Seats > 40 THEN",
+         "    OUTPUT \"Use the big hall\"",
+         "ELSE",
+         "    OUTPUT \"Use the drama room\"",
+         "END IF"
+        ],
+        "run": {
+         "code": [
+          "INPUT Seats",
+          "IF Seats > 40 THEN",
+          "    OUTPUT \"Use the big hall\"",
+          "ELSE",
+          "    OUTPUT \"Use the drama room\"",
+          "END IF"
+         ],
+         "inputs": [
+          40
+         ]
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "A choir trip needs at least 25 pupils. Which condition is true for every number that lets the trip go?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Pupils > 25"
+          ],
+          [
+           "B",
+           "Pupils >= 25"
+          ],
+          [
+           "C",
+           "Pupils <= 25"
+          ],
+          [
+           "D",
+           "Pupils = 25"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "At least 25 means 25 or more. The sign >= includes 25 itself."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "kicker": "Part 2: Choosing",
+   "title": "ELSE IF: more than two choices",
+   "goal": "I can write an IF with several choices and put the conditions in the right order.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Which rosette does the cake win?",
+      "lead": "A rosette is a ribbon prize. A mark of 9 or more wins gold. 7 or 8 wins silver. 5 or 6 wins bronze. Choose a mark, then press Next.",
+      "code": [
+       "INPUT Mark",
+       "IF Mark >= 9 THEN",
+       "    Rosette = \"Gold\"",
+       "ELSE IF Mark >= 7 THEN",
+       "    Rosette = \"Silver\"",
+       "ELSE IF Mark >= 5 THEN",
+       "    Rosette = \"Bronze\"",
+       "ELSE",
+       "    Rosette = \"None\"",
+       "END IF",
+       "OUTPUT Rosette"
+      ],
+      "ask": [
+       {
+        "label": "Mark",
+        "start": 7
+       }
+      ]
+     }
+    },
+    {
+     "say": [
+      "The conditions are checked from the top. The first one that is true wins, and the rest are skipped.",
+      "Mark >= 7 is only checked when Mark >= 9 was false. By then the mark must be less than 9."
+     ]
+    },
+    {
+     "run": {
+      "title": "The same choices in the wrong order",
+      "lead": "This program checks for bronze first. The mark is 9, so the cake should win gold. Press Next.",
+      "code": [
+       "Mark = 9",
+       "IF Mark >= 5 THEN",
+       "    Rosette = \"Bronze\"",
+       "ELSE IF Mark >= 7 THEN",
+       "    Rosette = \"Silver\"",
+       "ELSE IF Mark >= 9 THEN",
+       "    Rosette = \"Gold\"",
+       "END IF",
+       "OUTPUT Rosette"
+      ],
+      "inputs": [],
+      "notes": {
+       "2": "Is 9 >= 5? Yes. The first true condition wins, so a 9 gets bronze. That is wrong."
+      }
+     }
+    },
+    {
+     "say": [
+      "With >= signs, start with the highest number. Then use the next highest. ELSE takes the rest.",
+      "With < signs, start with the lowest number. Check Mark < 5 first, then Mark < 7.",
+      "If Mark < 7 came first, a mark of 3 would never reach Mark < 5."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Sorting parcels by weight",
+      "lines": [
+       "A worker weighs a parcel. Is it 10 kg or more? Then it is a heavy parcel.",
+       "If not, the worker asks the next question. Is it 5 kg or more? Then it is a medium parcel.",
+       "Any other parcel is a light one. The first yes ends the checking."
+      ],
+      "match": [
+       [
+        "Is it 10 kg or more?",
+        "The first IF"
+       ],
+       [
+        "Is it 5 kg or more?",
+        "ELSE IF"
+       ],
+       [
+        "Any other parcel is light",
+        "ELSE"
+       ]
+      ],
+      "breaks": "There is one difference. A busy worker might skip a question. The program always checks from the top.",
+      "heads": [
+       "Post office",
+       "Program"
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "build",
+      "title": "Printing the posters",
+      "lead": "A shop prints posters. For 50 or more, each poster costs £1. For 10 to 49, each costs £2. For fewer than 10, each costs £3.",
+      "job": "Build a program that asks for the number of posters, then shows the total cost.",
+      "lines": [
+       {
+        "id": "a",
+        "t": "INPUT Posters"
+       },
+       {
+        "id": "b",
+        "t": "IF Posters >= 50 THEN"
+       },
+       {
+        "id": "c",
+        "t": "Cost = Posters * 1"
+       },
+       {
+        "id": "d",
+        "t": "ELSE IF Posters >= 10 THEN"
+       },
+       {
+        "id": "e",
+        "t": "Cost = Posters * 2"
+       },
+       {
+        "id": "f",
+        "t": "ELSE"
+       },
+       {
+        "id": "g",
+        "t": "Cost = Posters * 3"
+       },
+       {
+        "id": "h",
+        "t": "END IF"
+       },
+       {
+        "id": "i",
+        "t": "OUTPUT Cost"
+       },
+       {
+        "id": "j",
+        "t": "IF Posters >= 10 THEN"
+       },
+       {
+        "id": "k",
+        "t": "ELSE IF Posters >= 50 THEN"
+       }
+      ],
+      "need": 9,
+      "hints": [
+       "The program needs the number of posters before it can choose a price.",
+       "Check for the biggest group first. Which condition is only true for 50 or more?",
+       "Each price line goes under the condition it belongs to.",
+       "ELSE catches every number that is left, which is fewer than 10.",
+       "END IF closes the choices. The cost is shown after that, so it only needs written once."
+      ],
+      "done": "60 is also 10 or more. It gets the £1 price because Posters >= 50 is checked first.",
+      "tests": [
+       {
+        "in": [
+         60
+        ],
+        "out": "60"
+       },
+       {
+        "in": [
+         50
+        ],
+        "out": "50"
+       },
+       {
+        "in": [
+         20
+        ],
+        "out": "40"
+       },
+       {
+        "in": [
+         10
+        ],
+        "out": "20"
+       },
+       {
+        "in": [
+         4
+        ],
+        "out": "12"
+       }
+      ],
+      "inHead": "Posters"
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Several choices",
+        "say": "Use IF, then ELSE IF, then ELSE. With >= signs, start with the highest number.",
+        "src": "2022 Q4(a), 2024 Q3(a) and 2025 Q3(a) mark schemes",
+        "points": [
+         "You get marks for the conditions, the value set under each one, the calculation and the output.",
+         "ELSE is allowed for the last group.",
+         "Starting with the lowest number is allowed too, if every condition then uses < or <=."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "A shop posts parcels. The user types 5. What appears?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Van"
+          ],
+          [
+           "B",
+           "Bicycle"
+          ],
+          [
+           "C",
+           "On foot"
+          ],
+          [
+           "D",
+           "Bicycle, On foot"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "5 > 10 is false. 5 >= 5 is true, so Bicycle appears and the ELSE is skipped.",
+        "code": [
+         "INPUT Weight",
+         "IF Weight > 10 THEN",
+         "    OUTPUT \"Van\"",
+         "ELSE IF Weight >= 5 THEN",
+         "    OUTPUT \"Bicycle\"",
+         "ELSE",
+         "    OUTPUT \"On foot\"",
+         "END IF"
+        ],
+        "run": {
+         "code": [
+          "INPUT Weight",
+          "IF Weight > 10 THEN",
+          "    OUTPUT \"Van\"",
+          "ELSE IF Weight >= 5 THEN",
+          "    OUTPUT \"Bicycle\"",
+          "ELSE",
+          "    OUTPUT \"On foot\"",
+          "END IF"
+         ],
+         "inputs": [
+          5
+         ]
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "A quiz gives 3 stars for 20 or more points. It gives 2 stars for 12 to 19. The rest get 1 star. All the conditions use >=. Which one should be checked first?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Points >= 12"
+          ],
+          [
+           "B",
+           "Points >= 20"
+          ],
+          [
+           "C",
+           "Points >= 19"
+          ],
+          [
+           "D",
+           "Points >= 1"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "Check 20 or more first. If Points >= 12 came first, a score of 25 would get only 2 stars."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "kicker": "Part 2: Choosing",
+   "title": "IF inside IF, and using AND",
+   "goal": "I can follow an IF inside another IF, and join two conditions with AND.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Who can bake today?",
+      "lead": "A baker must be 11 or over and must have an apron. Y means yes and N means no. Choose both answers, then press Next.",
+      "code": [
+       "INPUT Age",
+       "INPUT Apron",
+       "IF Age >= 11 THEN",
+       "    IF Apron = \"Y\" THEN",
+       "        OUTPUT \"You can bake today\"",
+       "    ELSE",
+       "        OUTPUT \"Get an apron first\"",
+       "    END IF",
+       "ELSE",
+       "    OUTPUT \"Join the junior class\"",
+       "END IF"
+      ],
+      "ask": [
+       {
+        "label": "Age",
+        "start": 12
+       },
+       {
+        "label": "Apron",
+        "start": "N",
+        "opts": [
+         "Y",
+         "N"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "say": [
+      "One IF sits inside another. This is called a [[nested IF|1]]. Here the inside question is only asked when the outside one is true.",
+      "An inside IF can also sit under the outside ELSE. Then it is only asked when the outside one is false.",
+      "Each END IF closes the nearest IF that is still open. So line 8 closes line 4, and line 11 closes line 3."
+     ]
+    },
+    {
+     "run": {
+      "title": "Two conditions on one line",
+      "lead": "This program uses AND. Both conditions must be true. Try different answers, then press Next.",
+      "code": [
+       "INPUT Age",
+       "INPUT Apron",
+       "IF (Age >= 11) AND (Apron = \"Y\") THEN",
+       "    OUTPUT \"You can bake today\"",
+       "ELSE",
+       "    OUTPUT \"Not today\"",
+       "END IF"
+      ],
+      "ask": [
+       {
+        "label": "Age",
+        "start": 12
+       },
+       {
+        "label": "Apron",
+        "start": "N",
+        "opts": [
+         "Y",
+         "N"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "say": [
+      "AND is shorter. But everybody who cannot bake sees the same message, Not today.",
+      "The nested IF tells each baker what is wrong. One is too young. Another needs an apron.",
+      "Joining with OR is different. OR needs at least one of the two conditions to be true."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Two doors at a concert hall",
+      "lines": [
+       "Say this hall has two doors. At the first door, somebody checks your ticket.",
+       "Only people with a ticket reach the second door, where bags are checked.",
+       "Without a ticket, nobody even looks in your bag."
+      ],
+      "match": [
+       [
+        "The first door",
+        "The outside IF"
+       ],
+       [
+        "The second door",
+        "The inside IF"
+       ],
+       [
+        "Turned away at the first door",
+        "The outside ELSE"
+       ]
+      ],
+      "breaks": "There is one difference. A person can go and get a ticket and come back. The program checks once and then ends.",
+      "heads": [
+       "Concert hall",
+       "Program"
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "guess",
+      "title": "What does the oven screen show?",
+      "lead": "Temp is how hot the oven is. Timer is the minutes left. Say what appears each time.",
+      "rounds": [
+       {
+        "code": [
+         "INPUT Temp",
+         "INPUT Timer",
+         "IF Temp >= 180 THEN",
+         "    IF Timer = 0 THEN",
+         "        OUTPUT \"Take the cake out\"",
+         "    ELSE",
+         "        OUTPUT \"Leave it in\"",
+         "    END IF",
+         "ELSE",
+         "    OUTPUT \"Turn the oven up\"",
+         "END IF"
+        ],
+        "in": [
+         180,
+         5
+        ],
+        "q": "Temp is 180 and Timer is 5. What appears?",
+        "opts": [
+         "Take the cake out",
+         "Leave it in",
+         "Turn the oven up"
+        ],
+        "a": "Leave it in",
+        "hint": "Is 180 >= 180? If yes, ask the inside question. Is 5 equal to 0?",
+        "why": "The outside condition is true. The inside one is false, so the line under the inside ELSE runs."
+       },
+       {
+        "code": [
+         "INPUT Temp",
+         "INPUT Timer",
+         "IF Temp >= 180 THEN",
+         "    IF Timer = 0 THEN",
+         "        OUTPUT \"Take the cake out\"",
+         "    ELSE",
+         "        OUTPUT \"Leave it in\"",
+         "    END IF",
+         "ELSE",
+         "    OUTPUT \"Turn the oven up\"",
+         "END IF"
+        ],
+        "in": [
+         150,
+         0
+        ],
+        "q": "Temp is 150 and Timer is 0. What appears?",
+        "opts": [
+         "Take the cake out",
+         "Leave it in",
+         "Turn the oven up"
+        ],
+        "a": "Turn the oven up",
+        "hint": "Is 150 >= 180? If no, the inside question is never asked.",
+        "why": "The outside condition is false, so the inside IF is skipped. The line under the outside ELSE runs."
+       },
+       {
+        "code": [
+         "INPUT Temp",
+         "INPUT Timer",
+         "IF Temp >= 180 THEN",
+         "    IF Timer = 0 THEN",
+         "        OUTPUT \"Take the cake out\"",
+         "    ELSE",
+         "        OUTPUT \"Leave it in\"",
+         "    END IF",
+         "ELSE",
+         "    OUTPUT \"Turn the oven up\"",
+         "END IF"
+        ],
+        "in": [
+         200,
+         0
+        ],
+        "q": "Temp is 200 and Timer is 0. What appears?",
+        "opts": [
+         "Take the cake out",
+         "Leave it in",
+         "Turn the oven up"
+        ],
+        "a": "Take the cake out",
+        "hint": "Check the outside question first, then the inside one.",
+        "why": "Both conditions are true, so the line inside both IFs runs."
+       }
+      ],
+      "done": "Start at the outside condition. Its answer tells you which part of the program to read next."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Nested IF",
+        "say": "Check the outside condition first. Give the inside IF its own END IF, before the outside IF is finished.",
+        "src": "2025 Q6(a) and 2026 Q9(c) mark schemes",
+        "points": [
+         "The outside ELSE is often used for an error message, such as Wrong size typed."
+        ]
+       },
+       {
+        "head": "Conditions joined by AND",
+        "say": "Both conditions must be true. Write each one in full, such as Mark >= 5 AND Mark <= 6.",
+        "src": "2021 Q3(a) mark scheme",
+        "points": [
+         "Do not write Mark >= 5 AND <= 6. The name is needed both times."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "A swimming pool asks how many lengths you can swim, and if you have a cap. The user types 9 and N. What appears?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Deep pool"
+          ],
+          [
+           "B",
+           "Small pool"
+          ],
+          [
+           "C",
+           "Get a cap"
+          ],
+          [
+           "D",
+           "Deep pool, Get a cap"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "9 >= 10 is false, so the outside ELSE runs. Cap is not Y, so the inside ELSE runs.",
+        "code": [
+         "INPUT Lengths",
+         "INPUT Cap",
+         "IF Lengths >= 10 THEN",
+         "    OUTPUT \"Deep pool\"",
+         "ELSE",
+         "    IF Cap = \"Y\" THEN",
+         "        OUTPUT \"Small pool\"",
+         "    ELSE",
+         "        OUTPUT \"Get a cap\"",
+         "    END IF",
+         "END IF"
+        ],
+        "run": {
+         "code": [
+          "INPUT Lengths",
+          "INPUT Cap",
+          "IF Lengths >= 10 THEN",
+          "    OUTPUT \"Deep pool\"",
+          "ELSE",
+          "    IF Cap = \"Y\" THEN",
+          "        OUTPUT \"Small pool\"",
+          "    ELSE",
+          "        OUTPUT \"Get a cap\"",
+          "    END IF",
+          "END IF"
+         ],
+         "inputs": [
+          9,
+          "N"
+         ]
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "A bus fare is half price for ages 5 to 15, including 5 and 15. Which condition is right?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Age >= 5 AND Age <= 15"
+          ],
+          [
+           "B",
+           "Age > 5 AND Age < 15"
+          ],
+          [
+           "C",
+           "Age >= 5 OR Age <= 15"
+          ],
+          [
+           "D",
+           "Age <= 5 AND Age >= 15"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 0
+        },
+        "why": "The age must be 5 or more and also 15 or less. With OR, every age would pass. Age 40 is 5 or more, so it would pass."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "kicker": "Part 3: Repeating",
+   "title": "FOR loops: repeat a set number of times",
+   "goal": "I can say how many times a FOR loop runs and what its counter holds.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Ice four buns",
+      "lead": "Press Next. Watch the variable called i. It changes by itself each time. The loop repeats line 2.",
+      "code": [
+       "FOR i = 1 TO 4",
+       "    OUTPUT \"Ice bun \", i",
+       "END FOR",
+       "OUTPUT \"All done\""
+      ],
+      "inputs": [],
+      "notes": {
+       "4": "i has been 4, so the loop has ended. The program moves on to the line after END FOR."
+      }
+     }
+    },
+    {
+     "say": [
+      "Repeating lines is called [[iteration|1]]. The variable i is the [[loop counter|1]]. It goes up by 1 each time round.",
+      "The counter can have any name, such as i, n or Bun.",
+      "Use a FOR loop when you know how many times to repeat."
+     ]
+    },
+    {
+     "run": {
+      "title": "Counting from 0",
+      "lead": "A loop can also start at 0. Press Next and count how many times it goes round.",
+      "code": [
+       "FOR i = 0 TO 4",
+       "    OUTPUT i * 10",
+       "END FOR"
+      ],
+      "inputs": []
+     }
+    },
+    {
+     "say": [
+      "The counter was 0, 1, 2, 3 and 4. That is 5 times round, because 0 counts as one of them."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Lengths in a swimming lesson",
+      "lines": [
+       "The teacher says: swim 4 lengths.",
+       "You count each length as you start it. One, two, three, four.",
+       "After length 4 you stop and climb out."
+      ],
+      "match": [
+       [
+        "Swim one length",
+        "The lines inside the loop"
+       ],
+       [
+        "The number you are counting",
+        "The loop counter"
+       ],
+       [
+        "Stopping after length 4",
+        "The loop ends after the number after TO"
+       ]
+      ],
+      "breaks": "There is one difference. A swimmer can lose count. A FOR loop always counts correctly.",
+      "heads": [
+       "Pool",
+       "Program"
+      ],
+      "img": {
+       "src": "t4-s6-pool.jpg",
+       "alt": "An indoor swimming pool divided into lanes. Someone is swimming in one of the lanes.",
+       "cap": "One length is a swim from one end of the pool to the other.",
+       "credit": "Photo: www.localfitness.com.au, CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Indoor_Swimming_Pool.JPG"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "ice",
+      "title": "The icing machine",
+      "lead": "The machine ices one bun each time the loop goes round. Set where i starts and stops, then run it.",
+      "n": 12,
+      "done": "You set the start and the end of a FOR loop. The loop runs for the start number, the end number and every number between them.",
+      "levels": [
+       {
+        "ask": "Ice every bun.",
+        "from": 1,
+        "to": 12,
+        "hint": "The first bun is number 1 and the last bun is number 12."
+       },
+       {
+        "ask": "Ice only buns 4 to 9.",
+        "from": 4,
+        "to": 9,
+        "hint": "The loop starts at the first bun you want. The number after TO is the last bun you want."
+       },
+       {
+        "ask": "Ice only the last 3 buns.",
+        "from": 10,
+        "to": 12,
+        "hint": "The last bun is 12. Count back: 12, 11, 10. That is 3 buns."
+       }
+      ]
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Iteration",
+        "say": "Iteration means executing lines of code repeatedly.",
+        "src": "2019 Q4 mark scheme",
+        "points": [
+         "A FOR loop uses a counter to control how many times the lines run.",
+         "Another loop, called WHILE, uses a condition. You meet it on a later screen."
+        ]
+       },
+       {
+        "head": "Bounded loop",
+        "say": "A FOR loop is bounded. That means the number of repeats is set before it starts.",
+        "src": "2021 Q7 mark scheme"
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "What does this program show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "2, 3, 4, 5"
+          ],
+          [
+           "B",
+           "5, 6, 7, 8"
+          ],
+          [
+           "C",
+           "5, 6, 7"
+          ],
+          [
+           "D",
+           "3, 6, 9, 12"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "n is 2, 3, 4 and 5. Each time, 3 is added before the value is shown.",
+        "code": [
+         "FOR n = 2 TO 5",
+         "    OUTPUT n + 3",
+         "END FOR"
+        ],
+        "run": {
+         "code": [
+          "FOR n = 2 TO 5",
+          "    OUTPUT n + 3",
+          "END FOR"
+         ],
+         "inputs": []
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "How many times does the loop FOR k = 3 TO 8 go round?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "3"
+          ],
+          [
+           "B",
+           "5"
+          ],
+          [
+           "C",
+           "6"
+          ],
+          [
+           "D",
+           "8"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "k is 3, 4, 5, 6, 7 and 8. That is 6 values, so the loop goes round 6 times."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "kicker": "Part 3: Repeating",
+   "title": "WHILE loops: repeat until something changes",
+   "goal": "I can follow WHILE loops and DO WHILE loops, and say when they stop.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Warm the oven to 180 degrees",
+      "lead": "This loop does not count. It checks the temperature before each time round. Press Next.",
+      "code": [
+       "Temp = 60",
+       "WHILE Temp < 180",
+       "    Temp = Temp + 40",
+       "END WHILE",
+       "OUTPUT \"Put the cake in\""
+      ],
+      "inputs": []
+     }
+    },
+    {
+     "say": [
+      "A [[WHILE loop|1]] checks its condition **before** each time round.",
+      "True means run the lines inside, then check again. False means go to the line after END WHILE.",
+      "If the condition is false at the very start, the lines inside never run."
+     ]
+    },
+    {
+     "run": {
+      "title": "Check at the end instead",
+      "lead": "This is a [[DO WHILE loop|1]]. The condition is at the bottom, so it is checked last. Press Next.",
+      "code": [
+       "Stirs = 0",
+       "DO",
+       "    Stirs = Stirs + 1",
+       "    OUTPUT Stirs",
+       "WHILE Stirs < 3",
+       "OUTPUT \"Stop stirring\""
+      ],
+      "inputs": []
+     }
+    },
+    {
+     "say": [
+      "A DO WHILE loop checks **after** the lines have run. True means go back up to DO. False means stop.",
+      "So the lines inside always run at least once. Imagine Stirs started at 5. The program would add 1 and show 6. Then 6 < 3 is false, so it would stop.",
+      "WHILE is at the end of this loop, so there is no END WHILE."
+     ]
+    },
+    {
+     "say": [
+      "Look back at the oven program. A line inside the loop changes Temp, so the condition can become false.",
+      "If Temp never went up, Temp < 180 would stay true. The loop would never stop. This is called an [[infinite loop|1]]."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Filling a bath",
+      "lines": [
+       "You turn on the tap and keep checking the water.",
+       "While it is not deep enough, you leave the tap running.",
+       "When it is deep enough, you turn off the tap. You did not know how many minutes it would take."
+      ],
+      "match": [
+       [
+        "Is the water too low?",
+        "The condition"
+       ],
+       [
+        "Leave the tap running",
+        "The lines inside the loop"
+       ],
+       [
+        "The water getting deeper",
+        "The value that changes"
+       ]
+      ],
+      "breaks": "There is one difference. You might forget to check the water. A loop never forgets to check its condition.",
+      "heads": [
+       "Bath",
+       "Program"
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "oven",
+      "title": "Set the oven",
+      "lead": "Pick the condition that makes the loop stop at the right temperature. Then run it and watch.",
+      "done": "A WHILE loop goes round while its condition is true. It stops the first time the condition is false.",
+      "levels": [
+       {
+        "ask": "The oven starts at 20 degrees. Stop it at exactly 180.",
+        "start": 20,
+        "step": 40,
+        "target": 180,
+        "a": 1,
+        "hint": "The loop must go round at 140 and stop at 180. Which condition is true for 140 and false for 180?",
+        "opts": [
+         [
+          "Temp > 180",
+          "20 > 180 is false at the start. The loop never ran, so the oven stayed cold."
+         ],
+         [
+          "Temp < 180",
+          "The loop kept going while Temp was less than 180. At 180 the condition was false, so it stopped."
+         ],
+         [
+          "Temp <= 180",
+          "At 180 the condition was still true. The loop ran once more and the oven went to 220."
+         ]
+        ]
+       },
+       {
+        "ask": "The cake is out. The oven is at 200 degrees. Cool it to exactly 40.",
+        "start": 200,
+        "step": -40,
+        "target": 40,
+        "a": 2,
+        "hint": "The loop must go round at 80 and stop at 40. Which condition is true for 80 and false for 40?",
+        "opts": [
+         [
+          "Temp < 40",
+          "200 < 40 is false at the start. The loop never ran, so the oven stayed hot."
+         ],
+         [
+          "Temp >= 40",
+          "At 40 the condition was still true. The loop ran once more and Temp went to 0."
+         ],
+         [
+          "Temp > 40",
+          "The loop kept going while Temp was greater than 40. At 40 the condition was false, so it stopped."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "WHILE and DO WHILE",
+        "say": "Both are unbounded loops. That means the number of repeats is not known before they start.",
+        "src": "2021 Q7 mark scheme",
+        "points": [
+         "Asking for a password until it is right is an example. Nobody knows how many tries it takes.",
+         "WHILE checks the condition first, so its lines may never run.",
+         "DO WHILE checks the condition last, so its lines run at least once."
+        ]
+       },
+       {
+        "head": "A wrong condition",
+        "say": "If the condition can never become false, the loop will continue to run. It is an infinite loop.",
+        "src": "2025 Q2(c) mark scheme"
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "What does this program show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "10, 7, 4"
+          ],
+          [
+           "B",
+           "7, 4"
+          ],
+          [
+           "C",
+           "7, 4, 1"
+          ],
+          [
+           "D",
+           "7"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "10 > 4 is true, so Eggs becomes 7. 7 > 4 is true, so Eggs becomes 4. 4 > 4 is false, so it stops. The screen shows 7, then 4.",
+        "code": [
+         "Eggs = 10",
+         "WHILE Eggs > 4",
+         "    Eggs = Eggs - 3",
+         "    OUTPUT Eggs",
+         "END WHILE"
+        ],
+        "run": {
+         "code": [
+          "Eggs = 10",
+          "WHILE Eggs > 4",
+          "    Eggs = Eggs - 3",
+          "    OUTPUT Eggs",
+          "END WHILE"
+         ],
+         "inputs": []
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "Count is 9. A program reaches a DO WHILE loop with the condition Count < 5 at the bottom. How many times do the lines inside run? Nothing inside changes Count.",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "None"
+          ],
+          [
+           "B",
+           "Once"
+          ],
+          [
+           "C",
+           "5 times"
+          ],
+          [
+           "D",
+           "It never stops"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "The lines run once before the condition is checked. Then 9 < 5 is false, so the loop stops."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "kicker": "Part 3: Repeating",
+   "title": "A loop inside a loop",
+   "goal": "I can follow a loop inside a loop and count how often the inside lines run.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Two trays with three buns on each",
+      "lead": "Press Next. For each tray, the inside loop goes all the way round.",
+      "code": [
+       "FOR Tray = 1 TO 2",
+       "    FOR Bun = 1 TO 3",
+       "        OUTPUT \"Tray \", Tray, \" Bun \", Bun",
+       "    END FOR",
+       "    OUTPUT \"Tray full\"",
+       "END FOR"
+      ],
+      "inputs": [],
+      "notes": {
+       "4": "Bun has been 3, so the inside loop is finished for this tray."
+      }
+     }
+    },
+    {
+     "say": [
+      "This is called a [[nested loop|1]]. The inside loop runs from start to end for every single step of the outside loop.",
+      "There were 2 trays with 3 buns on each. So line 3 ran 2 * 3 = 6 times.",
+      "Tray full is outside the inside loop. It appeared 2 times, once for each tray."
+     ]
+    },
+    {
+     "picture": {
+      "title": "The hands of a clock",
+      "lines": [
+       "In one hour, the minute hand goes all the way round. The hour hand moves on by one number.",
+       "Then the minute hand starts again for the next hour.",
+       "In 2 hours the minute hand goes round twice."
+      ],
+      "match": [
+       [
+        "The hour hand",
+        "The outside loop"
+       ],
+       [
+        "The minute hand",
+        "The inside loop"
+       ],
+       [
+        "Back to the top for a new hour",
+        "The inside counter goes back to its start"
+       ]
+      ],
+      "breaks": "There is one difference. The hour hand moves slowly all the time. The outside counter only changes when the inside loop has finished.",
+      "heads": [
+       "Clock",
+       "Program"
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "trays",
+      "title": "Fill the trays",
+      "lead": "The outside loop chooses the tray. The inside loop puts buns on it. Set both numbers, then run it.",
+      "done": "The outside loop makes the trays. The inside loop fills each one. Trays times buns on each tray gives all the buns. So 3 trays of 6 is 18.",
+      "levels": [
+       {
+        "ask": "Make 2 trays with 4 buns on each.",
+        "rows": 2,
+        "cols": 4,
+        "hint": "The outside number is how many trays. The inside number is how many buns on one tray."
+       },
+       {
+        "ask": "Make 5 trays with 2 buns on each.",
+        "rows": 5,
+        "cols": 2,
+        "hint": "The outside number is how many trays. The inside number is how many buns on one tray."
+       },
+       {
+        "ask": "Make 18 buns, with 6 on each tray.",
+        "rows": 3,
+        "cols": 6,
+        "hint": "How many sixes make 18?"
+       }
+      ]
+     }
+    },
+    {
+     "run": {
+      "title": "Use both counters in a sum",
+      "lead": "This program adds the two counters together. Col is short for column. Press Next and watch Row and Col.",
+      "code": [
+       "FOR Row = 1 TO 2",
+       "    FOR Col = 1 TO 3",
+       "        OUTPUT Row + Col",
+       "    END FOR",
+       "END FOR"
+      ],
+      "inputs": []
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Nested loops",
+        "say": "Keep the outside counter still. Run the inside loop from start to end. Move the outside counter on by 1. Then run the inside loop again.",
+        "src": "2025 Q2(b) mark scheme",
+        "points": [
+         "A trace table question gives you a table. Fill in one row each time the inside loop goes round.",
+         "Remember to count 0. A loop from 0 to 4 goes round 5 times."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "dry-run",
+        "stem": "Fill in what the inside line shows each time. The first row is done for you.",
+        "code": [
+         "FOR A = 1 TO 2",
+         "    FOR B = 1 TO 3",
+         "        OUTPUT A * 10 + B",
+         "    END FOR",
+         "END FOR"
+        ],
+        "surface": {
+         "kind": "trace",
+         "head": [
+          "A",
+          "B",
+          "OUTPUT"
+         ],
+         "given": [
+          [
+           "1",
+           "1",
+           "11"
+          ],
+          [
+           "1",
+           "2",
+           null
+          ],
+          [
+           "1",
+           "3",
+           null
+          ],
+          [
+           "2",
+           "1",
+           null
+          ],
+          [
+           "2",
+           "2",
+           null
+          ],
+          [
+           "2",
+           "3",
+           null
+          ]
+         ],
+         "rows": 6
+        },
+        "key": {
+         "answer": [
+          [
+           "1",
+           "1",
+           "11"
+          ],
+          [
+           "1",
+           "2",
+           "12"
+          ],
+          [
+           "1",
+           "3",
+           "13"
+          ],
+          [
+           "2",
+           "1",
+           "21"
+          ],
+          [
+           "2",
+           "2",
+           "22"
+          ],
+          [
+           "2",
+           "3",
+           "23"
+          ]
+         ]
+        },
+        "why": "A stays the same while B goes 1, 2, 3. Multiply first, then add. For A = 2 and B = 1, 2 * 10 + 1 = 21.",
+        "run": {
+         "code": [
+          "FOR A = 1 TO 2",
+          "    FOR B = 1 TO 3",
+          "        OUTPUT A * 10 + B",
+          "    END FOR",
+          "END FOR"
+         ],
+         "inputs": []
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "The outside loop goes round 4 times. Each time, the inside loop goes round 5 times. How many times do the inside lines run?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "5"
+          ],
+          [
+           "B",
+           "9"
+          ],
+          [
+           "C",
+           "20"
+          ],
+          [
+           "D",
+           "45"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "The inside lines run 5 times for each time the outside loop goes round. 4 * 5 = 20."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "kicker": "Part 3: Repeating",
+   "title": "Running totals and counting",
+   "goal": "I can use a loop to add up values and count the ones I want.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Money raised at three stalls",
+      "lead": "The loop reads the money from each stall. Total keeps the sum so far. Press Next.",
+      "code": [
+       "Total = 0",
+       "FOR i = 1 TO 3",
+       "    INPUT Money",
+       "    Total = Total + Money",
+       "END FOR",
+       "OUTPUT Total"
+      ],
+      "inputs": [
+       20,
+       35,
+       10
+      ],
+      "notes": {
+       "1": "Total starts at 0, because no money has been added yet."
+      }
+     }
+    },
+    {
+     "say": [
+      "Total = Total + Money takes the old total and adds the new amount. The answer goes back into Total. This is a [[running total|1]].",
+      "Total = 0 gives Total its first value. This is called [[initialising|1]] the variable.",
+      "OUTPUT comes after END FOR, so the total is shown once. Inside the loop it would be shown every time."
+     ]
+    },
+    {
+     "run": {
+      "title": "Count the stalls that did well",
+      "lead": "This program counts the stalls that raised £20 or more. Press Next and watch Count.",
+      "code": [
+       "Count = 0",
+       "FOR i = 1 TO 3",
+       "    INPUT Money",
+       "    IF Money >= 20 THEN",
+       "        Count = Count + 1",
+       "    END IF",
+       "END FOR",
+       "OUTPUT Count"
+      ],
+      "inputs": [
+       20,
+       35,
+       10
+      ]
+     }
+    },
+    {
+     "say": [
+      "A total adds the value. A count adds 1.",
+      "The three stalls raised £20, £35 and £10. The total was 65. The count was 2."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Counting people at a door",
+      "lines": [
+       "Somebody at the door of a show has a clicker. It starts at 0.",
+       "Each time a person comes in, the clicker is pressed once.",
+       "At the end, the number on the clicker says how many people came."
+      ],
+      "match": [
+       [
+        "Set the clicker to 0",
+        "Count = 0"
+       ],
+       [
+        "Press once for each person",
+        "Count = Count + 1"
+       ],
+       [
+        "Read the clicker at the end",
+        "OUTPUT Count"
+       ]
+      ],
+      "breaks": "There is one difference. A clicker can only add 1. A running total can add any number.",
+      "heads": [
+       "Clicker",
+       "Program"
+      ],
+      "img": {
+       "src": "t4-s9-clicker.jpg",
+       "alt": "A small black hand counter with a silver lever on top. The number in its window is 0042.",
+       "cap": "A clicker. Each press of the button adds 1. This one has been pressed 42 times.",
+       "credit": "Photo: Storye book, CC BY 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Hand_tally_and_knitting_row_counter_007.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "build",
+      "title": "Steps for charity",
+      "lead": "Four friends walk for charity. The program reads the steps each one walked. Then it shows the total and the average.",
+      "job": "Build a program that reads 4 numbers, then shows the total and then the average.",
+      "lines": [
+       {
+        "id": "a",
+        "t": "Total = 0"
+       },
+       {
+        "id": "b",
+        "t": "FOR i = 1 TO 4"
+       },
+       {
+        "id": "c",
+        "t": "INPUT Steps"
+       },
+       {
+        "id": "d",
+        "t": "Total = Total + Steps"
+       },
+       {
+        "id": "e",
+        "t": "END FOR"
+       },
+       {
+        "id": "f",
+        "t": "Average = Total / 4"
+       },
+       {
+        "id": "g",
+        "t": "OUTPUT Total"
+       },
+       {
+        "id": "h",
+        "t": "OUTPUT Average"
+       },
+       {
+        "id": "i",
+        "t": "Total = Steps"
+       },
+       {
+        "id": "j",
+        "t": "Total = Total + 1"
+       }
+      ],
+      "need": 8,
+      "hints": [
+       "Total must hold 0 before the loop adds to it.",
+       "The loop goes round once for each friend. There are 4 friends.",
+       "Inside the loop, read the steps first. Then add them to the total.",
+       "The average needs every number added first. Should Average = Total / 4 go before or after END FOR?",
+       "Show the total first, then the average."
+      ],
+      "done": "Your loop reads each number and adds it on. The average is worked out once, after the loop has ended.",
+      "tests": [
+       {
+        "in": [
+         10,
+         20,
+         30,
+         40
+        ],
+        "out": "100, 25"
+       },
+       {
+        "in": [
+         5,
+         5,
+         5,
+         5
+        ],
+        "out": "20, 5"
+       },
+       {
+        "in": [
+         100,
+         0,
+         50,
+         50
+        ],
+        "out": "200, 50"
+       }
+      ],
+      "inHead": "Steps"
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Total in a loop",
+        "say": "Set the total to 0 before the loop. Add each value inside the loop. Output after the loop.",
+        "src": "2019 Q2(c), 2024 Q7(c) and 2025 Q8(b) mark schemes",
+        "points": [
+         "In the output line, use the same name you added into, such as OUTPUT Total."
+        ]
+       },
+       {
+        "head": "The three constructs",
+        "say": "A construct is a way of controlling which lines run. Sequence runs all the lines in order. Selection uses a condition to choose lines. Iteration repeats lines.",
+        "src": "2019 Q4 and 2021 Q7 mark schemes",
+        "points": [
+         "Sequence example: INPUT a price, then OUTPUT it.",
+         "Selection example: an IF.",
+         "Iteration example: a FOR loop or a WHILE loop."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "The user types 4, then 9, then 6. What appears?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "1"
+          ],
+          [
+           "B",
+           "2"
+          ],
+          [
+           "C",
+           "3"
+          ],
+          [
+           "D",
+           "15"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "9 and 6 are greater than 5, so Count goes up twice. It counts how many, so it does not add the goals.",
+        "code": [
+         "Count = 0",
+         "FOR i = 1 TO 3",
+         "    INPUT Goals",
+         "    IF Goals > 5 THEN",
+         "        Count = Count + 1",
+         "    END IF",
+         "END FOR",
+         "OUTPUT Count"
+        ],
+        "run": {
+         "code": [
+          "Count = 0",
+          "FOR i = 1 TO 3",
+          "    INPUT Goals",
+          "    IF Goals > 5 THEN",
+          "        Count = Count + 1",
+          "    END IF",
+          "END FOR",
+          "OUTPUT Count"
+         ],
+         "inputs": [
+          4,
+          9,
+          6
+         ]
+        }
+       },
+       {
+        "form": "match",
+        "stem": "Match each example to the construct it shows.",
+        "surface": {
+         "kind": "match",
+         "left": [
+          "Read a name, then show the name",
+          "IF Age > 16 THEN",
+          "WHILE Lives > 0"
+         ],
+         "right": [
+          "Iteration",
+          "Sequence",
+          "Selection"
+         ],
+         "heads": [
+          "Example",
+          "Construct"
+         ]
+        },
+        "key": {
+         "answer": [
+          1,
+          2,
+          0
+         ]
+        },
+        "why": "One line after another is sequence. IF chooses, so it is selection. WHILE repeats, so it is iteration."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "kicker": "Part 4: Lists of values",
+   "title": "Arrays: many values, one name",
+   "goal": "I can say what an array is and use an index to reach one value.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Buns sold on four days",
+      "lead": "All four numbers are stored under one name. Press Next.",
+      "code": [
+       "buns = [12, 8, 20, 15]",
+       "OUTPUT buns[0]",
+       "OUTPUT buns[2]",
+       "buns[1] = 10",
+       "OUTPUT buns[1]"
+      ],
+      "inputs": [],
+      "notes": {
+       "1": "The array buns is set up with 4 values. The small numbers under them count from 0.",
+       "2": "buns[0] is the first value. 12 appears on the screen.",
+       "3": "buns[2] is the third value. 20 appears on the screen.",
+       "4": "10 replaces the 8 in buns[1]. The other values stay the same."
+      }
+     }
+    },
+    {
+     "say": [
+      "An [[array|1]] stores many values under one name. Each place in it is called an [[element|1]].",
+      "The number in square brackets is the [[index|1]]. It says which element you want.",
+      "The first index is 0. So an array with 4 elements has the indexes 0, 1, 2 and 3."
+     ]
+    },
+    {
+     "run": {
+      "title": "What if the index is too big?",
+      "lead": "The same array has 4 elements. This program asks for buns[4]. Press Next.",
+      "code": [
+       "buns = [12, 8, 20, 15]",
+       "OUTPUT buns[3]",
+       "OUTPUT buns[4]"
+      ],
+      "inputs": [],
+      "notes": {
+       "2": "buns[3] is the last value. 15 appears on the screen."
+      }
+     }
+    },
+    {
+     "say": [
+      "There is no buns[4], because the 4 indexes are 0, 1, 2 and 3. Asking for index 4 stops the program with an error.",
+      "Every value in an array has the same data type, such as all whole numbers. A name is text, so it cannot go in that array."
+     ]
+    },
+    {
+     "picture": {
+      "title": "A row of lockers",
+      "lines": [
+       "Look at the bottom row of lockers. Imagine each locker is one space that holds one thing.",
+       "Telling a friend to open the lockers is not enough. You tell them to open locker 2.",
+       "The number tells you exactly which door to go to."
+      ],
+      "match": [
+       [
+        "The whole row of lockers",
+        "The array"
+       ],
+       [
+        "One locker",
+        "One element"
+       ],
+       [
+        "The number on the door",
+        "The index"
+       ]
+      ],
+      "breaks": "There is one difference. Lockers are often numbered from 1. An array is numbered from 0.",
+      "heads": [
+       "Corridor",
+       "Program"
+      ],
+      "img": {
+       "src": "t4-s10-lockers.jpg",
+       "alt": "A school corridor with a long row of blue lockers down one side.",
+       "cap": "A row of school lockers. Every locker has its own place in the row.",
+       "credit": "Photo: Bearas, CC BY 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:School_lockers_JSG.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "index",
+      "title": "Find the right space",
+      "lead": "This tray is a new array called buns. Each space is one element. Click the space each question asks for.",
+      "values": [
+       14,
+       6,
+       9,
+       21,
+       17,
+       30
+      ],
+      "done": "The index is the number of the space, counted from 0. The value is what the space holds.",
+      "rounds": [
+       {
+        "ask": "Click the element with index 0.",
+        "at": 0,
+        "why": "Index 0 is the first element. It holds 14.",
+        "hint": "Counting starts at 0, so index 0 is the first space."
+       },
+       {
+        "ask": "Which space does this line read?",
+        "code": "OUTPUT buns[3]",
+        "at": 3,
+        "why": "Count 0, 1, 2, 3. buns[3] is the fourth space. It holds 21.",
+        "hint": "Point at the first space and say 0. Then count on until you say 3."
+       },
+       {
+        "ask": "Which space does this line change?",
+        "code": "buns[1] = 25",
+        "at": 1,
+        "why": "buns[1] is the second space. Its 6 is replaced by 25.",
+        "hint": "The number in the square brackets is the index. 25 is only the new value."
+       },
+       {
+        "ask": "Which space is the last element of this array?",
+        "at": 5,
+        "why": "There are 6 elements, so the last index is 5.",
+        "hint": "Count the spaces from 0. Which one do you reach last?"
+       }
+      ]
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "What is an array?",
+        "say": "An array stores a set of values of the same data type under one name.",
+        "src": "2024 Q7(a) mark scheme"
+       },
+       {
+        "head": "How do you reach one value?",
+        "say": "Use the array name followed by the index of the element, such as buns[2].",
+        "src": "2021 Q4(a) and 2024 Q7(a) mark schemes"
+       },
+       {
+        "head": "Why use an array?",
+        "say": "The values are stored together in memory, so they are faster to process, update or delete.",
+        "src": "2021 Q4(a) mark scheme",
+        "points": [
+         "One name holds many values, so you need fewer variables. You do not need Day1, Day2, Day3 and Day4.",
+         "A loop can go through all the values."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "What does this program show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "2"
+          ],
+          [
+           "B",
+           "7"
+          ],
+          [
+           "C",
+           "9"
+          ],
+          [
+           "D",
+           "5"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "goals[2] was changed to 4. goals[3] is 5, because the first index is 0. 4 + 5 = 9.",
+        "code": [
+         "goals = [3, 0, 2, 5, 1]",
+         "goals[2] = 4",
+         "OUTPUT goals[2] + goals[3]"
+        ],
+        "run": {
+         "code": [
+          "goals = [3, 0, 2, 5, 1]",
+          "goals[2] = 4",
+          "OUTPUT goals[2] + goals[3]"
+         ],
+         "inputs": []
+        }
+       },
+       {
+        "form": "tf",
+        "stem": "An array called ages holds 6 whole numbers. Is each sentence true or false?",
+        "surface": {
+         "kind": "tf",
+         "rows": [
+          "The first element is ages[1].",
+          "The last element is ages[5].",
+          "The values can be changed while the program is running.",
+          "One element could hold a name such as Cara."
+         ],
+         "vals": [
+          "TRUE",
+          "FALSE"
+         ]
+        },
+        "key": {
+         "answer": [
+          "FALSE",
+          "TRUE",
+          "TRUE",
+          "FALSE"
+         ]
+        },
+        "why": "The indexes are 0 to 5. The values can change, but they must all be whole numbers. Cara is text."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "kicker": "Part 4: Lists of values",
+   "title": "Going through an array with a loop",
+   "goal": "I can use a loop to add up, reset or count the values in an array.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Add up the buns",
+      "lead": "The loop counter i is also used as the index. Press Next and watch which element is read.",
+      "code": [
+       "buns = [12, 8, 20]",
+       "Total = 0",
+       "FOR i = 0 TO 2",
+       "    Total = Total + buns[i]",
+       "END FOR",
+       "OUTPUT Total"
+      ],
+      "inputs": []
+     }
+    },
+    {
+     "say": [
+      "When i is 0, buns[i] means buns[0]. Next time round it means buns[1]. So one line can reach every element.",
+      "There are 3 elements, so the loop goes from 0 to 2. The last index is always one less than the number of elements."
+     ]
+    },
+    {
+     "run": {
+      "title": "Set every value back to 0",
+      "lead": "This one uses a WHILE loop. The program must add 1 to X itself. Press Next.",
+      "code": [
+       "buns = [12, 8, 20]",
+       "X = 0",
+       "WHILE X < 3",
+       "    buns[X] = 0",
+       "    X = X + 1",
+       "END WHILE"
+      ],
+      "inputs": []
+     }
+    },
+    {
+     "say": [
+      "You could write WHILE X <= 2 instead. X would still be 0, 1 and 2.",
+      "X = X + 1 moves on to the next element. Without it, X would stay 0. The loop would never end."
+     ]
+    },
+    {
+     "run": {
+      "title": "Count the busy days",
+      "lead": "This program counts the days with 10 buns or more. Press Next.",
+      "code": [
+       "buns = [12, 8, 20]",
+       "Busy = 0",
+       "FOR i = 0 TO 2",
+       "    IF buns[i] >= 10 THEN",
+       "        Busy = Busy + 1",
+       "    END IF",
+       "END FOR",
+       "OUTPUT Busy"
+      ],
+      "inputs": []
+     }
+    },
+    {
+     "picture": {
+      "title": "Watering a row of plants",
+      "lines": [
+       "You stand at the first plant with a watering can.",
+       "You water that plant, then take one step along to the next.",
+       "At the end of the row you stop. Every plant has had a turn."
+      ],
+      "match": [
+       [
+        "One plant",
+        "One element"
+       ],
+       [
+        "Which plant you are at",
+        "The index"
+       ],
+       [
+        "One step along",
+        "The counter goes up by 1"
+       ]
+      ],
+      "breaks": "There is one difference. You might skip a plant. This loop reaches every element.",
+      "heads": [
+       "Garden",
+       "Program"
+      ],
+      "img": {
+       "src": "t4-s11-watering-can.jpg",
+       "alt": "A metal watering can on the edge of a garden bed with small plants behind it.",
+       "cap": "One watering can is enough for the whole row, because you move along.",
+       "credit": "Photo: Shixart1985, CC BY 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Old_metal_watering_can_resting_on_a_garden_edge_in_a_greenhouse.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "build",
+      "title": "Books borrowed from the library",
+      "lead": "The array borrowed holds the books taken out on 5 days. They are 12, 30, 8, 25 and 40. The first is day 0.",
+      "job": "Show the day number of each day with more than 20 books. Then show the total number of books for all 5 days.",
+      "lines": [
+       {
+        "id": "a",
+        "t": "Total = 0"
+       },
+       {
+        "id": "b",
+        "t": "FOR i = 0 TO 4"
+       },
+       {
+        "id": "c",
+        "t": "Total = Total + borrowed[i]"
+       },
+       {
+        "id": "d",
+        "t": "IF borrowed[i] > 20 THEN"
+       },
+       {
+        "id": "e",
+        "t": "OUTPUT i"
+       },
+       {
+        "id": "f",
+        "t": "END IF"
+       },
+       {
+        "id": "g",
+        "t": "END FOR"
+       },
+       {
+        "id": "h",
+        "t": "OUTPUT Total"
+       },
+       {
+        "id": "x",
+        "t": "FOR i = 1 TO 5"
+       },
+       {
+        "id": "y",
+        "t": "Total = borrowed[i]"
+       }
+      ],
+      "need": 8,
+      "hints": [
+       "Total must hold 0 before the loop adds to it.",
+       "There are 5 elements and the first index is 0. What is the last index?",
+       "Inside the loop, add borrowed[i] to Total. Then check if borrowed[i] is more than 20.",
+       "OUTPUT i shows the day number. Which lines should it go between?",
+       "The total is only ready when the loop has ended."
+      ],
+      "done": "One loop did two jobs. It added every value, and it picked out the busy days.",
+      "tests": [
+       {
+        "in": [],
+        "out": "1, 3, 4, 115"
+       }
+      ],
+      "before": [
+       "borrowed = [12, 30, 8, 25, 40]"
+      ]
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Loop through an array",
+        "say": "Start the counter at 0. Use the counter as the index inside the square brackets.",
+        "src": "2022 Q7(a) and 2025 Q8(b) mark schemes",
+        "points": [
+         "For 5 elements, use FOR i = 0 TO 4.",
+         "With WHILE, use i < 5 or i <= 4, and add 1 to i inside the loop."
+        ]
+       },
+       {
+        "head": "Where does the output go?",
+        "say": "A total or a count goes after the loop, so it is shown once.",
+        "src": "2024 Q7(c) and 2025 Q8(b) mark schemes",
+        "points": [
+         "To show some of the items, put the OUTPUT inside the IF, inside the loop."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "What does this program show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "21"
+          ],
+          [
+           "B",
+           "17"
+          ],
+          [
+           "C",
+           "19"
+          ],
+          [
+           "D",
+           "3"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "The loop starts at index 1, so it misses the first value, 4. 9 + 6 + 2 = 17.",
+        "code": [
+         "laps = [4, 9, 6, 2]",
+         "Total = 0",
+         "FOR i = 1 TO 3",
+         "    Total = Total + laps[i]",
+         "END FOR",
+         "OUTPUT Total"
+        ],
+        "run": {
+         "code": [
+          "laps = [4, 9, 6, 2]",
+          "Total = 0",
+          "FOR i = 1 TO 3",
+          "    Total = Total + laps[i]",
+          "END FOR",
+          "OUTPUT Total"
+         ],
+         "inputs": []
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "An array holds 12 temperatures. Which loop reaches every element?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "FOR i = 0 TO 12"
+          ],
+          [
+           "B",
+           "FOR i = 1 TO 12"
+          ],
+          [
+           "C",
+           "FOR i = 0 TO 11"
+          ],
+          [
+           "D",
+           "FOR i = 1 TO 11"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "The first index is 0. With 12 elements, the last index is 11."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "kicker": "Part 4: Lists of values",
+   "title": "Finding the biggest and the smallest",
+   "goal": "I can write a loop that finds the highest or lowest value in an array.",
+   "blocks": [
+    {
+     "run": {
+      "title": "The best score",
+      "lead": "The program keeps the best score so far. Press Next and watch Highest.",
+      "code": [
+       "scores = [6, 9, 4, 12]",
+       "Highest = scores[0]",
+       "FOR i = 1 TO 3",
+       "    IF scores[i] > Highest THEN",
+       "        Highest = scores[i]",
+       "    END IF",
+       "END FOR",
+       "OUTPUT Highest"
+      ],
+      "inputs": [],
+      "notes": {
+       "2": "The first score is the best so far, because no others have been looked at yet."
+      }
+     }
+    },
+    {
+     "say": [
+      "Highest starts as the first value, scores[0]. So the loop can start at i = 1, the second value.",
+      "Each other value is compared with Highest. A bigger value takes its place.",
+      "To find the smallest, change the > sign to <."
+     ]
+    },
+    {
+     "run": {
+      "title": "The smallest score",
+      "lead": "This version starts Lowest at 100, because no score can be more than 100. Press Next.",
+      "code": [
+       "scores = [6, 9, 4]",
+       "Lowest = 100",
+       "X = 0",
+       "DO",
+       "    IF scores[X] < Lowest THEN",
+       "        Lowest = scores[X]",
+       "    END IF",
+       "    X = X + 1",
+       "WHILE X < 3",
+       "OUTPUT Lowest"
+      ],
+      "inputs": []
+     }
+    },
+    {
+     "say": [
+      "Starting with the first value in the array always works.",
+      "For the lowest, you can also start with a number bigger than every value. For marks out of 100, use 100.",
+      "For the highest, you can also start with 0 if every value is more than 0."
+     ]
+    },
+    {
+     "picture": {
+      "title": "The tallest sunflower",
+      "lines": [
+       "Think of a row of sunflowers. You walk along it with a stick.",
+       "You mark the height of the first one on the stick.",
+       "When you meet a taller one, you move the mark up. At the end, the mark shows the tallest."
+      ],
+      "match": [
+       [
+        "The mark on the stick",
+        "The variable Highest"
+       ],
+       [
+        "Is this one taller?",
+        "The condition"
+       ],
+       [
+        "Move the mark up",
+        "Highest = scores[i]"
+       ]
+      ],
+      "breaks": "There is one difference. You can often see the tallest quickly. A program must compare them one at a time.",
+      "heads": [
+       "Garden",
+       "Program"
+      ],
+      "img": {
+       "src": "t4-s12-sunflower.jpg",
+       "alt": "One sunflower in front of a house. It is much taller than the plants around it.",
+       "cap": "A tall sunflower in a garden.",
+       "credit": "Photo: Tony Alter, CC BY 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Tall_Sunflower_Now_Open_(3836441735).jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "champ",
+      "title": "Keep the best so far",
+      "lead": "You are the program. Look at each card and decide if the variable should change.",
+      "done": "You started with the first value and compared every other value once. An equal value is not bigger, so nothing changed.",
+      "rounds": [
+       {
+        "ask": "Find the highest score.",
+        "values": [
+         14,
+         11,
+         18,
+         16,
+         25
+        ],
+        "name": "Highest"
+       },
+       {
+        "ask": "Find the lowest time in seconds.",
+        "values": [
+         52,
+         48,
+         60,
+         45,
+         47
+        ],
+        "low": 1,
+        "name": "Lowest"
+       },
+       {
+        "ask": "Find the highest score. Look out for two that are equal.",
+        "values": [
+         30,
+         30,
+         28,
+         41,
+         39
+        ],
+        "name": "Highest"
+       }
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "build",
+      "title": "The longest jump",
+      "lead": "The array jumps holds four long jumps in centimetres: 240, 310, 325 and 290.",
+      "job": "Build a program that finds the longest jump, then shows it.",
+      "lines": [
+       {
+        "id": "a",
+        "t": "Highest = jumps[0]"
+       },
+       {
+        "id": "b",
+        "t": "FOR i = 1 TO 3"
+       },
+       {
+        "id": "c",
+        "t": "IF jumps[i] > Highest THEN"
+       },
+       {
+        "id": "d",
+        "t": "Highest = jumps[i]"
+       },
+       {
+        "id": "e",
+        "t": "END IF"
+       },
+       {
+        "id": "f",
+        "t": "END FOR"
+       },
+       {
+        "id": "g",
+        "t": "OUTPUT Highest"
+       },
+       {
+        "id": "x",
+        "t": "IF jumps[i] < Highest THEN"
+       },
+       {
+        "id": "y",
+        "t": "jumps[i] = Highest"
+       }
+      ],
+      "need": 7,
+      "hints": [
+       "Highest needs a value before the loop starts. Which line gives it the first jump?",
+       "The first jump is already stored. The loop goes through the other three.",
+       "Inside the loop, ask if this jump is longer than the highest so far.",
+       "If it is longer, store this jump in Highest. The name being changed goes on the left.",
+       "Close the IF, then close the loop. Show the answer once, at the end."
+      ],
+      "done": "Highest started at 240. It changed to 310, then to 325. The 290 did not replace it.",
+      "tests": [
+       {
+        "in": [],
+        "out": "325"
+       }
+      ],
+      "before": [
+       "jumps = [240, 310, 325, 290]"
+      ]
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Highest value",
+        "say": "Start with the first value. Compare each other value with the highest so far. If it is bigger, store it.",
+        "src": "2023 Q9(b) mark scheme",
+        "points": [
+         "Use one variable name all the way through, such as Highest."
+        ]
+       },
+       {
+        "head": "Lowest value",
+        "say": "Start Lowest at the first value, or at a number bigger than every value. Use < in the condition.",
+        "src": "2024 Q7(c) mark scheme"
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "The variable Changes counts how many times Highest gets a new value inside the loop. What does the program show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "1"
+          ],
+          [
+           "B",
+           "2"
+          ],
+          [
+           "C",
+           "3"
+          ],
+          [
+           "D",
+           "15"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "10 is bigger than 7, then 15 is bigger than 10. So Changes goes up twice. The 3 and the 8 change nothing.",
+        "code": [
+         "pages = [7, 3, 10, 8, 15]",
+         "Highest = pages[0]",
+         "Changes = 0",
+         "FOR i = 1 TO 4",
+         "    IF pages[i] > Highest THEN",
+         "        Highest = pages[i]",
+         "        Changes = Changes + 1",
+         "    END IF",
+         "END FOR",
+         "OUTPUT Changes"
+        ],
+        "run": {
+         "code": [
+          "pages = [7, 3, 10, 8, 15]",
+          "Highest = pages[0]",
+          "Changes = 0",
+          "FOR i = 1 TO 4",
+          "    IF pages[i] > Highest THEN",
+          "        Highest = pages[i]",
+          "        Changes = Changes + 1",
+          "    END IF",
+          "END FOR",
+          "OUTPUT Changes"
+         ],
+         "inputs": []
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "A program finds the smallest number in an array. It starts with Lowest = 0. All the numbers are more than 0. What will it show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "The smallest number"
+          ],
+          [
+           "B",
+           "The first number"
+          ],
+          [
+           "C",
+           "0"
+          ],
+          [
+           "D",
+           "The biggest number"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "No number in the array is less than 0, so Lowest never changes. It is still 0 at the end."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "kicker": "Part 5: Sorting and searching",
+   "title": "Bubble sort: swap the neighbours",
+   "goal": "I can show how a bubble sort changes a list, one pass at a time.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "p4pass",
+      "title": "Four scores, smallest first",
+      "lead": "A bubble sort compares two values that are side by side. It swaps them if they are out of order. Press Next.",
+      "steps": [
+       "The scores are 6, 2, 9 and 4. They need to go from smallest to largest.",
+       "Pass 1 starts at the left. Is 6 > 2? Yes. They are out of order.",
+       "6 and 2 swap places.",
+       "Move along one place. Is 6 > 9? No. They stay where they are.",
+       "Move along again. Is 9 > 4? Yes. 9 and 4 swap places.",
+       "Pass 1 is finished. 9 is the largest value, so it moved to the right-hand end. It is now in its final place.",
+       "Pass 2 starts at the left again. Is 2 > 6? No. They stay.",
+       "Is 6 > 4? Yes. 6 and 4 swap places. Now 6 is in its final place too.",
+       "Pass 3 has one pair left. Is 2 > 4? No. Every score is in order."
+      ]
+     }
+    },
+    {
+     "say": [
+      "Values that are side by side are called [[adjacent|1]]. A bubble sort swaps adjacent values if they are out of order.",
+      "One trip along the list is called a [[pass|1]]. After pass 1, the largest value is at the end."
+     ]
+    },
+    {
+     "say": [
+      "Each pass puts one more value in its final place. So 4 values need 3 passes, and 5 values need 4.",
+      "Exam papers write this as n - 1 passes, where n is the number of values.",
+      "To sort from largest to smallest, swap when the left value is the smaller one."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Books on a shelf",
+      "lines": [
+       "You want the shelf to go from the shortest book to the tallest.",
+       "You look at the first two books. If the left one is taller, you swap them.",
+       "You move along and do the same again. The tallest book ends up on the right."
+      ],
+      "match": [
+       [
+        "Two books side by side",
+        "Adjacent values"
+       ],
+       [
+        "Once along the shelf",
+        "One pass"
+       ],
+       [
+        "The tallest book is at the end",
+        "The largest value is in place"
+       ]
+      ],
+      "breaks": "There is one difference. You could lift the tallest book straight to the end. A bubble sort only swaps neighbours.",
+      "heads": [
+       "Shelf",
+       "Bubble sort"
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "bubble",
+      "title": "You are the bubble sort",
+      "lead": "Look at the two yellow cards. Decide if they should swap.",
+      "done": "You compared neighbours and swapped the ones that were out of order. Each pass put one more value in its final place.",
+      "rounds": [
+       {
+        "ask": "Sort from smallest to largest.",
+        "values": [
+         5,
+         8,
+         3,
+         1
+        ]
+       },
+       {
+        "ask": "Sort from largest to smallest.",
+        "values": [
+         4,
+         7,
+         2,
+         9
+        ],
+        "desc": 1
+       }
+      ]
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "How a bubble sort works",
+        "say": "It compares adjacent elements and swaps them if they are out of order. It repeats this until the list is sorted.",
+        "src": "2022 Q5 and 2024 Q7(d) mark schemes",
+        "points": [
+         "After the first pass, the largest value is in its correct position.",
+         "A list of n values is fully sorted after n - 1 passes.",
+         "It is slow for a long list. 100 values can need thousands of comparisons."
+        ]
+       },
+       {
+        "head": "Showing the passes",
+        "say": "Work through the whole pass on paper first. Then write the list as it is when that pass ends.",
+        "src": "2019 Q12(b) and 2024 Q7(d) mark schemes"
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "dry-run",
+        "stem": "A bubble sort puts these values in order from smallest to largest: 8, 5, 9, 3. Fill in the list at the end of each pass.",
+        "surface": {
+         "kind": "trace",
+         "head": [
+          "",
+          "Place 1",
+          "Place 2",
+          "Place 3",
+          "Place 4"
+         ],
+         "given": [
+          [
+           "Start",
+           "8",
+           "5",
+           "9",
+           "3"
+          ],
+          [
+           "Pass 1",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Pass 2",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Pass 3",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         "rows": 4
+        },
+        "key": {
+         "answer": [
+          [
+           "Start",
+           "8",
+           "5",
+           "9",
+           "3"
+          ],
+          [
+           "Pass 1",
+           "5",
+           "8",
+           "3",
+           "9"
+          ],
+          [
+           "Pass 2",
+           "5",
+           "3",
+           "8",
+           "9"
+          ],
+          [
+           "Pass 3",
+           "3",
+           "5",
+           "8",
+           "9"
+          ]
+         ]
+        },
+        "why": "Pass 1 swaps 8 with 5, then 9 with 3. That gives 5, 8, 3, 9. Pass 2 swaps 8 with 3. That gives 5, 3, 8, 9. Pass 3 swaps 5 with 3. That gives 3, 5, 8, 9."
+       },
+       {
+        "form": "mcq",
+        "stem": "A list of 20 values is sorted from smallest to largest with a bubble sort. What is true after the first pass?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "The smallest value is first"
+          ],
+          [
+           "B",
+           "The list is sorted"
+          ],
+          [
+           "C",
+           "The largest value is last"
+          ],
+          [
+           "D",
+           "Nothing has moved"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "When the largest value is on the left of a pair, it swaps. So it moves to the end in the first pass."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "kicker": "Part 5: Sorting and searching",
+   "title": "The swap and the bubble sort program",
+   "goal": "I can swap two values, and say what each loop in a bubble sort does.",
+   "blocks": [
+    {
+     "run": {
+      "title": "A swap that goes wrong",
+      "lead": "A should end up as 3 and B should end up as 7. Press Next.",
+      "code": [
+       "A = 7",
+       "B = 3",
+       "A = B",
+       "B = A"
+      ],
+      "inputs": [],
+      "notes": {
+       "3": "The 3 in B is copied into A. The 7 has been replaced, so it is lost.",
+       "4": "A holds 3, so 3 is copied into B. Both now hold 3."
+      }
+     }
+    },
+    {
+     "run": {
+      "title": "A swap that works",
+      "lead": "This time a third variable keeps the 7 safe. Press Next.",
+      "code": [
+       "A = 7",
+       "B = 3",
+       "Temp = A",
+       "A = B",
+       "B = Temp"
+      ],
+      "inputs": [],
+      "notes": {
+       "3": "The 7 is copied into Temp. Now it is safe.",
+       "4": "The 3 is copied into A. A copy of the 7 is still in Temp.",
+       "5": "The 7 is copied from Temp into B. The swap is finished."
+      }
+     }
+    },
+    {
+     "say": [
+      "A swap always takes three lines. Temp is short for temporary, because it only holds the value for a moment."
+     ]
+    },
+    {
+     "run": {
+      "title": "The whole bubble sort",
+      "lead": "There are 3 values, so there are 2 passes. Press Next and watch the array change.",
+      "code": [
+       "numbers = [9, 6, 4]",
+       "FOR Pass = 1 TO 2",
+       "    FOR Y = 0 TO 1",
+       "        IF numbers[Y] > numbers[Y + 1] THEN",
+       "            Temp = numbers[Y]",
+       "            numbers[Y] = numbers[Y + 1]",
+       "            numbers[Y + 1] = Temp",
+       "        END IF",
+       "    END FOR",
+       "END FOR"
+      ],
+      "inputs": []
+     }
+    },
+    {
+     "say": [
+      "The outside loop counts the passes. The inside loop moves along the pairs.",
+      "numbers[Y] is one value. numbers[Y + 1] is the next one. When Y is 0, they are numbers[0] and numbers[1].",
+      "Y stops at 1 here. The last pair is numbers[1] and numbers[2]."
+     ]
+    },
+    {
+     "run": {
+      "title": "Making the inside loop shorter",
+      "lead": "The program above checks every pair in every pass. But the largest value is already in place after pass 1. This loop checks one pair fewer each time.",
+      "code": [
+       "n = 4",
+       "FOR X = 1 TO 3",
+       "    FOR Y = 0 TO n - X - 1",
+       "        OUTPUT \"Pass \", X, \" checks pair \", Y",
+       "    END FOR",
+       "END FOR"
+      ],
+      "inputs": [],
+      "notes": {
+       "1": "n is the number of values in the list. This list has 4 values."
+      }
+     }
+    },
+    {
+     "say": [
+      "X counts the passes. Pass 1 checks 3 pairs, pass 2 checks 2 pairs and pass 3 checks 1 pair.",
+      "This is called an efficient bubble sort, because it does fewer checks. The end of the inside loop is n - X - 1.",
+      "Here n is 4. In pass 1, 4 - 1 - 1 = 2, so Y goes 0, 1, 2. That is 3 pairs."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Swapping two drinks",
+      "lines": [
+       "The first glass is full of orange juice. The second glass is full of milk.",
+       "You want them the other way round, so you need a third glass.",
+       "Pour the juice into the empty third glass. Pour the milk into the first glass. Then pour the juice into the second glass."
+      ],
+      "match": [
+       [
+        "The juice and the milk",
+        "The two values"
+       ],
+       [
+        "The empty glass",
+        "Temp"
+       ],
+       [
+        "Pouring",
+        "An assignment"
+       ]
+      ],
+      "breaks": "There is one difference. Pouring empties the first glass. An assignment makes a copy, so the value you copy from stays where it is.",
+      "heads": [
+       "Kitchen",
+       "Program"
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "plates",
+      "title": "Swap the two plates",
+      "lead": "Click a plate to copy its cake. Then click a different plate to put the copy on it.",
+      "names": [
+       "A",
+       "B",
+       "Temp"
+      ],
+      "values": [
+       "Scone",
+       "Muffin"
+      ],
+      "ask": "Make A hold the muffin and B hold the scone.",
+      "why": "Temp = A, then A = B, then B = Temp. Nothing was lost.",
+      "done": "A copy went into Temp first. That is why neither cake was lost."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "The swap",
+        "say": "Temp = numbers[Y], then numbers[Y] = numbers[Y+1], then numbers[Y+1] = Temp.",
+        "src": "2023 Q9(c) and 2026 Q10(b) mark schemes",
+        "points": [
+         "Store the first value in Temp before it is replaced.",
+         "The last line always ends with Temp."
+        ]
+       },
+       {
+        "head": "The two loops",
+        "say": "The outside loop counts the passes. The inside loop goes through the pairs and holds the IF.",
+        "src": "2023 Q9(c) and 2026 Q10(b) mark schemes",
+        "points": [
+         "An efficient version makes the inside loop shorter in each pass. It ends at n - X - 1, where X counts the passes."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "Left holds 5 and Right holds 8. Which three lines swap them?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Left = Right, Right = Left, Temp = Left"
+          ],
+          [
+           "B",
+           "Temp = Left, Left = Right, Right = Temp"
+          ],
+          [
+           "C",
+           "Temp = Left, Right = Temp, Left = Right"
+          ],
+          [
+           "D",
+           "Temp = Right, Left = Temp, Right = Left"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "Left is kept safe in Temp first. Then Left takes the 8 and Right takes the 5 from Temp."
+       },
+       {
+        "form": "mcq",
+        "stem": "A bubble sort program sorts 6 values. The array starts at index 0. The inside loop compares list[Y] with list[Y + 1]. What is the biggest value Y can have in pass 1?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "3"
+          ],
+          [
+           "B",
+           "4"
+          ],
+          [
+           "C",
+           "5"
+          ],
+          [
+           "D",
+           "6"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "The last index is 5. The last pair is list[4] and list[5], so Y stops at 4."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "kicker": "Part 5: Sorting and searching",
+   "title": "Insertion sort: put each one in its place",
+   "goal": "I can show how an insertion sort builds a sorted list, one value at a time.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "p4ins",
+      "title": "Build a sorted part",
+      "lead": "An insertion sort takes the next value and puts it where it belongs. Press Next.",
+      "steps": [
+       "The scores are 6, 3, 8 and 5. They need to go from smallest to largest.",
+       "The sorted part starts with just the first value, 6. One value is always in order.",
+       "The next value is 3. It is smaller than 6, so 6 moves right and 3 goes in front.",
+       "The next value is 8. It is bigger than 6, so it stays where it is.",
+       "The next value is 5. It is smaller than 8 and smaller than 6. It is bigger than 3.",
+       "8 and 6 move right. 5 goes in between 3 and 6. Every score is in order."
+      ]
+     }
+    },
+    {
+     "say": [
+      "The sorted part is called the [[sorted sublist|1]]. A sublist is a part of a list. It starts with just the first value.",
+      "Each new value is compared with the values in the sorted sublist. Bigger values in the sorted sublist move right to make room."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Cards in your hand",
+      "lines": [
+       "You pick up playing cards from a pile, one at a time.",
+       "You keep the cards in your hand in order.",
+       "Each new card slides into its place among them."
+      ],
+      "match": [
+       [
+        "The cards in your hand",
+        "The sorted sublist"
+       ],
+       [
+        "The card you just picked up",
+        "The next value"
+       ],
+       [
+        "The gap you make for it",
+        "Bigger values move right"
+       ]
+      ],
+      "breaks": "There is one difference. Your hand and the pile are separate. An insertion sort keeps everything in the same array.",
+      "heads": [
+       "Card game",
+       "Insertion sort"
+      ],
+      "img": {
+       "src": "t4-s15-cards.jpg",
+       "alt": "A hand holding five playing cards in order: ace, 2, 3, 4 and 5.",
+       "cap": "Five cards in order. The ace counts as 1.",
+       "credit": "Photo: Ron Maijen, CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:AcetoFive.JPG"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "insert",
+      "title": "Slide the card in",
+      "lead": "The green cards are sorted. Click the gap where the yellow card belongs.",
+      "done": "Each card went straight to its place among the sorted ones. The list was in order when the last card went in.",
+      "rounds": [
+       {
+        "ask": "Sort from smallest to largest.",
+        "values": [
+         7,
+         4,
+         9,
+         2
+        ]
+       },
+       {
+        "ask": "Sort these five from smallest to largest.",
+        "values": [
+         12,
+         15,
+         8,
+         20,
+         10
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "How an insertion sort works",
+        "say": "The first element starts the sorted sublist. Each next value is compared with the sorted values and inserted in its correct position.",
+        "src": "2021 Q4(d) and 2022 Q5 mark schemes",
+        "points": [
+         "Items in the sorted sublist are shifted until the value is in the correct place.",
+         "It works well when the list is already partly sorted, because few values have to move.",
+         "It goes through the list only once. A bubble sort goes through it many times, so insertion sort is more efficient."
+        ]
+       },
+       {
+        "head": "Showing the steps",
+        "say": "Write the whole list after each value is inserted. Copy the values that have not been reached yet.",
+        "src": "2026 Q10(a) mark scheme"
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "dry-run",
+        "stem": "An insertion sort puts these values in order from smallest to largest: 9, 4, 7, 2. Fill in the list after each value is inserted.",
+        "surface": {
+         "kind": "trace",
+         "head": [
+          "",
+          "Place 1",
+          "Place 2",
+          "Place 3",
+          "Place 4"
+         ],
+         "given": [
+          [
+           "Start",
+           "9",
+           "4",
+           "7",
+           "2"
+          ],
+          [
+           "Insert 4",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Insert 7",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Insert 2",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         "rows": 4
+        },
+        "key": {
+         "answer": [
+          [
+           "Start",
+           "9",
+           "4",
+           "7",
+           "2"
+          ],
+          [
+           "Insert 4",
+           "4",
+           "9",
+           "7",
+           "2"
+          ],
+          [
+           "Insert 7",
+           "4",
+           "7",
+           "9",
+           "2"
+          ],
+          [
+           "Insert 2",
+           "2",
+           "4",
+           "7",
+           "9"
+          ]
+         ]
+        },
+        "why": "4 goes before 9. That gives 4, 9, 7, 2. Then 7 goes between 4 and 9. That gives 4, 7, 9, 2. Then 2 goes to the front. That gives 2, 4, 7, 9."
+       },
+       {
+        "form": "match",
+        "stem": "Match each sentence to the sort it describes. You will use one sort twice.",
+        "surface": {
+         "kind": "match",
+         "left": [
+          "Swaps values that are side by side",
+          "Puts each value into a sorted sublist",
+          "The largest value is in place after the first pass"
+         ],
+         "right": [
+          "Bubble sort",
+          "Insertion sort"
+         ],
+         "heads": [
+          "Sentence",
+          "Sort"
+         ]
+        },
+        "key": {
+         "answer": [
+          0,
+          1,
+          0
+         ]
+        },
+        "why": "A bubble sort works with neighbours and moves the largest value to the end. An insertion sort builds up a sorted sublist."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "kicker": "Part 5: Sorting and searching",
+   "title": "Searching: linear and binary",
+   "goal": "I can describe a linear search and a binary search, and say when to use them.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "p4line",
+      "title": "Linear search: one after another",
+      "lead": "The cards are in no order. The program is looking for 27. Press Next.",
+      "steps": [
+       "The program starts at the first card.",
+       "Is 14 the one? No. Move to the next card.",
+       "Is 3 the one? No. Move on.",
+       "Is 9 the one? No. Move on.",
+       "Is 27 the one? Yes. It was found after looking at 4 cards."
+      ]
+     }
+    },
+    {
+     "say": [
+      "A [[linear search|1]] checks each item in turn until it finds the target. The [[target|1]] is the value you are looking for.",
+      "It works on any list, sorted or not."
+     ]
+    },
+    {
+     "anim": {
+      "scene": "p4half",
+      "title": "Binary search: start in the middle",
+      "lead": "These cards are sorted. The program is looking for 27 again. Press Next.",
+      "steps": [
+       "There are 7 cards, from smallest to largest.",
+       "Look at the middle card. 14 is less than 27.",
+       "So 27 must be on the right. The left half and the 14 are not needed now.",
+       "Look at the middle card of the 3 that are left. 31 is more than 27.",
+       "So 27 must be to the left of 31. Only one card remains.",
+       "Is 27 the one? Yes. It was found after looking at 3 cards."
+      ]
+     }
+    },
+    {
+     "say": [
+      "A [[binary search|1]] looks at the [[midpoint|1]], which is the middle item. Then it throws away the half that cannot hold the target.",
+      "It only works if the list is sorted. In an unsorted list, the target could be in either half.",
+      "If there are two middle items, either one can be used. In 3, 5, 8, 9 the middle items are 5 and 8."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Looking up a word",
+      "lines": [
+       "You want the word gate in a big dictionary. The words are in order, from A to Z.",
+       "You open it at a page of E words. G comes after E, so you ignore every page before this one.",
+       "You open the middle of what is left. You do the same again and again until you find the word."
+      ],
+      "match": [
+       [
+        "The word you want",
+        "The target"
+       ],
+       [
+        "The page you open",
+        "The midpoint"
+       ],
+       [
+        "The half you ignore",
+        "Items that cannot be the target"
+       ]
+      ],
+      "breaks": "There is one difference. You might open the book near G. A binary search always goes to the middle.",
+      "heads": [
+       "Dictionary",
+       "Binary search"
+      ],
+      "img": {
+       "src": "t4-s16-dictionary.jpg",
+       "alt": "A very large dictionary lying open near the middle.",
+       "cap": "A big dictionary, open near the middle.",
+       "credit": "Photo: Cullen328, CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Compact_Oxford_English_Dictionary_2.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "search",
+      "title": "Find the recipe card",
+      "lead": "Click the card the search would look at next.",
+      "done": "Each look in a binary search removed about half the cards. A linear search only removed one card at a time.",
+      "rounds": [
+       {
+        "ask": "Use a linear search to find 42. The cards are not sorted.",
+        "values": [
+         18,
+         7,
+         33,
+         42,
+         25,
+         11,
+         50
+        ],
+        "find": 42,
+        "mode": "line",
+        "why": "A linear search checks every card before the target."
+       },
+       {
+        "ask": "Use a binary search to find 42. The cards are sorted.",
+        "values": [
+         7,
+         11,
+         18,
+         25,
+         33,
+         42,
+         50
+        ],
+        "find": 42,
+        "mode": "half",
+        "why": "Two looks were enough, because the first look removed half the cards."
+       },
+       {
+        "ask": "Use a binary search to find 9. The cards are sorted.",
+        "values": [
+         4,
+         9,
+         15,
+         22,
+         28,
+         36,
+         41,
+         47,
+         53,
+         60,
+         64,
+         71,
+         78,
+         85,
+         90
+        ],
+        "find": 9,
+        "mode": "half",
+        "why": "15 cards needed only a few looks."
+       }
+      ]
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Linear search",
+        "say": "It compares each item in the list with the target value, one after another, until the value is found or the list ends.",
+        "src": "2024 Q7(e) mark scheme"
+       },
+       {
+        "head": "Binary search",
+        "say": "It finds the midpoint of a sorted list and compares it with the target. It keeps halving the list until there is a match or nothing is left.",
+        "src": "2019 Q12(b) and 2024 Q7(e) mark schemes",
+        "points": [
+         "The data must be sorted first.",
+         "It is more efficient, because it makes fewer comparisons than a linear search. 15 items become 7, then 3, then 1."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "match",
+        "stem": "Match each sentence to the search it describes.",
+        "surface": {
+         "kind": "match",
+         "left": [
+          "Works on a list in any order",
+          "Needs a sorted list",
+          "Looks at the midpoint first",
+          "Checks every item in turn"
+         ],
+         "right": [
+          "Linear search",
+          "Binary search"
+         ],
+         "heads": [
+          "Sentence",
+          "Search"
+         ]
+        },
+        "key": {
+         "answer": [
+          0,
+          1,
+          1,
+          0
+         ]
+        },
+        "why": "A linear search goes along one by one, so order does not matter. A binary search halves a sorted list."
+       },
+       {
+        "form": "mcq",
+        "stem": "A binary search looks for 20. The sorted list is 5, 8, 12, 20, 26, 31, 40, 44, 52. Which value does it look at first?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "5"
+          ],
+          [
+           "B",
+           "20"
+          ],
+          [
+           "C",
+           "26"
+          ],
+          [
+           "D",
+           "31"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "There are 9 values. The middle one is the fifth, which is 26."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "kicker": "Part 6: Text, functions and files",
+   "title": "Working with text",
+   "goal": "I can say what the common string functions do and work out what they give back.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Measure, join and cut",
+      "lead": "A piece of text is called a string. A function is a ready-made instruction. You put text in the brackets and it gives back an answer.",
+      "code": [
+       "First = \"Rose\"",
+       "Last = \"Quinn\"",
+       "OUTPUT LENGTH(First)",
+       "Full = CONCATENATE(First, \" \", Last)",
+       "OUTPUT Full",
+       "OUTPUT SUBSTRING(Last, 0, 3)",
+       "OUTPUT SUBSTRING(Last, 2, 3)"
+      ],
+      "inputs": [],
+      "notes": {
+       "3": "LENGTH counts the characters. Rose has 4, so 4 appears on the screen.",
+       "4": "CONCATENATE joins the strings. The space in quotes goes between the two names. The answer is stored in Full.",
+       "6": "SUBSTRING takes part of a string. The first number says where to start. The second says how many to take. Start at 0 and take 3 characters.",
+       "7": "Positions count from 0. Q is 0, u is 1 and i is 2. Start at 2 and take 3 characters."
+      }
+     }
+    },
+    {
+     "say": [
+      "A [[string|1]] is a piece of text. [[LENGTH|1]] counts the characters in it, and spaces count too.",
+      "[[CONCATENATE|1]] joins strings together. A number can be joined on too. No space is added unless you join one in.",
+      "[[SUBSTRING|1]] takes out part of a string. Positions count from 0, the same as an array."
+     ]
+    },
+    {
+     "run": {
+      "title": "Change, find and split",
+      "lead": "Here are four more functions. Press Next.",
+      "code": [
+       "Cake = \"Lemon tart\"",
+       "OUTPUT UPPER(Cake)",
+       "OUTPUT LOWER(Cake)",
+       "OUTPUT FIND(Cake, \"tart\")",
+       "Words = SPLIT(Cake, \" \")",
+       "OUTPUT Words[1]"
+      ],
+      "inputs": [],
+      "notes": {
+       "2": "UPPER changes every letter to a capital.",
+       "3": "LOWER changes every letter to a small letter.",
+       "4": "FIND looks for tart inside the string. Count from 0. Lemon uses 0 to 4 and the space is 5. So tart starts at 6.",
+       "5": "SPLIT cuts the string at the space. The parts are stored in an array.",
+       "6": "Words[0] is Lemon. Words[1] is the second part, tart."
+      }
+     }
+    },
+    {
+     "say": [
+      "Searching for text inside a string is called [[substring searching|1]]. FIND does this. It gives back the position.",
+      "[[SPLIT|1]] cuts one string into several, at a character such as a space or a comma."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Letter beads",
+      "lines": [
+       "A bracelet is made of letter beads on a thread. The order of the beads matters.",
+       "You can count the beads. You can tie two threads together to make one long one.",
+       "You can also cut out a short piece from the middle."
+      ],
+      "match": [
+       [
+        "Count the beads",
+        "LENGTH"
+       ],
+       [
+        "Tie two threads together",
+        "CONCATENATE"
+       ],
+       [
+        "Cut out a short piece",
+        "SUBSTRING"
+       ]
+      ],
+      "breaks": "There is one difference. Cutting a bracelet spoils it. SUBSTRING gives back a copy, so the old string is not changed.",
+      "heads": [
+       "Bracelet",
+       "Program"
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "text",
+      "title": "Which function did it?",
+      "lead": "Text goes in on the left. Choose the function that gives the answer on the right.",
+      "done": "Each function does one job. LENGTH counts, CONCATENATE joins, SUBSTRING takes a part and SPLIT cuts.",
+      "rounds": [
+       {
+        "ask": "What turns the text on the left into the number 6?",
+        "from": "Orange",
+        "to": "6",
+        "opts": [
+         "UPPER",
+         "LENGTH",
+         "SUBSTRING"
+        ],
+        "a": "LENGTH",
+        "why": "Orange has 6 characters.",
+        "hint": "The answer is a number. Which function counts?"
+       },
+       {
+        "ask": "What turns the two strings into one?",
+        "from": "book + shelf",
+        "to": "bookshelf",
+        "opts": [
+         "SPLIT",
+         "SUBSTRING",
+         "CONCATENATE"
+        ],
+        "a": "CONCATENATE",
+        "why": "The two strings were joined, with nothing between them.",
+        "hint": "Two strings became one. Which function joins?"
+       },
+       {
+        "ask": "What takes the first 3 characters?",
+        "from": "Saturday",
+        "to": "Sat",
+        "opts": [
+         "SUBSTRING",
+         "LENGTH",
+         "LOWER"
+        ],
+        "a": "SUBSTRING",
+        "why": "SUBSTRING started at position 0 and took 3 characters.",
+        "hint": "The answer is a part of the text. Which function takes a part?"
+       },
+       {
+        "ask": "What cuts this into an array of three strings?",
+        "from": "red,blue,green",
+        "to": "red | blue | green",
+        "opts": [
+         "CONCATENATE",
+         "SPLIT",
+         "UPPER"
+        ],
+        "a": "SPLIT",
+        "why": "The string was cut at each comma.",
+        "hint": "One string became several. Which function cuts?"
+       }
+      ]
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Name a string function and say what it does",
+        "say": "LENGTH counts the characters in a string. CONCATENATE joins strings together.",
+        "src": "2021 Q8(c) and 2026 Q3(b) mark schemes",
+        "points": [
+         "SUBSTRING extracts part of a string.",
+         "SPLIT cuts a string into parts.",
+         "UPPER changes text to capitals. LOWER changes it to small letters.",
+         "Substring searching checks if some text is inside a string. FIND does this."
+        ]
+       },
+       {
+        "head": "Say what the function does in this program",
+        "say": "Link your answer to the program in the question. For a password, LENGTH could check it has at least 8 characters.",
+        "src": "2023 Q5(b) mark scheme"
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "What does this program show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "NEW9"
+          ],
+          [
+           "B",
+           "New9"
+          ],
+          [
+           "C",
+           "NEW 9"
+          ],
+          [
+           "D",
+           "NEWCASTLE"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 0
+        },
+        "why": "The first 3 characters are New. UPPER makes them NEW. The town has 9 letters, and no space is added.",
+        "code": [
+         "Town = \"Newcastle\"",
+         "Code = SUBSTRING(Town, 0, 3)",
+         "Code = UPPER(Code)",
+         "Count = LENGTH(Town)",
+         "OUTPUT CONCATENATE(Code, Count)"
+        ],
+        "run": {
+         "code": [
+          "Town = \"Newcastle\"",
+          "Code = SUBSTRING(Town, 0, 3)",
+          "Code = UPPER(Code)",
+          "Count = LENGTH(Town)",
+          "OUTPUT CONCATENATE(Code, Count)"
+         ],
+         "inputs": []
+        }
+       },
+       {
+        "form": "match",
+        "stem": "Match each job to the function that does it.",
+        "surface": {
+         "kind": "match",
+         "left": [
+          "Check that a phone number has 11 digits",
+          "Join a first name to a last name",
+          "Take the last 4 characters of 25/12/2026",
+          "Cut a line of names at each comma"
+         ],
+         "right": [
+          "CONCATENATE",
+          "LENGTH",
+          "SPLIT",
+          "SUBSTRING"
+         ],
+         "heads": [
+          "Job",
+          "Function"
+         ]
+        },
+        "key": {
+         "answer": [
+          1,
+          0,
+          3,
+          2
+         ]
+        },
+        "why": "LENGTH counts, CONCATENATE joins, SUBSTRING takes one part and SPLIT cuts the whole string into parts."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "kicker": "Part 6: Text, functions and files",
+   "title": "Functions: code you can use again",
+   "goal": "I can say what a function is and give reasons for using one.",
+   "blocks": [
+    {
+     "run": {
+      "title": "How many trays are needed?",
+      "lead": "One tray holds 12 buns. The function is written once and used twice. Press Next and follow the yellow line.",
+      "code": [
+       "FUNCTION TraysFor(Buns)",
+       "    Trays = Buns / 12",
+       "    RETURN Trays",
+       "END FUNCTION",
+       "OUTPUT TraysFor(36)",
+       "OUTPUT TraysFor(60)"
+      ],
+      "inputs": []
+     }
+    },
+    {
+     "say": [
+      "A [[function|1]] is a named section of code that does one job. Its lines run only when it is [[called|1]].",
+      "The name in the brackets, Buns, is a [[parameter|1]]. It holds the value that is passed in. Here that was 36, then 60.",
+      "RETURN sends an answer back to the line that called it."
+     ]
+    },
+    {
+     "run": {
+      "title": "A function with two parameters",
+      "lead": "This function needs two values. They are passed in the same order as the names. Press Next.",
+      "code": [
+       "FUNCTION Price(Buns, Each)",
+       "    RETURN Buns * Each",
+       "END FUNCTION",
+       "OUTPUT Price(6, 2)",
+       "OUTPUT Price(10, 3)"
+      ],
+      "inputs": []
+     }
+    },
+    {
+     "say": [
+      "In Price(6, 2), the 6 goes into Buns and the 2 goes into Each. The function returns 6 * 2 = 12."
+     ]
+    },
+    {
+     "say": [
+      "LENGTH and UPPER are functions that are built into the language. A function the programmer writes is a [[user-defined function|1]]."
+     ]
+    },
+    {
+     "picture": {
+      "title": "A hot drinks machine",
+      "lines": [
+       "You press the button for hot chocolate and choose a size.",
+       "The machine does all the steps inside. You do not see them.",
+       "A drink comes out. The next person presses the same button and uses the same steps."
+      ],
+      "match": [
+       [
+        "Pressing the button",
+        "Calling the function"
+       ],
+       [
+        "The size you choose",
+        "The value passed in to the parameter"
+       ],
+       [
+        "The drink that comes out",
+        "The value returned"
+       ]
+      ],
+      "breaks": "There is one difference. A machine must be filled up again. A function never runs out.",
+      "heads": [
+       "Machine",
+       "Program"
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "guess",
+      "title": "Follow the call",
+      "lead": "Read each program and say what appears on the screen. Then watch it run.",
+      "rounds": [
+       {
+        "code": [
+         "FUNCTION Double(n)",
+         "    RETURN n * 2",
+         "END FUNCTION",
+         "OUTPUT Double(5)"
+        ],
+        "in": [],
+        "q": "What appears?",
+        "opts": [
+         "5",
+         "10",
+         "25"
+        ],
+        "a": "10",
+        "hint": "5 is passed into n. What is 5 * 2?",
+        "why": "n holds 5. The function returns 5 * 2, which is 10."
+       },
+       {
+        "code": [
+         "FUNCTION Cost(Tickets)",
+         "    RETURN Tickets * 4",
+         "END FUNCTION",
+         "OUTPUT Cost(3) + 2"
+        ],
+        "in": [],
+        "q": "What appears?",
+        "opts": [
+         "12",
+         "14",
+         "20"
+        ],
+        "a": "14",
+        "hint": "Work out Cost(3) first. Then add 2 to the answer.",
+        "why": "Cost(3) returns 12. Then 12 + 2 = 14."
+       },
+       {
+        "code": [
+         "FUNCTION Hello(Name)",
+         "    OUTPUT \"Hello \", Name",
+         "END FUNCTION",
+         "OUTPUT \"Start\""
+        ],
+        "in": [],
+        "q": "Is there a line that calls Hello? What appears?",
+        "opts": [
+         "Start",
+         "Hello Name, Start",
+         "Start, Hello Name"
+        ],
+        "a": "Start",
+        "hint": "The lines inside a function wait until something calls it.",
+        "why": "No line calls Hello. So the lines inside it never run."
+       }
+      ],
+      "done": "A function runs only when it is called. It works with the value it is given. It can send a value back."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "What is a function?",
+        "say": "A named section of code written to perform a specific task. It can have parameters and it can return a value.",
+        "src": "2022 Q7(b) mark scheme"
+       },
+       {
+        "head": "Why use functions?",
+        "say": "The code can be re-used, so it is only written once and called many times.",
+        "src": "2021 Q3(b), 2022 Q7(b) and 2023 Q4(c) mark schemes",
+        "points": [
+         "Each function can be tested on its own. You could test TraysFor with 36 and expect 3.",
+         "Errors are easier to find, because each function does one small job.",
+         "The program is easier to read, because the name says what the code does.",
+         "The program is easier to maintain, because a change is made in one place."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "What does this program show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "12"
+          ],
+          [
+           "B",
+           "19"
+          ],
+          [
+           "C",
+           "15"
+          ],
+          [
+           "D",
+           "60"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "Area(5, 3) passes 5 into Long and 3 into Wide, so it returns 15. Area(2, 2) returns 4. Then 15 + 4 = 19.",
+        "code": [
+         "FUNCTION Area(Long, Wide)",
+         "    RETURN Long * Wide",
+         "END FUNCTION",
+         "OUTPUT Area(5, 3) + Area(2, 2)"
+        ],
+        "run": {
+         "code": [
+          "FUNCTION Area(Long, Wide)",
+          "    RETURN Long * Wide",
+          "END FUNCTION",
+          "OUTPUT Area(5, 3) + Area(2, 2)"
+         ],
+         "inputs": []
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "A quiz program uses the same 9 lines in six different places. The programmer puts them in a function. What is the main benefit?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "The 9 lines will run faster"
+          ],
+          [
+           "B",
+           "The lines are written once and called six times"
+          ],
+          [
+           "C",
+           "The program no longer needs variables"
+          ],
+          [
+           "D",
+           "The user can change the code"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "The function is re-usable. If there is an error in it, it only has to be fixed in one place."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "kicker": "Part 6: Text, functions and files",
+   "title": "Files: keeping data when the program ends",
+   "goal": "I can say why programs use files and what they can do with them.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "p4file",
+      "title": "Why a variable is not enough",
+      "lead": "A program stores the best score in a variable called Best. Press Next.",
+      "steps": [
+       "The program is running. The best score, 47, is stored in memory. Nothing has been saved to the file.",
+       "The program is closed. Memory is emptied, so the 47 is lost.",
+       "The program is opened again. Best holds nothing.",
+       "This time the program writes 47 to a file before it closes.",
+       "The program is closed. Memory is empty again. The file still holds 47.",
+       "The program is opened again. It reads 47 from the file and stores it in Best."
+      ]
+     }
+    },
+    {
+     "say": [
+      "Variables and arrays are lost when a program ends. Data in a [[file|1]] is kept permanently, so it can be used next time."
+     ]
+    },
+    {
+     "side": {
+      "left": {
+       "title": "File functions for using a file",
+       "rows": [
+        "**Open** gets a file ready. You open it to read data or to add data.",
+        "**Read** copies data from the file into the program.",
+        "**Write** puts data from the program into the file. It can replace what was there.",
+        "**Append** adds data to the end. The old data stays.",
+        "**Close** finishes with the file, so the data is saved safely."
+       ]
+      },
+      "right": {
+       "title": "File functions for looking after files",
+       "rows": [
+        "**Create** makes a new, empty file.",
+        "**Delete** removes a whole file that is no longer needed."
+       ]
+      }
+     }
+    },
+    {
+     "picture": {
+      "title": "A whiteboard and a notebook",
+      "lines": [
+       "You work out a sum on a small whiteboard. At the end of class it is wiped clean.",
+       "You copy the answer into your notebook first.",
+       "Next week the whiteboard is blank, but the notebook still has the answer."
+      ],
+      "match": [
+       [
+        "The whiteboard",
+        "Memory"
+       ],
+       [
+        "The notebook",
+        "The file"
+       ],
+       [
+        "Copying into the notebook",
+        "Writing to the file"
+       ]
+      ],
+      "breaks": "There is one difference. You might remember the answer without looking. A program must read it from the file.",
+      "heads": [
+       "Classroom",
+       "Program"
+      ]
+     }
+    },
+    {
+     "play": {
+      "kind": "order",
+      "title": "Add a name to the club file",
+      "lead": "The user has typed the name of a new member. The program adds it to a file of names. Then it shows every name.",
+      "job": "Click the line that comes next. You can check when every line is placed.",
+      "lines": [
+       [
+        "Open the file to add data",
+        0,
+        "The new name is added first, so the first line opens the file to add data."
+       ],
+       [
+        "Append the new name",
+        0,
+        "Append adds to the end, so the old names stay."
+       ],
+       [
+        "Close the file after adding",
+        0,
+        "Closing the file keeps the new name safe."
+       ],
+       [
+        "Open the file to read data",
+        0,
+        "The file is closed, so it must be opened again."
+       ],
+       [
+        "Read every name and show it",
+        0,
+        "The names can be read once the file is open."
+       ],
+       [
+        "Close the file after reading",
+        0,
+        "A file is always closed when the program has finished with it."
+       ]
+      ],
+      "done": "Open the file, use it, then close it. That order is the same every time."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Why store data in a file?",
+        "say": "The data is kept permanently, so it is not lost when the program is closed. It can be used again later.",
+        "src": "2023 Q6(b) and 2026 Q8(d) mark schemes"
+       },
+       {
+        "head": "Name and describe two file functions",
+        "say": "Open gets a file ready to use. Append adds data to the end of an existing file.",
+        "src": "2021 Q5(b) and 2022 Q9(a) mark schemes",
+        "points": [
+         "Create makes a new file.",
+         "Read gets data from a file.",
+         "Write puts data into a file.",
+         "Close finishes with the file, so the data is saved."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "A file holds the names of 30 club members. A program must add one more and keep the 30. Which function should it use?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Create"
+          ],
+          [
+           "B",
+           "Append"
+          ],
+          [
+           "C",
+           "Read"
+          ],
+          [
+           "D",
+           "Delete"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "Append adds data to the end of an existing file. The 30 names stay where they are."
+       },
+       {
+        "form": "match",
+        "stem": "Match each job to the file function.",
+        "surface": {
+         "kind": "match",
+         "left": [
+          "Get the saved scores back into the program",
+          "Make a new file for a new school year",
+          "Finish with a file that is open",
+          "Put new scores in place of the old ones"
+         ],
+         "right": [
+          "Close",
+          "Create",
+          "Read",
+          "Write"
+         ],
+         "heads": [
+          "Job",
+          "Function"
+         ]
+        },
+        "key": {
+         "answer": [
+          2,
+          1,
+          0,
+          3
+         ]
+        },
+        "why": "Read brings data in and Write sends data out. Create makes a file and Close finishes with it."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

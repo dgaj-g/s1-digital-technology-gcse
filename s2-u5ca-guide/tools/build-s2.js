@@ -218,6 +218,12 @@ function chartCore() {
   if (!m || !/function chartMark\(/.test(m[1])) { console.error('judge.js: no CHART-CORE block'); process.exit(1); }
   return 'window.ThChartCore = (function () {\n' + m[1] + '\n  return { chartSlots: chartSlots, chartRead: chartRead, chartMark: chartMark };\n})();\n';
 }
+// the build-a-program marking (T4): the same arrangement
+function progCore() {
+  const j = need(path.join(process.env.U4_DIR || '/Users/damiengartland/Desktop/Claude Work/S2 U5CA Guide/_unit4_theory', 'proto', 'judge.js')), m = j.match(/\/\*PROG-CORE\*\/([\s\S]*?)\/\*PROG-END\*\//);
+  if (!m || !/function progMark\(/.test(m[1])) { console.error('judge.js: no PROG-CORE block'); process.exit(1); }
+  return 'window.ThProgCore = (function () {\n' + m[1] + '\n  return { progPlace: progPlace, progRead: progRead, progMark: progMark, progWorks: progWorks };\n})();\n';
+}
 const scripts = [
   ['content.js', contentJs],
   ['lessonview.js', need(path.join(A2, 'platform', 'lessonview.js'))],
@@ -227,8 +233,12 @@ const scripts = [
   ['cw.js', need(path.join(S2, 'src', 'cw.js'))],
   ['th-scenes.js', need(path.join(S2, 'src', 'th-scenes.js'))],
   ['th-scenes3.js', need(path.join(S2, 'src', 'th-scenes3.js'))],
+  ['th-scenes4.js', need(path.join(S2, 'src', 'th-scenes4.js'))],
   ['th-chart.js', chartCore() + need(path.join(S2, 'src', 'th-chart.js'))],
+  ['th-code-core.js', need(path.join(S2, 'src', 'th-code-core.js'))],
+  ['th-code.js', progCore() + need(path.join(S2, 'src', 'th-code.js'))],
   ['th-play3.js', need(path.join(S2, 'src', 'th-play3.js'))],
+  ['th-play4.js', need(path.join(S2, 'src', 'th-play4.js'))],
   ['th.js', need(path.join(S2, 'src', 'th.js'))],
   ['app.js', app],
   ['staff.js', staff],
@@ -281,7 +291,7 @@ tpl = swap('Code.gs.template', tpl, "  if (op === 'health') {\n    props = allPr
 tpl = swap('Code.gs.template', tpl, "  if (!realClass_(name)) return err_('unknown-class');\n", "  if (op === 'health') {\n    props = allProps_();\n    var bytes = storeBytes_(props), moved = 0;\n    if (isOwner_(email) && bytes > ARCHIVE_AT) { bytes = u4visitsTrim_(props); if (bytes > ARCHIVE_AT) moved = archive_(props); }\n    return ok_({ bytes: bytes, moved: moved });\n  }\n  if (!realClass_(name)) return err_('unknown-class');\n");
 tpl = swap('Code.gs.template', tpl, "  if (!realClass_(name)) return err_('unknown-class');\n", "  if (!realClass_(name)) return err_('unknown-class');\n  if (/^theory/.test(op)) return u4Staff_(req, email, name);\n");
 const U4 = process.env.U4_DIR || '/Users/damiengartland/Desktop/Claude Work/S2 U5CA Guide/_unit4_theory';
-const u4server = ['build/server/u4.gs', 'proto/bank.js', 'proto/rounds.js', 'proto/judge.js'].map((f) => '/* ---- ' + f + ' ---- */\n' + need(path.join(U4, f))).join('\n\n');
+const u4server = ['build/server/u4.gs', 'proto/bank.js', 'proto/rounds.js', 'proto/judge.js'].map((f) => '/* ---- ' + f + ' ---- */\n' + need(path.join(U4, f))).concat(['/* ---- src/th-code-core.js ---- */\n' + need(path.join(S2, 'src', 'th-code-core.js'))]).join('\n\n');
 const U4_DB = process.env.U4_DB || (u4server.match(/var U4_LIVE = '([^']+)'/) || [])[1];
 if (!U4_DB) { console.error('u4.gs: no U4_LIVE'); process.exit(1); }
 const u4strings = need(path.join(U4, 'strings-u4.json')), u4index = need(path.join(U4, 'theory', 'index.json'));
