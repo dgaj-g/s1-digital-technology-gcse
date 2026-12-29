@@ -629,7 +629,7 @@ body.is-th main,body.is-pair main,body.is-staff main{max-width:1420px}
 .scr .stage{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:16px;min-height:200px;overflow:hidden}
 .scr .anim .cap{font-size:20px;margin:12px 0 0;min-height:3em}
 .scr .ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 0;background:none;border:0;border-radius:0;padding:0}
-.scr .ctl .back{margin-top:0}.scr .ctl .back:hover{text-decoration:none}
+.ctl .btn.back{margin-top:0}.ctl .btn.back:hover{text-decoration:none}
 .scr .stepwrap{display:contents}
 .scr .stepn{font-weight:800;color:var(--mute)}
 .scr .dots{display:flex;gap:5px}
