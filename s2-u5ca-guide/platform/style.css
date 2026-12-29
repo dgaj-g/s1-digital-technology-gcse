@@ -942,7 +942,7 @@ b.term{color:var(--sw-ink);font-weight:900;border-bottom:3px solid var(--sw)}
 /* ---------- answer surfaces (shared by learn tries, past paper parts and partner rounds) ---------- */
 .sf{margin-top:6px}
 .sf.off{pointer-events:none}
-.sf.off .chrun{pointer-events:auto} /* a marked flowchart can still be run */
+.sf.off .chrun,.sf.off .prun{pointer-events:auto} /* a marked flowchart or program can still be run */
 .sf.off .opt,.sf.off .tfb,.sf.off .chip,.sf.off .gap,.sf.off .srtb,.sf.off .dot{cursor:default}
 .opts{display:grid;gap:8px}
 .opt{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:border-color .15s,background .15s}
@@ -1257,7 +1257,7 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
 .phase .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .phase+.cmp{margin-top:14px}
 .waitcard .hidden{display:none!important}
-.chat .lines:empty::before{content:"Nothing said yet. Use a quick say or type below.";color:var(--mute);font-size:15px}
+.chat .lines:empty::before{content:"Nothing said yet. Use a quick reply or type below.";color:var(--mute);font-size:15px}
 
 /* learn try extras */
 .try .src{color:var(--mute);font-size:16px;margin:0 0 6px}
@@ -1661,6 +1661,10 @@ body.is-th main,body.is-pair main,body.is-staff main{max-width:1420px}
 .ansl{display:grid;gap:2px;padding:7px 10px;border-radius:9px;background:var(--tint);border-left:4px solid transparent;min-width:0;overflow-wrap:anywhere}
 .ansl .q{font-size:15px;color:var(--mute);font-weight:600;line-height:1.3}
 .ansl b{font-size:16px;font-weight:800;line-height:1.3}
+.ansr.code{gap:3px}
+.ansr.code .ansl{grid-template-columns:20px 1fr;align-items:baseline;padding:4px 8px}
+.ansr.code .ansl .q{font-size:13px}
+.ansr.code .ansl b{font:600 14px/1.45 var(--mono)}
 .ansl.differs{background:var(--watch);border-left-color:var(--watch-edge);color:var(--watch-ink)}
 .ansl.differs .q{color:inherit}
 .ansg{margin:0;font-size:16px;line-height:1.7;overflow-wrap:anywhere}

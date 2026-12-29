@@ -95,7 +95,7 @@ function surface(spec, o, H) {
     var R = runner(cfg, H); runBox.appendChild(R.el); if (runBox.scrollIntoView) runBox.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); }
   draw();
   return { el: wrap,
-    get: function () { return prog.join(","); }, complete: function () { return prog.length >= (spec.need || 3); }, emptyMsg: S["prog.incomplete"],
+    get: function () { return prog.join(","); }, complete: function () { return prog.length >= (spec.need || 3); }, get emptyMsg() { return prog.length ? fmt("prog.incomplete", { need: spec.need || 3, have: prog.length }) : S["prog.none"]; },
     set: function (v) { prog = P.progRead(v).filter(function (id) { return by[id]; }); at = null; draw(); },
     clearMarks: function () { marks = null; clear(runBox); draw(); }, disable: function (b) { locked = !!b; draw(); },
     words: function (rv) { return rv && rv.ansKey ? textOf(P.progRead(rv.ansKey), 1).join("\n") : ""; },
