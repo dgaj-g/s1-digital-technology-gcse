@@ -113,7 +113,7 @@ var RX = /^#th(?:\/([1-7])(?:\/(learn|pair|pp)(?:\/([a-z0-9-]+))?)?)?$/;
 function route() {
   routeN++;
   try { active.stop(); } catch (e) { console.warn(e); }
-  active = { stop: function () {} }; window.scrollTo(0, 0); clear($app);
+  active = { stop: function () {} }; window.scrollTo({ top: 0, left: 0, behavior: "instant" }); clear($app);
   var h = location.hash || "#";
   if (h === "#" || h === "" || h === "#home") return renderHome();
   if (h === "#staff" && !LIVE) return renderStaff($app);
@@ -675,7 +675,7 @@ function learnTry(tr, t, n, onChecked) {
     var out = el("div.verdict.hidden"), btn = el("button.btn", { text: S["learn.try.check"], on: { click: check } }), acts = el("div.acts", {}, [btn]);
     pt.appendChild(acts); pt.appendChild(out);
     function check() {
-      if (!sf.complete()) { toast(S["try.incomplete"]); return; }
+      if (!sf.complete()) { toast(sf.emptyMsg || S["try.incomplete"]); return; }
       var k = tp.key, sp = tp.surface, cells = [], rv = {}, right = false, a = "";
       if (sp.kind === "one") { var got = "ABCDEFGH".indexOf(sf.get()); right = got === k.answer; cells = [right ? 1 : 0]; rv.ansKey = letters(k.answer); var optText = Array.isArray(sp.opts[k.answer]) ? sp.opts[k.answer][1] : sp.opts[k.answer]; a = sf.label(rv.ansKey) + " · " + optText; }
       else if (sp.kind === "gaps") { var g = sf.get().split("|"); cells = k.answer.map(function (w, i) { return norm(g[i] || "") === norm(w) ? 1 : 0; }); rv.ansKey = k.answer; a = k.answer.join(", "); right = cells.every(function (c) { return c === 1; }); }
@@ -1131,9 +1131,16 @@ function answerParts(spec, a, sf) {
   if (k === "tf") { v = String(a || "").split(","); (sf.order || spec.rows.map(function (_, i) { return i; })).forEach(function (ri) { out.push({ k: ri, h: spec.rows[ri], v: v[ri] || "—" }); }); return out; }
   return null;
 }
+// Which lines of program `a` are also in program `b`, in the same order (the longest run of lines the two share).
+function linesInCommon(a, b) {
+  var t = function (p) { return String(p.v).trim(); }, n = a.length, m = b.length, L = [], i, j, on = {};
+  for (i = n; i >= 0; i--) { L[i] = []; for (j = m; j >= 0; j--) L[i][j] = i === n || j === m ? 0 : t(a[i]) === t(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); }
+  for (i = 0, j = 0; i < n && j < m;) { if (t(a[i]) === t(b[j])) { on[i] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+  return on;
+}
 // The same answer as something to read. `against`: the answers it is compared with, so the parts that differ stand out.
 function answerBlock(spec, a, sf, against) {
-  var box = el("div.ansr"), vs = (against || []).filter(function (x) { return x != null; });
+  var box = el("div.ansr" + (spec.kind === "prog" ? ".code" : "")), vs = (against || []).filter(function (x) { return x != null; });
   if (spec.kind === "gaps") {
     var mine = String(a || "").split("|"), ths = vs.map(function (x) { return String(x || "").split("|"); }), para = el("p.ansg" + (spec.mono ? ".mono" : ""));
     spec.text.split(/\{(\d+)\}/).forEach(function (bit, i) { if (i % 2 === 0) { if (bit) para.appendChild(document.createTextNode(bit)); return; } var n = parseInt(bit, 10) - 1, w = mine[n] || ""; para.appendChild(el("b" + (ths.some(function (t) { return (t[n] || "") !== w; }) ? ".differs" : ""), { text: w || "___" })); });
@@ -1142,7 +1149,9 @@ function answerBlock(spec, a, sf, against) {
   var parts = answerParts(spec, a, sf); if (!parts) return null;
   if (!parts.length) { box.appendChild(el("p.ansn", { text: "—" })); return box; }
   var oth = vs.map(function (x) { var m = {}; (answerParts(spec, x, sf) || []).forEach(function (pt) { m[pt.k] = pt.v; }); return m; });
-  parts.forEach(function (pt) { var row = el("div.ansl" + (oth.some(function (m) { return m[pt.k] !== pt.v; }) ? ".differs" : "")); if (pt.h) row.appendChild(el("span.q", { text: pt.h })); row.appendChild(el("b", { text: pt.v })); box.appendChild(row); });
+  // 29 Dec: a program is compared line by line in order, so one line missing at the top does not mark every line below it
+  var kept = spec.kind !== "prog" ? null : vs.map(function (x) { return linesInCommon(parts, answerParts(spec, x, sf) || []); });
+  parts.forEach(function (pt, pi) { var row = el("div.ansl" + ((kept ? kept.some(function (g) { return !g[pi]; }) : oth.some(function (m) { return m[pt.k] !== pt.v; })) ? ".differs" : "")); if (pt.h) row.appendChild(el("span.q", { text: pt.h })); row.appendChild(el("b", { text: pt.v })); box.appendChild(row); });
   return box;
 }
 function renderPair(t) {
@@ -1294,7 +1303,9 @@ function renderPair(t) {
     // posting
     function post(k, x) { if (solo) return Promise.resolve(); outbox.push({ p: room + "/ev.json", s: seat, k: k, x: String(x).slice(0, 240), t: Date.now() }); return flush(); }
     // phase painting
-    function paintPhase() {
+    // 29 Dec: the buttons are taken away and drawn again. The card keeps its height meanwhile, or the page jumps under her mouse.
+    function paintPhase() { rd.style.minHeight = rd.offsetHeight + "px"; try { drawPhase(); } finally { rd.style.minHeight = ""; } }
+    function drawPhase() {
       clear(phaseBox); paintQuick();
       if (checked) { setStep(5); return; }
       if (phase === 1) { setStep(1); sf.disable(myPicked);
@@ -1313,7 +1324,7 @@ function renderPair(t) {
         var otherLocks = others.filter(function (s) { return locks[s] && locks[s] !== myLock; });
         if (otherLocks.length && choosing) { var mineC = sf.get(), LC = ansLetter(sf, spec, mineC);   // 26 Nov: no lock of her own yet, and she wants a different answer. Her answer is open again; locking it makes the usual stand-off
           phaseBox.appendChild(el("p.say", { text: S["pair.otherSay"] }));
-          phaseBox.appendChild(el("div.acts", {}, [el("button.btn.gold", { text: LC ? fmt("pair.lockPair", { letter: LC }) : S["pair.lockPairAny"], on: { click: busyOn(function () { if (!sf.complete()) { toast(S["try.incomplete"]); return; } choosing = false; return lockPair(); }) } }), el("button.btn.quiet", { text: S["pair.otherBack"], on: { click: busyOn(function () { choosing = false; paintPhase(); }) } })])); }
+          phaseBox.appendChild(el("div.acts", {}, [el("button.btn.gold", { text: LC ? fmt("pair.lockPair", { letter: LC }) : S["pair.lockPairAny"], on: { click: busyOn(function () { if (!sf.complete()) { toast(sf.emptyMsg || S["try.incomplete"]); return; } choosing = false; return lockPair(); }) } }), el("button.btn.quiet", { text: S["pair.otherBack"], on: { click: busyOn(function () { choosing = false; paintPhase(); }) } })])); }
         else if (otherLocks.length) { var s0 = otherLocks[0], L0 = ansLetter(sf, spec, locks[s0]); phaseBox.appendChild(el("p.say", { text: L0 ? fmt("pair.wants", { them: cnOf(s0), letter: L0 }) : fmt("pair.wantsAny", { them: cnOf(s0) }) }));
           phaseBox.appendChild(el("div.acts", {}, [el("button.btn.gold", { text: L0 ? fmt("pair.agree", { letter: L0 }) : S["pair.agreeAny"], on: { click: function (ev) { return busy(ev.currentTarget, function () { sf.set(locks[s0]); locks[seat] = locks[s0]; var w = post("lock", r + ":" + locks[s0]); settle(); return w; }); } } }), el("button.btn.sec", { text: S["pair.notYet"], on: { click: function (ev) { return busy(ev.currentTarget, function () { return say(S["pair.notYetSay"]); }); } } })].concat([myLock ? el("button.btn.quiet", { text: S["pair.unlock"], on: { click: busyOn(unlockMine) } }) : el("button.btn.quiet", { text: S["pair.other"], on: { click: busyOn(function () { choosing = true; paintPhase(); }) } })]))); }   // both locked, different answers: either can take theirs back
         else { var names = pending.map(cnOf); phaseBox.appendChild(el("p.say.waiting", { text: names.length > 1 ? fmt("pair.locked2", { them: names[0], them2: names[1] }) : fmt("pair.locked", { them: names[0] }) }));
@@ -1332,7 +1343,7 @@ function renderPair(t) {
       else { var s1 = others[0], L2 = ansLetter(sf, spec, picks[s1]); txt = L && L2 ? fmt("pair.diff", { letter: L, them: cnOf(s1), letter2: L2 }) : S["pair.diffAny"]; }
       cmp.appendChild(el("p.b.cmpline", { text: txt }));
     }
-    function lockOwn() { if (!sf.complete()) { toast(S["try.incomplete"]); return; } myPicked = true; myOwn = sf.get(); picks[seat] = myOwn; if (solo) { locks[seat] = myOwn; return settle(); } var w = post("pick", r + ":" + myOwn).then(function () { advance(); paintPhase(); }); paintPhase(); return w; }
+    function lockOwn() { if (!sf.complete()) { toast(sf.emptyMsg || S["try.incomplete"]); return; } myPicked = true; myOwn = sf.get(); picks[seat] = myOwn; if (solo) { locks[seat] = myOwn; return settle(); } var w = post("pick", r + ":" + myOwn).then(function () { advance(); paintPhase(); }); paintPhase(); return w; }
     function unlockMine() { locks[seat] = null; phase = others.some(function (s) { return locks[s]; }) ? 4 : 2; var w = post("lock", r + ":"); paintPhase(); return w; }   // a partner still locked keeps me on Agree
     function lockPair() { var a = sf.get(); locks[seat] = a; phase = 4; var w = post("lock", r + ":" + a).then(settle); paintPhase(); return w; }
     function advance() { if (phase === 1 && myPicked && others.every(function (s) { return picks[s]; })) { phase = others.some(function (s) { return locks[s]; }) ? 4 : 2; addLine(null, S["pair.allAnswered"], true); paintPhase(); } }
@@ -1345,8 +1356,8 @@ function renderPair(t) {
         if (solo) strip.appendChild(el("div.small", { text: S["pair.soloStrip"] }));
         if (!solo) addLine(null, fmt(res.right ? "pair.chat.lockedRight" : "pair.chat.lockedWrong", { r: r }), true);
         clear(nextBox).classList.remove("hidden");
-        if (r < R) nextBox.appendChild(el("button.btn.big", { text: fmt("pair.nextRound", { round: r + 1 }), on: { click: function (ev) { return busy(ev.currentTarget, function () { P.r = r + 1; P.A = A; P.right = Object.keys(A).filter(function (k) { return A[k].ok; }).length; stopRound(); pairView(P, false); window.scrollTo(0, 0); }); } } }));
-        else nextBox.appendChild(el("button.btn.big.gold", { text: S["pair.finish.go"], on: { click: function (ev) { return busy(ev.currentTarget, function () { return api("apiPair", { op: "finish", t: t, pid: pid }).then(function (f) { if (f.state === "ended") { endedGo(); return; } if (f.state === "paused") { reenter(false); return; } if (!solo) post("done", "10"); stopRound(); finishView(P, f); window.scrollTo(0, 0); }).catch(function (e) { fail(e, "pair"); }); }); } } }));
+        if (r < R) nextBox.appendChild(el("button.btn.big", { text: fmt("pair.nextRound", { round: r + 1 }), on: { click: function (ev) { return busy(ev.currentTarget, function () { P.r = r + 1; P.A = A; P.right = Object.keys(A).filter(function (k) { return A[k].ok; }).length; stopRound(); pairView(P, false); window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }); } } }));
+        else nextBox.appendChild(el("button.btn.big.gold", { text: S["pair.finish.go"], on: { click: function (ev) { return busy(ev.currentTarget, function () { return api("apiPair", { op: "finish", t: t, pid: pid }).then(function (f) { if (f.state === "ended") { endedGo(); return; } if (f.state === "paused") { reenter(false); return; } if (!solo) post("done", "10"); stopRound(); finishView(P, f); window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }).catch(function (e) { fail(e, "pair"); }); }); } } }));
         paintPhase(); settling = false;
       }).catch(function (e) { settling = false; console.error(e); toast(S["err.server"]); later(3000, settle); });
     }
