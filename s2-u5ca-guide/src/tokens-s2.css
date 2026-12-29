@@ -20,6 +20,7 @@
   --paper:#FFFDF7;--paper-edge:#CFC9DD;--paper-rule:#D9D4E6;--grey-chip:#ECEAF2;--grey-ink:#8A86A0;--mark:#C8102E;--mark-soft:#FBE4E2;--right:#1B7F3B;--right-soft:#ECF9EF;--right-ink:#167034;--tok-k-lt:#9C1F7E;--tok-n-lt:#1D70A9;
   --chat-me:#EDE7FA;--chat-them:#FFFFFF;--chip:#F5F1FC;--step-on:#1C1A2E;
   --sc-card:#FFFDF5;--sc-card-edge:#E6D8A8;--sc-pop:#2B2742;--sc-hl:rgba(255,197,61,.10);
-  --th-1:#0B7A6C;--th-2:#3B4FD8;--th-3:#8E2F8A;--th-4:#B4500F;--th-5:#C0263B;--th-6:#2F7D32;--th-7:#4A6072;--hl-edge:#A86E00;}
+  --th-1:#0B7A6C;--th-2:#3B4FD8;--th-3:#8E2F8A;--th-4:#A8480C;--th-5:#C0263B;--th-6:#2F7D32;--th-7:#4A6072;--hl-edge:#A86E00;
+  --p4-bun:#F3C98B;--p4-crust:#8A5422;--p4-ice:#FFD3E2;--p4-edge:#E2C9A6;--p4-on:#FFE58A;--p4-on-edge:#B8860B;--p4-ok:#DDF1DC;--p4-ok-edge:#3E8E46;--p4-hid:#F3E3CC;--p4-out:#F2EFEA;--p4-out-edge:#DDD5CA;--p4-out-ink:#6A6054;}
 /* the four flowchart symbols (Unit 4 Topic 3): one colour each, the same on every screen */
 :root{--ch-start:#E6F6EA;--ch-start-l:#1B7F3B;--ch-io:#E4F0FB;--ch-io-l:#1D5F99;--ch-pro:#FFF3D1;--ch-pro-l:#8A5A00;--ch-dec:#F8E6F7;--ch-dec-l:#8E2F8A;--ch-glow:rgba(255,197,61,.55)}
