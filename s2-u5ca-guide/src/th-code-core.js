@@ -3,12 +3,12 @@
    window.ThCodeCore = { compile(lines), trace(lines, inputs, max), show(v) }. No page work in this file. */
 (function (root) {
   "use strict";
-  var KEY = /^(START|BEGIN|STOP|END|INPUT|OUTPUT|IF|THEN|ELSE|ELSEIF|ENDIF|FOR|TO|ENDFOR|NEXT|WHILE|ENDWHILE|DO|FUNCTION|ENDFUNCTION|RETURN|CONSTANT|AND|OR|NOT|TRUE|FALSE|MOD|DIV)$/i;
+  var KEY = /^(START|BEGIN|STOP|END|INPUT|OUTPUT|IF|THEN|ELSE|ELSEIF|ENDIF|FOR|TO|ENDFOR|NEXT|WHILE|ENDWHILE|DO|FUNCTION|ENDFUNCTION|RETURN|CONSTANT|AND|OR|NOT|TRUE|FALSE|MOD|DIV|TRY|CATCH|ENDTRY)$/i;
   function clean(s) { return String(s).replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/≠|!=/g, "<>").replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/\t/g, "   "); }
   function indentOf(s) { return /^\s*/.exec(s)[0].length; }
   function Fault(k, d) { this.k = k; this.d = d || {}; }
   function show(v) { if (Array.isArray(v)) return "[" + v.map(function (x) { return typeof x === "string" ? '"' + x + '"' : show(x); }).join(", ") + "]";
-    if (typeof v === "boolean") return v ? "true" : "false"; if (typeof v === "number") return String(Math.round(v * 100) / 100); return String(v); }
+    if (typeof v === "boolean") return v ? "TRUE" : "FALSE"; if (typeof v === "number") return String(Math.round(v * 100) / 100); return String(v); }
   function lit(v) { return typeof v === "string" ? '"' + v + '"' : show(v); }
 
   /* ---------- expressions ---------- */
@@ -55,6 +55,10 @@
         try {
           if (!s || /^(\/\/|#)/.test(s) || /^(START|BEGIN)$/i.test(s)) { /* nothing happens */ }
           else if (/^(STOP|END)$/i.test(s)) { op.k = "stop"; }
+          // Topic 5: TRY … CATCH … END TRY. A line that cannot be done inside TRY sends the program to CATCH
+          else if (/^TRY$/i.test(s)) { op.k = "try"; op.at = i; open.push({ what: "TRY", at: i }); }
+          else if (/^CATCH$/i.test(s)) { if (!top() || top().what !== "TRY" || ops[top().at].no != null) throw new Fault("noopen", { what: "CATCH", line: n }); op.k = "catch"; ops[top().at].no = i; op.of = top().at; }
+          else if (/^END\s*TRY$/i.test(s)) { var bt = close("TRY", n), ot = ops[bt.at]; if (ot.no == null) throw new Fault("noend", { what: "TRY", line: bt.at + 1 }); ops[ot.no].out = i; ot.end = i; }
           else if ((m = /^INPUT\s*\(?\s*([A-Za-z_]\w*(?:\s*\[.+\])?)\s*\)?$/i.exec(s))) { op.k = "input"; op.to = parse(m[1]); op.quiet = 0; }
           else if ((m = /^OUTPUT\s*(.*)$/i.exec(s))) { op.k = "output"; op.e = parse(m[1] || '""'); op.quiet = 0; }
           else if ((m = /^ELSE\s*IF\s+(.+?)(?:\s+THEN)?$/i.exec(s))) { if (!top() || top().what !== "IF") throw new Fault("noopen", { what: "ELSE IF", line: n }); var b1 = top(); b1.legs[b1.legs.length - 1].no = i; op.k = "if"; op.elif = 1; op.e = parse(m[1]); op.quiet = 0; b1.legs.push(op); b1.jumps.push(i); op.before = 1; }
@@ -90,6 +94,7 @@
   // Runs the whole program and returns every state. inputs: a list, used in order. max: the step limit.
   function trace(lines, inputs, max) {
     var P = compile(lines); if (P.err) return { err: P.err, steps: [] };
+    var NE = /!=/.test(lines.join("\n")) ? "!=" : "<>";   // the step words show the sign the program was written with
     var LIM = max || 400, ins = (inputs || []).slice(), vars = {}, order = [], cons = {}, out = [], steps = [], ip = 0, frames = [], loops = {}, from = null, bad = null;
     var hot = null;
     function find(n) { var k = n.toLowerCase(), i; for (i = 0; i < order.length; i++) if (order[i].toLowerCase() === k) return order[i]; return null; }
@@ -115,7 +120,7 @@
           else if (o === "&" || (o === "+" && (typeof x === "string" || typeof y === "string"))) r = show(x) + show(y);
           else if (o === "<" || o === ">" || o === "<=" || o === ">=") { if (typeof x !== typeof y) throw new Fault("notnum", { v: lit(typeof x === "string" ? x : y), name: "" }); r = o === "<" ? x < y : o === ">" ? x > y : o === "<=" ? x <= y : x >= y; }
           else { num(x); num(y); if ((o === "/" || o === "MOD" || o === "DIV") && y === 0) throw new Fault("zero", {}); r = o === "+" ? x + y : o === "-" ? x - y : o === "*" ? x * y : o === "/" ? x / y : o === "MOD" ? x % y : Math.floor(x / y); }
-          return { v: r, w: a.w + " " + o + " " + b.w };
+          return { v: r, w: a.w + " " + (o === "<>" ? NE : o) + " " + b.w };
       } }
     function call(e) { var as = e.as.map(function (x) { return ev(x).v; }), f = P.fns[e.n.toLowerCase()];
       if (!f) { var g = LIB[e.n.toUpperCase()]; if (!g) throw new Fault("nofn", { name: e.n }); return { v: g(as), w: e.n + "(" + as.map(lit).join(", ") + ")", lib: e.n.toUpperCase() }; }
@@ -131,25 +136,31 @@
     function boxes(o, v) { return o.map(function (n) { return { name: n, v: copy(v[n]), con: !!cons[n] }; }); }
     function snap(evn, line) { if (steps.length >= LIM) throw new Fault("long", { n: LIM });
       steps.push({ line: line, ev: evn, vars: boxes(order, vars), outer: frames.map(function (f) { return { name: f.name, vars: boxes(f.order, f.vars) }; }), out: out.slice(), hot: hot }); hot = null; }
-    var cur = null;
-    function next(i) { while (i < P.ops.length && P.ops[i].quiet) { var o = P.ops[i]; if (o.k === "stop") return P.ops.length; if (o.k === "else") i = o.out; else if (o.k === "next" || o.k === "loop") return i; else if (o.k === "fn") i = o.end; else if (o.k === "return") return i; i++; } return i; }
+    var cur = null, CAUGHT = /^(zero|range|notnum|notlist)$/;
+    function next(i) { while (i < P.ops.length && P.ops[i].quiet) { var o = P.ops[i]; if (o.k === "stop") return P.ops.length; if (o.k === "else" || o.k === "catch") i = o.out; else if (o.k === "next" || o.k === "loop") return i; else if (o.k === "fn") i = o.end; else if (o.k === "return") return i; i++; } return i; }
     function run(at, stop) {
-      ip = at; var spins = 0;
+      ip = at; var spins = 0, here = at, mine = { vars: vars, order: order, cons: cons, loops: loops, deep: frames.length };
       while (ip < stop) { if (++spins > 5000) throw new Fault("long", { n: LIM });
+        here = ip; try { step(); } catch (e) { var h = e instanceof Fault && CAUGHT.test(e.k) ? handler(here, at) : null; if (!h) throw e;
+          vars = mine.vars; order = mine.order; cons = mine.cons; loops = mine.loops; frames.length = mine.deep; cur = P.ops[here]; from = null; jumped = -1;
+          Object.keys(loops).forEach(function (k) { if (+k > h.at && +k < h.no) delete loops[k]; });
+          snap({ k: "caught", why: e.k, d: e.d, to: h.no + 1 }, cur.line); ip = h.no + 1; }
+        if (done) { done = 0; return back; } }
+      function step() {
         var o = cur = P.ops[ip], r, t, x;
         switch (o.k) {
-          case "stop": ip = P.ops.length; return;
-          case "input": if (!ins.length) throw new Fault("noinput", {}); var iv = ins.shift(); if (typeof iv === "string" && /^-?\d+(\.\d+)?$/.test(iv.trim())) iv = parseFloat(iv);
+          case "stop": ip = P.ops.length; done = 1; back = undefined; return;
+          case "input": if (!ins.length) throw new Fault("noinput", {}); var iv = ins.shift(); if (typeof iv === "string" && /^-?\d+(\.\d+)?$/.test(iv.trim()) && !/^0\d/.test(iv.trim())) iv = parseFloat(iv);
             store(o.to, iv); snap({ k: "input", name: dest, v: lit(iv) }, o.line); ip++; break;
           case "output": r = ev(o.e); out.push(show(r.v)); hot = { out: 1 }; snap({ k: "output", v: show(r.v), w: r.w }, o.line); ip++; break;
           case "set": if (o.to.k === "name" && cons[find(o.to.n)]) throw new Fault("constant", { name: find(o.to.n) }); r = ev(o.e); store(o.to, copy(r.v)); if (o.con) cons[find(o.to.n)] = 1;
             snap({ k: o.con ? "constant" : "set", name: dest, v: lit(r.v), w: r.w, sum: !r.flat && r.w !== lit(r.v), copied: o.e.k === "name" || o.e.k === "at" ? srcText(o.e) : "", list: Array.isArray(r.v) ? r.v.length : 0 }, o.line); ip++; break;
           case "do1": ev(o.e); ip++; break;
-          case "return": if (!frames.length) throw new Fault("read", { text: "RETURN" }); if (o.e) { r = ev(o.e); snap({ k: "return", v: lit(r.v), w: r.w, sum: !r.flat && r.w !== lit(r.v), name: frames[frames.length - 1].name, to: frames[frames.length - 1].line }, o.line); return r.v; } return null;
+          case "return": if (!frames.length) throw new Fault("read", { text: "RETURN" }); if (o.e) { r = ev(o.e); snap({ k: "return", v: lit(r.v), w: r.w, sum: !r.flat && r.w !== lit(r.v), name: frames[frames.length - 1].name, to: frames[frames.length - 1].line }, o.line); done = 1; back = r.v; return; } done = 1; back = null; return;
           case "if": if (o.before && jumped !== ip) { ip = o.out; break; }
             r = ev(o.e); t = !!r.v; x = t ? ip + 1 : o.no; snap({ k: "if", w: r.w, yes: t, els: !t && P.ops[o.no].k === "else", elif: !t && P.ops[o.no].k === "if", to: lineOf(x) }, o.line);
             if (t) ip++; else if (P.ops[o.no].k === "if") { jumped = o.no; ip = o.no; } else if (P.ops[o.no].k === "else") ip = o.no + 1; else ip = o.no; break;
-          case "else": ip = o.out; break;
+          case "else": case "catch": ip = o.out; break;
           case "for": var L = loops[ip];
             if (!L) { var a = num(ev(o.a).v), b = num(ev(o.b).v); loops[ip] = L = { i: a, end: b }; if (a <= b) put(o.v, a); snap({ k: "forstart", name: o.v, v: a, end: b, over: a > b }, o.line); }
             else { L.i = num(get(o.v)) + 1; if (L.i <= L.end) put(o.v, L.i); snap({ k: L.i <= L.end ? "forgo" : "forend", name: o.v, v: Math.min(L.i, L.end), end: L.end }, o.line); }
@@ -159,7 +170,9 @@
           case "again": r = ev(o.e); t = !!r.v; snap({ k: "again", w: r.w, yes: t, to: lineOf(o.back + 1) }, o.line); ip = t ? o.back + 1 : ip + 1; break;
           case "fn": ip = o.end + 1; break;
           default: ip++; } } }
-    var jumped = -1, dest = "";
+    var jumped = -1, dest = "", done = 0, back;
+    // the nearest TRY round this line, inside the same function
+    function handler(i, lo) { var j, o; for (j = i - 1; j >= lo; j--) { o = P.ops[j]; if (o.k === "try" && o.no > i) return o; } return null; }
     function lineOf(i) { var j = next(i); return j < P.ops.length ? P.ops[j].line : 0; }
     function srcText(e) { return e.k === "name" ? e.n : e.k === "at" ? srcText(e.a) + "[" + srcText(e.x) + "]" : e.k === "lit" ? lit(e.v) : e.k === "bin" ? srcText(e.a) + " " + e.o + " " + srcText(e.b) : "…"; }
     function store(to, v) { if (to.k === "name") { dest = put(to.n, v); return; } if (to.k !== "at") throw new Fault("read", { text: "" });

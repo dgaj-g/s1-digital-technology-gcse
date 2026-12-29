@@ -22,10 +22,10 @@ function outOf(code, ins) { var T = Core.trace(code, ins || [], 400); return { T
 /* build: make a program from lines; it is run on every test */
 P.build = function (pl, box, H) {
   var K = kit(box, H), el = H.el, S = H.S, okAll = false, table = el("div.p4tests");
-  var sf = root.ThCode.surface({ kind: "prog", lines: pl.lines, need: pl.need, hints: pl.hints, run: { before: pl.before, inputs: (pl.tests[0] || {}).in } }, { seed: "play:" + pl.title, runFree: true, onChange: function () { H.clear(table); K.tell(""); } }, H);
+  var sf = root.ThCode.surface({ kind: "prog", lines: pl.lines, need: pl.need, hints: pl.hints, given: pl.before, run: { before: pl.before, inputs: (pl.tests[0] || {}).in } }, { seed: "play:" + pl.title, runFree: true, onChange: function () { H.clear(table); K.tell(""); } }, H);
   K.body.appendChild(sf.el); K.body.appendChild(table); K.setJob(pl.job);
   K.foots([K.btn(S["p4.test"], test)]);
-  function test() { if (!sf.complete()) return K.tell(S["prog.incomplete"], "no");
+  function test() { if (!sf.complete()) return K.tell(sf.emptyMsg, "no");
     var pr = root.ThProgCore.progPlace({ lines: pl.lines }, sf.get()), code = (pl.before || []).concat(pr.rows.map(function (r) { return new Array(r.depth + 1).join("    ") + r.t; })), n = 0; H.clear(table);
     var c = Core.compile(code); if (pr.open || c.err) { K.tell(S["prog.help.open"], "no"); return; }
     var t = el("table.trace"), hr = el("tr"); [pl.inHead, S["p4.want"], S["p4.got"]].forEach(function (h) { if (h) hr.appendChild(el("th", { text: h })); }); t.appendChild(hr);

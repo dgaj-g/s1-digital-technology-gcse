@@ -1,0 +1,3657 @@
+{
+ "t": 5,
+ "title": "Simple error handling",
+ "everyday": "Stopping bad input and catching things that go wrong while a program runs.",
+ "weight": 15,
+ "swatch": "#C0263B",
+ "screens": [
+  {
+   "n": 1,
+   "kicker": "Part 1: Checking what gets typed in",
+   "title": "What validation does, and what it cannot do",
+   "goal": "I can say what validation is, and why it cannot prove that data is correct.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "p5age",
+      "title": "A new cat at the rescue centre",
+      "lead": "Press Next to see what happens to the form.",
+      "steps": [
+       "Smudge is a new cat. The form only accepts an age from 0 to 25.",
+       "Somebody types 200. That is not an allowed value, so the computer sends the form back.",
+       "They type 2. That is an allowed value, so the form is accepted.",
+       "What if they type 3 by mistake? The computer accepts it, but the age is wrong."
+      ]
+     }
+    },
+    {
+     "say": [
+      "[[Validation|1]] is an automatic check on data when it is input.",
+      "Input means data that is typed in. The computer checks it against a set of rules.",
+      "It cannot tell if the data is correct. Smudge is 2, but 3 follows the rules as well."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Handing in a paper form",
+      "lines": [
+       "You hand a form to the person at the desk.",
+       "They look for empty boxes and answers that make no sense.",
+       "They hand it back if you need to change something."
+      ],
+      "match": [
+       [
+        "The person at the desk",
+        "The validation"
+       ],
+       [
+        "What the person looks for",
+        "The rules in the program"
+       ],
+       [
+        "Handing the form back",
+        "The message that says what to fix"
+       ]
+      ],
+      "breaks": "There is one difference. The person might know your cat and spot a wrong age. The computer only has its rules.",
+      "heads": [
+       "At the desk",
+       "In a program"
+      ],
+      "img": {
+       "src": "t5-s1-reception.jpg",
+       "alt": "A person stands at a reception desk, talking to the worker behind it.",
+       "cap": "A reception desk. This is where a visitor hands in a form.",
+       "credit": "Photo: Anthony O'Neil, CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:At_Reception_-_geograph.org.uk_-_4196306.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "form",
+      "title": "Try to trick the form",
+      "lead": "Pepper the dog is 7 years old. Type an age and hand in the form.",
+      "head": "New arrival",
+      "fields": [
+       {
+        "label": "Age in years",
+        "rules": [
+         {
+          "k": "range",
+          "n": "Allowed values",
+          "t": "0 to 20",
+          "msg": "Enter an age from 0 to 20.",
+          "lo": 0,
+          "hi": 20
+         }
+        ]
+       }
+      ],
+      "goals": [
+       {
+        "ask": "Type Pepper’s real age.",
+        "fail": [],
+        "re": "^0*7$",
+        "notSay": "The computer accepted it, but Pepper is 7. Type the real age.",
+        "hint": "Look at the top of the form. It shows Pepper’s real age.",
+        "show": "7",
+        "why": "7 is allowed, and it is correct."
+       },
+       {
+        "ask": "Type an age that the computer sends back.",
+        "fail": [
+         0
+        ],
+        "hint": "Look at the allowed values. Type a number that is too big.",
+        "show": "70",
+        "why": "That is not an allowed value, so the form was sent back."
+       },
+       {
+        "ask": "Type a wrong age that the computer still accepts.",
+        "fail": [],
+        "not": "7",
+        "notSay": "7 is the real age. Type a wrong age.",
+        "hint": "Pick any other number from 0 to 20.",
+        "show": "17",
+        "why": "The computer accepted a wrong age. It only knows the rule, not the dog."
+       }
+      ],
+      "done": "Validation stops data that breaks the rules. It cannot spot a wrong value that follows the rules.",
+      "known": [
+       [
+        "Name",
+        "Pepper"
+       ],
+       [
+        "Real age",
+        "7 years"
+       ]
+      ]
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Validation",
+        "say": "Checking the data that is input against a set of rules, to make sure it is reasonable and sensible.",
+        "src": "2024 Q3(b)(i) mark scheme",
+        "points": [
+         "Name both parts: checking the input data, and the rules it is checked against.",
+         "It happens when data is input, not when data is output."
+        ]
+       },
+       {
+        "head": "What it cannot do",
+        "say": "Validation cannot tell if the data is correct.",
+        "src": "2025 Q6(d)(i) mark scheme",
+        "points": [
+         "It only knows the rules. It does not know what the real data is."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "form": "tf",
+      "stem": "A form asks for the weight of a hamster in grams. It accepts any number from 1 to 250. Is each statement true or false?",
+      "surface": {
+       "kind": "tf",
+       "rows": [
+        "The form will send back a weight of 900.",
+        "The real weight is 104, but 140 is typed. The form will send it back.",
+        "Validation checks the weight when it is input.",
+        "If the form accepts a weight, the weight must be correct."
+       ],
+       "vals": [
+        "TRUE",
+        "FALSE"
+       ]
+      },
+      "key": {
+       "answer": [
+        "TRUE",
+        "FALSE",
+        "TRUE",
+        "FALSE"
+       ]
+      },
+      "why": "900 is not an allowed value, so it is sent back. 140 is allowed, so the form accepts it, even though it is wrong. Validation checks data when it is input. It cannot tell if the data is correct."
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "kicker": "Part 1: Checking what gets typed in",
+   "title": "Presence check and length check",
+   "goal": "I can say what a presence check and a length check do.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "p5chip",
+      "title": "Two checks on the form",
+      "lead": "Press Next. Watch which check each box passes or fails.",
+      "steps": [
+       "The name is left empty. The presence check fails, so the form is sent back.",
+       "The name is typed in, so the presence check passes.",
+       "A microchip number has 15 characters. This one has 14, so the length check fails.",
+       "Now all 15 characters are there, so the length check passes."
+      ]
+     }
+    },
+    {
+     "say": [
+      "A [[presence check|1]] makes sure that something has been entered. The box must not be left empty.",
+      "A [[length check|1]] counts the characters. Characters are letters, digits, spaces and symbols.",
+      "The rule can be a smallest length, a largest length, both, or an exact length."
+     ]
+    },
+    {
+     "say": [
+      "Read the words of a length rule slowly. “More than 6 characters” means 7 or more, because 6 is not more than 6.",
+      "“At least 6 characters” means 6 or more."
+     ]
+    },
+    {
+     "picture": {
+      "title": "A name tag for a collar",
+      "lines": [
+       "You order a name tag for a dog’s collar.",
+       "This shop will not take an order with no name on it.",
+       "Its small tag only has room for 12 characters."
+      ],
+      "match": [
+       [
+        "There must be a name on the order",
+        "Presence check"
+       ],
+       [
+        "There is room for 12 characters",
+        "Length check"
+       ]
+      ],
+      "breaks": "There is one difference. The shop might ask if the spelling is right. A length check only counts the characters.",
+      "heads": [
+       "Name tag",
+       "Check"
+      ],
+      "img": {
+       "src": "t5-s2-collar-tag.jpg",
+       "alt": "Four tags hang from a dog’s collar. The green one at the front says CANINE GOOD CITIZEN.",
+       "cap": "Tags on a dog’s collar. Only a few words fit on each tag.",
+       "credit": "Photo: Elf, CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Dogtags_cgc_fxwb.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "form",
+      "title": "Order a collar tag",
+      "lead": "Read the job. Fill in the box or leave it empty, then hand in the form.",
+      "head": "Collar tag order",
+      "fields": [
+       {
+        "label": "Name on the tag",
+        "rules": [
+         {
+          "k": "presence",
+          "n": "Presence check",
+          "t": "The box must not be left empty",
+          "msg": "Enter the name for the tag."
+         },
+         {
+          "k": "length",
+          "n": "Length check",
+          "t": "From 2 to 12 characters",
+          "msg": "Enter a name with 2 to 12 characters.",
+          "lo": 2,
+          "hi": 12
+         }
+        ]
+       },
+       {
+        "label": "Phone number",
+        "rules": [
+         {
+          "k": "length",
+          "n": "Length check",
+          "t": "Exactly 11 characters",
+          "msg": "Enter a phone number with 11 characters.",
+          "lo": 11,
+          "hi": 11
+         }
+        ]
+       }
+      ],
+      "goals": [
+       {
+        "ask": "Type a name that is accepted.",
+        "fail": [],
+        "hint": "Use a short name with 2 to 12 characters.",
+        "show": "Biscuit",
+        "why": "The box is not empty, and the name has 2 to 12 characters. Both checks passed."
+       },
+       {
+        "ask": "Make the presence check fail.",
+        "fail": [
+         0
+        ],
+        "hint": "A presence check fails when nothing is entered. Clear the box.",
+        "show": "",
+        "why": "Nothing was entered, so the presence check failed. There were no characters to count."
+       },
+       {
+        "ask": "Make only the length check fail.",
+        "fail": [
+         1
+        ],
+        "hint": "Type something shorter than 2 characters or longer than 12.",
+        "show": "Sir Barksalot the Third",
+        "why": "Something was entered, so the presence check passed. The number of characters was wrong."
+       },
+       {
+        "field": 1,
+        "ask": "The phone number needs 11 characters. Type 11 letters instead.",
+        "fail": [],
+        "re": "^[^0-9]+$",
+        "notSay": "It was accepted, but this job needs letters only. Try again with no digits.",
+        "hint": "Press any 11 letter keys.",
+        "show": "abcdefghijk",
+        "why": "That is not a phone number, but it was accepted. A length check only counts characters."
+       }
+      ],
+      "done": "A presence check looks for an empty box. A length check counts characters. Neither one knows what the characters are."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Presence check",
+        "say": "Makes sure that data is entered, and the box is not left empty.",
+        "src": "2023 Q5(a)(ii) mark scheme"
+       },
+       {
+        "head": "Length check",
+        "say": "Checks the number of characters in the data.",
+        "src": "2024 Q3(b)(ii) mark scheme",
+        "points": [
+         "Say the limit too, such as 12 characters or fewer.",
+         "An empty box has 0 characters. So a smallest length of 1 also stops an empty box."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "An adoption code must have exactly 6 characters. Which code fails the length check?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "CAT123"
+          ],
+          [
+           "B",
+           "123456"
+          ],
+          [
+           "C",
+           "DOG12"
+          ],
+          [
+           "D",
+           "ABCDEF"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "DOG12 has 5 characters. The other codes all have 6."
+       },
+       {
+        "form": "mcq",
+        "stem": "A form asks why you want a pet. The answer must have more than 20 characters. What is the smallest number of characters it accepts?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "19"
+          ],
+          [
+           "B",
+           "20"
+          ],
+          [
+           "C",
+           "21"
+          ],
+          [
+           "D",
+           "22"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "20 is not more than 20. So 21 is the smallest number that is accepted."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "kicker": "Part 1: Checking what gets typed in",
+   "title": "Type check and format check",
+   "goal": "I can say what a type check and a format check do.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "p5fmt",
+      "title": "Two more checks on the form",
+      "lead": "Press Next. Watch which check each box passes or fails.",
+      "steps": [
+       "The weight must be a whole number. The word ten is text, so the type check fails.",
+       "10 is a whole number, so the type check passes.",
+       "DD/MM/YY means two digits each for the day, month and year. “5 March” fails the format check.",
+       "05/03/26 is two digits, a slash, two digits, a slash, two digits. The format check passes."
+      ]
+     }
+    },
+    {
+     "say": [
+      "A data type is the kind of data. A whole number is one data type. Text is another.",
+      "A [[type check|1]] makes sure the data is the right data type. An age must be a whole number.",
+      "A [[format check|1]] makes sure the data follows a set pattern.",
+      "The pattern says where each letter, digit and symbol must go."
+     ]
+    },
+    {
+     "run": {
+      "title": "What if there is no type check?",
+      "lead": "A dog needs 20 grams of food for each kg. Somebody types ten. Press Next.",
+      "code": [
+       "OUTPUT \"Weight in kg?\"",
+       "INPUT Weight",
+       "Food = Weight * 20",
+       "OUTPUT \"Grams of food:\", Food"
+      ],
+      "inputs": [
+       "ten"
+      ]
+     }
+    },
+    {
+     "say": [
+      "The program stopped at line 3, because a word cannot be multiplied by 20.",
+      "A type check after line 2 would send the word back. Then line 3 would only get a number."
+     ]
+    },
+    {
+     "picture": {
+      "title": "The number plate on a car",
+      "lines": [
+       "Most number plates given out in Northern Ireland follow one pattern.",
+       "Three letters come first. Up to four digits come next.",
+       "Somebody orders a plate with the digits first. The maker sends the order back."
+      ],
+      "match": [
+       [
+        "Letters first, then digits",
+        "The pattern"
+       ],
+       [
+        "Checking that the letters come before the digits",
+        "The format check"
+       ]
+      ],
+      "breaks": "There is one difference. The maker asks for proof that the car is yours. A format check only looks at the pattern.",
+      "heads": [
+       "Number plate",
+       "Program"
+      ],
+      "img": {
+       "src": "t5-s3-number-plate.jpg",
+       "alt": "The back of a silver car. The yellow number plate says IJZ 8992.",
+       "cap": "A Northern Ireland number plate. It has three letters, then four digits.",
+       "credit": "Photo: Harvey Bold, CC0",
+       "page": "https://commons.wikimedia.org/wiki/File:UK_(Northern_Ireland)_Number_Plate_IJZ_8992_(JZ_-_Down_(NI)_)_-_Dateless_Plate_-_Ford_Fiesta_(Woolston_Car_Centre).jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "form",
+      "title": "Pass and fail on purpose",
+      "lead": "Read the job. Fill in the box, then hand in the form.",
+      "head": "New arrival",
+      "fields": [
+       {
+        "label": "Weight to the nearest kg",
+        "rules": [
+         {
+          "k": "type",
+          "n": "Type check",
+          "t": "Must be a whole number",
+          "msg": "Enter the weight as a whole number, such as 3."
+         }
+        ]
+       },
+       {
+        "label": "Date found",
+        "rules": [
+         {
+          "k": "format",
+          "n": "Format check",
+          "t": "Pattern: DD/MM/YY",
+          "msg": "Enter the date as DD/MM/YY, such as 05/03/26.",
+          "pat": "DD/MM/YY"
+         }
+        ]
+       },
+       {
+        "label": "Kennel code",
+        "rules": [
+         {
+          "k": "format",
+          "n": "Format check",
+          "t": "Two letters, then three digits",
+          "msg": "Enter two letters, then three digits.",
+          "pat": "LL999"
+         }
+        ]
+       }
+      ],
+      "goals": [
+       {
+        "ask": "Make the type check fail.",
+        "fail": [
+         0
+        ],
+        "hint": "Type the weight as a word.",
+        "show": "three",
+        "why": "That is not a whole number, so the type check sent it back."
+       },
+       {
+        "field": 1,
+        "ask": "Type a date that is accepted.",
+        "fail": [],
+        "hint": "Use two digits each time, with a slash between them. The year is two digits.",
+        "show": "14/02/26",
+        "why": "The date follows the pattern DD/MM/YY."
+       },
+       {
+        "field": 1,
+        "ask": "Type a date that is not real, but is still accepted.",
+        "fail": [],
+        "re": "^(3[2-9]|[4-9]\\d|00)|^../(1[3-9]|[2-9]\\d|00)|^30/02|^31/(02|04|06|09|11)",
+        "notSay": "That could be a real date. Try a month such as 13.",
+        "hint": "There is no month 13. Keep the pattern DD/MM/YY.",
+        "show": "14/13/26",
+        "why": "There is no such date, but it follows the pattern. A format check does not know if the date exists."
+       },
+       {
+        "field": 2,
+        "ask": "Type a kennel code that is accepted.",
+        "fail": [],
+        "hint": "The pattern is two letters, then three digits. Leave no spaces.",
+        "show": "RB104",
+        "why": "Two letters, then three digits. The kennel code follows the pattern."
+       }
+      ],
+      "done": "A type check looks at the data type. A format check looks at the pattern. A date can pass and still not be real."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Format check",
+        "say": "Makes sure that the data follows a particular pattern.",
+        "src": "2023 Q5(a)(iii) mark scheme",
+        "points": [
+         "Say the pattern that the question uses, such as two letters and then three digits."
+        ]
+       },
+       {
+        "head": "Type check",
+        "say": "Makes sure that the data is the correct data type.",
+        "src": "CCEA specification, Unit 4",
+        "points": [
+         "Say which data type is needed, such as a whole number."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "A tag code is one letter, a dash, then two digits. Which code passes the format check?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "A-7"
+          ],
+          [
+           "B",
+           "7-AB"
+          ],
+          [
+           "C",
+           "K-42"
+          ],
+          [
+           "D",
+           "K42"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "K-42 is a letter, a dash and two digits. A-7 has only one digit, 7-AB starts with a digit, and K42 has no dash."
+       },
+       {
+        "form": "mcq",
+        "stem": "The box for the number of kittens must hold a whole number. Somebody types the word four. Which check stops this?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Presence check"
+          ],
+          [
+           "B",
+           "Length check"
+          ],
+          [
+           "C",
+           "Type check"
+          ],
+          [
+           "D",
+           "Format check"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "The word four is text, not a whole number. A type check looks at the data type."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "kicker": "Part 1: Checking what gets typed in",
+   "title": "Range check, and choosing the right check",
+   "goal": "I can say what a range check does, and pick the best check for a rule.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "p5weigh",
+      "title": "Weighing a new dog",
+      "lead": "Press Next to try values at each limit, and just past it.",
+      "steps": [
+       "Dogs at this centre weigh from 1 to 90 kg. The lower limit is 1. The upper limit is 90.",
+       "0 is below the lower limit, so the range check fails.",
+       "1 is the lower limit. From 1 to 90 includes 1, so it passes.",
+       "90 is the upper limit. From 1 to 90 includes 90 too, so it passes.",
+       "91 is above the upper limit, so the range check fails."
+      ]
+     }
+    },
+    {
+     "say": [
+      "A [[range check|1]] makes sure a value is between two limits.",
+      "It must not be below the lower limit or above the upper limit.",
+      "“From 1 to 90” includes 1 and 90. “Between 1 and 90” in an exam question does too."
+     ]
+    },
+    {
+     "say": [
+      "Do not mix up range and length. A range check looks at the size of a number. A length check counts characters.",
+      "Take the number 90. A range check sees ninety. A length check sees 2 characters."
+     ]
+    },
+    {
+     "picture": {
+      "title": "The height rule at a theme park ride",
+      "lines": [
+       "You must be from 120 cm to 195 cm tall to go on this ride.",
+       "Somebody shorter is not safe in the seat.",
+       "Somebody taller does not fit under the bar."
+      ],
+      "match": [
+       [
+        "120 cm",
+        "The lower limit"
+       ],
+       [
+        "195 cm",
+        "The upper limit"
+       ],
+       [
+        "Comparing each height with 120 and 195",
+        "The range check"
+       ]
+      ],
+      "breaks": "There is one difference. A worker at the ride might look at you and guess. A program always compares the exact value.",
+      "heads": [
+       "At the ride",
+       "In a program"
+      ],
+      "img": {
+       "src": "t5-s4-height-sign.jpg",
+       "alt": "A theme park sign with a yellow arrow across the top. It says: You cannot be taller than this to ride.",
+       "cap": "A height sign at a ride. It shows only the upper limit.",
+       "credit": "Photo: Rick Obst, CC BY 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:You_cannot_be_taller_than_this_to_ride_sign.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "parts",
+      "title": "Which check does each job?",
+      "lead": "Click a card, then click the box for the check that does it.",
+      "big": "The adoption form",
+      "words": "p5.parts.",
+      "parts": [
+       "Presence check",
+       "Length check",
+       "Type check",
+       "Format check",
+       "Range check"
+      ],
+      "items": [
+       [
+        "The name must not be left empty",
+        0,
+        "This rule is about an empty box."
+       ],
+       [
+        "The password must have 8 characters or more",
+        1,
+        "This rule counts characters."
+       ],
+       [
+        "The age must be a whole number, not a word",
+        2,
+        "This rule is about the data type."
+       ],
+       [
+        "The date must look like DD/MM/YY",
+        3,
+        "This rule is about a pattern."
+       ],
+       [
+        "The weight must be from 1 to 90",
+        4,
+        "This rule has a smallest and a largest value."
+       ],
+       [
+        "The pet’s story must have 200 characters or fewer",
+        1,
+        "This rule counts characters."
+       ],
+       [
+        "The code must be two letters, then three digits",
+        3,
+        "This rule says where the letters and digits go."
+       ],
+       [
+        "The number of pets must be from 1 to 6",
+        4,
+        "This rule has a smallest and a largest value."
+       ],
+       [
+        "Something must be typed in the email box",
+        0,
+        "This rule is about an empty box."
+       ]
+      ],
+      "done": "Empty box: presence. Counting characters: length. Data type: type. Pattern: format. Smallest and largest value: range."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Range check",
+        "say": "Makes sure that a number is within the limits.",
+        "src": "2019 Q1(b) mark scheme",
+        "points": [
+         "A rule with a lowest and a highest number needs a range check.",
+         "A rule about how many characters needs a length check, even with two numbers."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "match",
+        "stem": "A dog walking form has four rules. Match each rule to the check that does it.",
+        "surface": {
+         "kind": "match",
+         "left": [
+          "The dog’s name must be filled in",
+          "The walk must last from 10 to 90 minutes",
+          "The start time must look like 09:30",
+          "The note must have 100 characters or fewer"
+         ],
+         "right": [
+          "Format check",
+          "Length check",
+          "Presence check",
+          "Range check",
+          "Type check"
+         ],
+         "heads": [
+          "Rule",
+          "Check"
+         ]
+        },
+        "key": {
+         "answer": [
+          2,
+          3,
+          0,
+          1
+         ]
+        },
+        "why": "Filled in means presence. A smallest and largest value means range. A pattern means format. Counting characters means length."
+       },
+       {
+        "form": "mcq",
+        "stem": "The rule is from 10 to 90 minutes. Which value is sent back?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "10"
+          ],
+          [
+           "B",
+           "45"
+          ],
+          [
+           "C",
+           "90"
+          ],
+          [
+           "D",
+           "95"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 3
+        },
+        "why": "95 is above the upper limit. 10 and 90 are the limits, so they are allowed."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "kicker": "Part 2: Validation in a program",
+   "title": "Testing for bad data: OR and AND",
+   "goal": "I can write a condition that finds values that are not allowed.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "p5or",
+      "title": "How many kittens?",
+      "lead": "Press Next. A yellow number makes the condition true.",
+      "steps": [
+       "The form allows from 1 to 9 kittens. Numbers outside that must be sent back.",
+       "The sign < means is less than. Kittens < 1 is true for 0, which is too small.",
+       "The sign > means is more than. Kittens > 9 is true for 10, 11 and 12.",
+       "OR is true if at least one side is true. So it finds every number that is not allowed.",
+       "AND needs both sides to be true. No number is below 1 and also above 9.",
+       "To find allowed numbers, use AND. >= means at least, and <= means at most."
+      ]
+     }
+    },
+    {
+     "say": [
+      "Some rules have two limits. Use **OR** to find values that are not allowed. The value is too small, or it is too big.",
+      "Use **AND** to find values that are allowed. The value is at least the lower limit, and at most the upper limit."
+     ]
+    },
+    {
+     "run": {
+      "title": "Test a number",
+      "lead": "Type a number of kittens, then press Next. Try 0, 1, 9 and 10.",
+      "code": [
+       "OUTPUT \"How many kittens?\"",
+       "INPUT Kittens",
+       "IF Kittens < 1 OR Kittens > 9 THEN",
+       "    OUTPUT \"Enter a number from 1 to 9\"",
+       "ELSE",
+       "    OUTPUT \"Thank you\"",
+       "END IF"
+      ],
+      "ask": [
+       {
+        "label": "Kittens",
+        "start": 12
+       }
+      ]
+     }
+    },
+    {
+     "say": [
+      "Write the variable name in both conditions: `Kittens < 1 OR Kittens > 9`.",
+      "`Kittens < 1 OR > 9` is not a full condition. The program does not know what to compare with 9."
+     ]
+    },
+    {
+     "picture": {
+      "title": "A group at a dog show",
+      "lines": [
+       "This group is for dogs from 60 cm to 72 cm tall.",
+       "A dog is turned away if it is too short or too tall.",
+       "A dog can enter if it is tall enough and short enough."
+      ],
+      "match": [
+       [
+        "Too short OR too tall",
+        "Finds values that are not allowed"
+       ],
+       [
+        "Tall enough AND short enough",
+        "Finds values that are allowed"
+       ]
+      ],
+      "breaks": "There is one difference. A person can say “between 60 and 72”. A program needs two full conditions.",
+      "heads": [
+       "Dog show",
+       "What the condition does"
+      ],
+      "img": {
+       "src": "t5-s5-dog-show.jpg",
+       "alt": "A row of large dogs stands in a show ring with their handlers.",
+       "cap": "A group at a dog show. The dogs stand in a row to be judged.",
+       "credit": "Photo: Rudolph.A.Furtado, CC BY 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Doberman_Pinscher_dogs_in_the_%22_Judging_Ring%22_at_Bombay_Presidency_Kennel_Club_Dog_Show.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "line",
+      "title": "Build the condition",
+      "lead": "Choose the two signs and the joining word. Then try the condition on every number.",
+      "levels": [
+       {
+        "v": "Puppies",
+        "a": 1,
+        "b": 8,
+        "lo": 0,
+        "hi": 10,
+        "opts": [
+         [
+          "<",
+          "<=",
+          ">"
+         ],
+         [
+          "OR",
+          "AND"
+         ],
+         [
+          "<",
+          ">=",
+          ">"
+         ]
+        ],
+        "start": [
+         "<=",
+         "AND",
+         ">="
+        ],
+        "ans": [
+         "<",
+         "OR",
+         ">"
+        ],
+        "ask": "From 1 to 8 puppies are allowed. Make it true for every number that is not allowed.",
+        "hint": "The number is too small, or it is too big. 1 and 8 are allowed, so the condition must be false for them.",
+        "why": "It is true for 0, 9 and 10. Those are the numbers that are not allowed."
+       },
+       {
+        "v": "Weight",
+        "a": 5,
+        "b": 10,
+        "lo": 3,
+        "hi": 12,
+        "opts": [
+         [
+          ">",
+          ">=",
+          "<"
+         ],
+         [
+          "OR",
+          "AND"
+         ],
+         [
+          "<",
+          "<=",
+          ">"
+         ]
+        ],
+        "start": [
+         ">",
+         "OR",
+         "<"
+        ],
+        "ans": [
+         ">=",
+         "AND",
+         "<="
+        ],
+        "ask": "A dog lead in the shop is for dogs from 5 to 10 kg. Make it true for every weight that is allowed.",
+        "hint": "The weight must be big enough and small enough. 5 and 10 are allowed, so the condition must be true for them.",
+        "why": "It is true for 5, 10 and every number between them."
+       },
+       {
+        "v": "Age",
+        "a": 15,
+        "b": 19,
+        "lo": 13,
+        "hi": 21,
+        "opts": [
+         [
+          ">",
+          ">=",
+          "<"
+         ],
+         [
+          "OR",
+          "AND"
+         ],
+         [
+          "<",
+          "<=",
+          ">"
+         ]
+        ],
+        "start": [
+         ">=",
+         "OR",
+         "<="
+        ],
+        "ans": [
+         ">",
+         "AND",
+         "<"
+        ],
+        "ask": "Helpers must be older than 15 and younger than 19. Make it true for every age that is allowed.",
+        "hint": "Older than 15 does not include 15. Younger than 19 does not include 19.",
+        "why": "It is true for 16, 17 and 18. Older than 15 leaves out 15 itself."
+       }
+      ],
+      "done": "OR finds values outside the limits. AND finds values inside them. Always check the limits themselves."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Marks for the condition",
+        "say": "There is 1 mark for each condition, and 1 mark for the word that joins them.",
+        "src": "2022 Q4(b)(i) mark scheme",
+        "points": [
+         "Write the variable name in both conditions.",
+         "Test your condition on the two limits. A rule that says from 1 to 9 allows both limits."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "A nest box form allows from 3 to 12 eggs. Which condition finds the numbers that are not allowed?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Eggs < 3 OR Eggs > 12"
+          ],
+          [
+           "B",
+           "Eggs < 3 AND Eggs > 12"
+          ],
+          [
+           "C",
+           "Eggs <= 3 OR Eggs >= 12"
+          ],
+          [
+           "D",
+           "Eggs >= 3 AND Eggs <= 12"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 0
+        },
+        "why": "The number is too small or too big, so use OR. 3 is not less than 3, and 12 is not more than 12. So this condition does not find 3 or 12."
+       },
+       {
+        "form": "mcq",
+        "stem": "Which numbers make this condition true: Eggs >= 3 AND Eggs <= 12?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Only 3 and 12"
+          ],
+          [
+           "B",
+           "Every whole number from 3 to 12"
+          ],
+          [
+           "C",
+           "Numbers below 3 and numbers above 12"
+          ],
+          [
+           "D",
+           "No numbers at all"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "The number must be at least 3 and at most 12. So it is true for 3, 12 and every number between them."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "kicker": "Part 2: Validation in a program",
+   "title": "The validation loop",
+   "goal": "I can follow a loop that keeps asking until the input is allowed.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Keep asking until it is allowed",
+      "lead": "The program allows from 1 to 4 cats. The lines from DO to WHILE can repeat. Somebody types 6, then 3.",
+      "code": [
+       "DO",
+       "    Valid = TRUE",
+       "    OUTPUT \"How many cats?\"",
+       "    INPUT Cats",
+       "    IF Cats < 1 OR Cats > 4 THEN",
+       "        Valid = FALSE",
+       "        OUTPUT \"Enter a number from 1 to 4\"",
+       "    END IF",
+       "WHILE Valid = FALSE",
+       "OUTPUT \"Cats booked:\", Cats"
+      ],
+      "inputs": [
+       6,
+       3
+      ]
+     }
+    },
+    {
+     "say": [
+      "Valid is a Boolean variable, so it holds TRUE or FALSE. It remembers if the last input was allowed.",
+      "Each time round, Valid starts as TRUE. A bad input changes it to FALSE.",
+      "The last line of the loop asks a question. If Valid is FALSE, the program goes back to DO. If Valid is TRUE, it carries on."
+     ]
+    },
+    {
+     "say": [
+      "The error message tells the user what to type. A message that only says “Error” does not help them.",
+      "A loop like this is called a [[validation loop|1]]."
+     ]
+    },
+    {
+     "run": {
+      "title": "Check at the top instead",
+      "lead": "This loop starts with WHILE. Somebody types 0, then 4. Press Next.",
+      "code": [
+       "Valid = FALSE",
+       "WHILE Valid = FALSE",
+       "    OUTPUT \"How many cats?\"",
+       "    INPUT Cats",
+       "    IF Cats >= 1 AND Cats <= 4 THEN",
+       "        Valid = TRUE",
+       "    ELSE",
+       "        OUTPUT \"Enter a number from 1 to 4\"",
+       "    END IF",
+       "END WHILE",
+       "OUTPUT \"Cats booked:\", Cats"
+      ],
+      "inputs": [
+       0,
+       4
+      ]
+     }
+    },
+    {
+     "say": [
+      "Here Valid must start as FALSE. WHILE checks Valid before the loop starts. If Valid was TRUE, the loop would never run.",
+      "The IF looks for allowed values this time, so it uses AND. The error message goes in the ELSE."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Weighing a wriggly cat",
+      "lines": [
+       "A cat jumps off the scales, so the scales show 0 kg.",
+       "No cat weighs 0 kg. You put the cat back on and look again.",
+       "The scales show 4 kg. You write down the weight and stop."
+      ],
+      "match": [
+       [
+        "Looking at the scales again and again",
+        "The loop"
+       ],
+       [
+        "Yes or no: can the weight be right?",
+        "TRUE or FALSE in the variable Valid"
+       ]
+      ],
+      "breaks": "There is one difference. You might give up after ten tries. This loop goes on until the input is allowed.",
+      "heads": [
+       "At the vet",
+       "In a program"
+      ],
+      "img": {
+       "src": "t5-s6-scales.jpg",
+       "alt": "A striped cat lies on a set of scales at the vet.",
+       "cap": "A cat on the scales at the vet. This one is lying still, so it can be weighed.",
+       "credit": "Photo: RL0919, CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Cat_on_a_veterinary_scale.png"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "live",
+      "title": "Be the user",
+      "lead": "The program stops at INPUT and waits for you. Type a number and press Enter.",
+      "code": [
+       "DO",
+       "    Valid = TRUE",
+       "    INPUT Bowls",
+       "    IF Bowls < 2 OR Bowls > 6 THEN",
+       "        Valid = FALSE",
+       "        OUTPUT \"Enter a number from 2 to 6\"",
+       "    END IF",
+       "WHILE Valid = FALSE",
+       "OUTPUT \"Bowls to fill:\", Bowls"
+      ],
+      "label": "Number of bowls",
+      "job": "Do these three jobs in order. Watch what Valid holds each time.",
+      "goals": [
+       {
+        "ask": "Type a number that is too small.",
+        "want": "again",
+        "lt": 2,
+        "hint": "The lower limit is 2.",
+        "show": "1",
+        "miss": "That number is not too small. The lower limit is 2.",
+        "why": "Your number set Valid to FALSE, so the loop went back and asked again."
+       },
+       {
+        "ask": "Type a number that is too big.",
+        "want": "again",
+        "gt": 6,
+        "hint": "The upper limit is 6.",
+        "show": "9",
+        "miss": "That number is not too big. The upper limit is 6.",
+        "why": "Valid changed to FALSE again. The loop will ask as many times as it needs to."
+       },
+       {
+        "ask": "Type the biggest number that is allowed.",
+        "want": "end",
+        "only": "6",
+        "hint": "The upper limit is allowed too.",
+        "show": "6",
+        "miss": "That is not the biggest number allowed. Look at the condition in line 4.",
+        "why": "Valid stayed TRUE, so the loop stopped and the program carried on."
+       }
+      ],
+      "done": "The loop repeats while Valid is FALSE. It stops when an allowed value is typed in.",
+      "num": true
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Marks for a validation loop",
+        "say": "There are marks for the loop, setting the variable, the input, both conditions, the word that joins them, and the error message.",
+        "src": "2019 Q9(b)(i) mark scheme",
+        "points": [
+         "Use OR to find bad values. Use AND to find good values.",
+         "Leaving out the error message loses a mark.",
+         "Forgetting to change Valid loses a mark."
+        ]
+       },
+       {
+        "head": "Which loop?",
+        "say": "Use WHILE or DO WHILE. A FOR loop does not get the mark.",
+        "src": "2023 Q4(d) mark scheme",
+        "points": [
+         "Nobody knows how many tries the user will need, so you cannot use a loop that repeats a set number of times."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "The user types 9, then 0, then 2. What does this program show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Only 2"
+          ],
+          [
+           "B",
+           "The message once, then 2"
+          ],
+          [
+           "C",
+           "The message twice, then 2"
+          ],
+          [
+           "D",
+           "The message three times"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "9 is too big and 0 is too small, so the message is shown twice. 2 is allowed, so the loop stops and 2 is shown.",
+        "code": [
+         "DO",
+         "    Valid = TRUE",
+         "    INPUT Beds",
+         "    IF Beds < 1 OR Beds > 5 THEN",
+         "        Valid = FALSE",
+         "        OUTPUT \"From 1 to 5\"",
+         "    END IF",
+         "WHILE Valid = FALSE",
+         "OUTPUT Beds"
+        ],
+        "run": {
+         "code": [
+          "DO",
+          "    Valid = TRUE",
+          "    INPUT Beds",
+          "    IF Beds < 1 OR Beds > 5 THEN",
+          "        Valid = FALSE",
+          "        OUTPUT \"From 1 to 5\"",
+          "    END IF",
+          "WHILE Valid = FALSE",
+          "OUTPUT Beds"
+         ],
+         "inputs": [
+          9,
+          0,
+          2
+         ]
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "Somebody moves the line Valid = TRUE so that it is above DO. The user types 9, then 2. What happens after they type 2?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "The program shows 2 and stops."
+          ],
+          [
+           "B",
+           "The program asks again, because Valid is still FALSE."
+          ],
+          [
+           "C",
+           "The error message is shown again."
+          ],
+          [
+           "D",
+           "The program does not start."
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "9 changed Valid to FALSE. Nothing inside the loop changes it back to TRUE, so the loop never stops."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "kicker": "Part 2: Validation in a program",
+   "title": "A validation loop for letters and menus",
+   "goal": "I can write a validation loop that only accepts certain letters.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Only Y or N",
+      "lead": "The sign != means is not equal to. Somebody types maybe, then N. Press Next.",
+      "code": [
+       "DO",
+       "    Valid = TRUE",
+       "    OUTPUT \"Is the dog good with cats?\"",
+       "    INPUT Answer",
+       "    IF Answer != \"Y\" AND Answer != \"N\" THEN",
+       "        Valid = FALSE",
+       "        OUTPUT \"Type Y or N\"",
+       "    END IF",
+       "WHILE Valid = FALSE",
+       "OUTPUT \"Saved:\", Answer"
+      ],
+      "inputs": [
+       "maybe",
+       "N"
+      ]
+     }
+    },
+    {
+     "say": [
+      "An answer is bad if it is not Y **and** it is not N. So this condition needs AND.",
+      "A number is bad if it is too small or too big, so that check used OR. A letter is bad only when both parts are true: not Y, and not N.",
+      "Letters are text, so they need quotation marks."
+     ]
+    },
+    {
+     "run": {
+      "title": "What if you use OR by mistake?",
+      "lead": "The user types Y, which should be allowed. Press Next to see what OR does.",
+      "code": [
+       "INPUT Answer",
+       "IF Answer != \"Y\" OR Answer != \"N\" THEN",
+       "    OUTPUT \"Type Y or N\"",
+       "ELSE",
+       "    OUTPUT \"Saved:\", Answer",
+       "END IF"
+      ],
+      "inputs": [
+       "Y"
+      ]
+     }
+    },
+    {
+     "say": [
+      "Y is not equal to N, so the second part is true. OR only needs one true part.",
+      "Now think of N. N is not equal to Y, so the first part is true. Any other letter is different from both. So the message shows for every answer.",
+      "You can look for good answers instead: `Answer = \"Y\" OR Answer = \"N\"`. That one does use OR. The error message then goes after ELSE."
+     ]
+    },
+    {
+     "picture": {
+      "title": "A fussy cat",
+      "lines": [
+       "Imagine a cat that only eats chicken or fish.",
+       "You offer it a carrot. That is not chicken and it is not fish.",
+       "The cat turns away and waits for something else."
+      ],
+      "match": [
+       [
+        "Not chicken AND not fish",
+        "The answer is not allowed"
+       ],
+       [
+        "Chicken OR fish",
+        "The answer is allowed"
+       ]
+      ],
+      "breaks": "There is one difference. A cat might change its mind. A program follows the same condition every time.",
+      "heads": [
+       "The food",
+       "What it means"
+      ],
+      "img": {
+       "src": "t5-s7-fussy-cat.jpg",
+       "alt": "A ginger cat crouches beside a blue bowl of dry food and looks up.",
+       "cap": "A cat at its bowl. A fussy cat eats only some foods.",
+       "credit": "Photo: Linda Hosek, public domain",
+       "page": "https://commons.wikimedia.org/wiki/File:A_cat_pauses_over_a_bowl_of_food,_2011.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "build",
+      "title": "A or V?",
+      "lead": "The menu has two choices: A to adopt a pet, V to visit. The line Valid = FALSE is already written. Build the rest. You will not need every line.",
+      "job": "Keep asking until the user types A or V. Then show Choice saved.",
+      "lines": [
+       {
+        "id": "w",
+        "t": "WHILE Valid = FALSE"
+       },
+       {
+        "id": "i",
+        "t": "INPUT Choice"
+       },
+       {
+        "id": "c",
+        "t": "IF Choice = \"A\" OR Choice = \"V\" THEN"
+       },
+       {
+        "id": "x",
+        "t": "IF Choice = \"A\" AND Choice = \"V\" THEN"
+       },
+       {
+        "id": "t",
+        "t": "Valid = TRUE"
+       },
+       {
+        "id": "e",
+        "t": "ELSE"
+       },
+       {
+        "id": "m",
+        "t": "OUTPUT \"Type A or V\""
+       },
+       {
+        "id": "f",
+        "t": "END IF"
+       },
+       {
+        "id": "n",
+        "t": "END WHILE"
+       },
+       {
+        "id": "s",
+        "t": "OUTPUT \"Choice saved\""
+       }
+      ],
+      "need": 9,
+      "hints": [
+       "Start with the loop. The input goes inside it, so that the user can type again.",
+       "Look for a good choice. Can one choice be A and V at the same time?",
+       "A good choice changes Valid to TRUE. A bad choice shows the message, so that goes in ELSE."
+      ],
+      "done": "The loop repeats until the choice is A or V. Small a is sent back, because a and A are different characters.",
+      "tests": [
+       {
+        "in": [
+         "B",
+         "A"
+        ],
+        "out": "Type A or V, Choice saved"
+       },
+       {
+        "in": [
+         "V"
+        ],
+        "out": "Choice saved"
+       },
+       {
+        "in": [
+         "7",
+         "a",
+         "V"
+        ],
+        "out": "Type A or V, Type A or V, Choice saved"
+       }
+      ],
+      "before": [
+       "Valid = FALSE"
+      ],
+      "inHead": "The user types"
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Letters in a condition",
+        "say": "There is 1 mark for each condition, and 1 mark for the AND or OR that joins them.",
+        "src": "2025 Q6(d)(ii) mark scheme",
+        "points": [
+         "Use the exact variable name from the question.",
+         "To find bad answers, use != with AND. To find good answers, use = with OR."
+        ]
+       },
+       {
+        "head": "A menu with numbers",
+        "say": "A menu numbered 1 to 5 needs a range check inside a validation loop.",
+        "src": "2023 Q4(d) mark scheme",
+        "points": [
+         "Use the DO loop from the last screen, with 1 and 5 as the limits."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "A form asks for the size of a dog coat. Only S or L is allowed. Which condition finds an answer that is not allowed?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Size != \"S\" OR Size != \"L\""
+          ],
+          [
+           "B",
+           "Size != \"S\" AND Size != \"L\""
+          ],
+          [
+           "C",
+           "Size = \"S\" OR Size = \"L\""
+          ],
+          [
+           "D",
+           "Size = \"S\" AND Size = \"L\""
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "A bad answer is not S and it is not L. With OR, every answer would be sent back."
+       },
+       {
+        "form": "mcq",
+        "stem": "A menu has choices 1 to 3. The user types 5, then 3. What does this program show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Option 3"
+          ],
+          [
+           "B",
+           "Choose 1 to 3, then Option 3"
+          ],
+          [
+           "C",
+           "Choose 1 to 3, then Choose 1 to 3, then Option 3"
+          ],
+          [
+           "D",
+           "Option 5, then Option 3"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "5 is not allowed, so the message is shown once. 3 is the upper limit, so it is allowed.",
+        "code": [
+         "Valid = FALSE",
+         "WHILE Valid = FALSE",
+         "    INPUT Option",
+         "    IF Option >= 1 AND Option <= 3 THEN",
+         "        Valid = TRUE",
+         "    ELSE",
+         "        OUTPUT \"Choose 1 to 3\"",
+         "    END IF",
+         "END WHILE",
+         "OUTPUT \"Option\", Option"
+        ],
+        "run": {
+         "code": [
+          "Valid = FALSE",
+          "WHILE Valid = FALSE",
+          "    INPUT Option",
+          "    IF Option >= 1 AND Option <= 3 THEN",
+          "        Valid = TRUE",
+          "    ELSE",
+          "        OUTPUT \"Choose 1 to 3\"",
+          "    END IF",
+          "END WHILE",
+          "OUTPUT \"Option\", Option"
+         ],
+         "inputs": [
+          5,
+          3
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "kicker": "Part 2: Validation in a program",
+   "title": "Checking a username and password",
+   "goal": "I can use a condition that checks a username and a password.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Staff login",
+      "lead": "The username is vet24 and the password is Paws#77. Change what is typed, then press Next.",
+      "code": [
+       "OUTPUT \"Enter username\"",
+       "INPUT User",
+       "OUTPUT \"Enter password\"",
+       "INPUT Pass",
+       "IF User = \"vet24\" AND Pass = \"Paws#77\" THEN",
+       "    OUTPUT \"Welcome\"",
+       "ELSE",
+       "    OUTPUT \"Login not correct\"",
+       "END IF"
+      ],
+      "ask": [
+       {
+        "label": "User",
+        "start": "vet24"
+       },
+       {
+        "label": "Pass",
+        "start": "paws#77"
+       }
+      ]
+     }
+    },
+    {
+     "say": [
+      "The condition uses AND, because the username and the password must both be right.",
+      "P and p are different characters. So paws#77 is not the same as Paws#77.",
+      "The message does not say which one is wrong. If it did, it would help somebody who is guessing."
+     ]
+    },
+    {
+     "say": [
+      "Validation and a login do different jobs. Validation checks that data follows the rules.",
+      "A login checks that data matches the saved username and password. A password can follow every rule and still be the wrong password. For example, it has 8 characters, but they are the wrong 8."
+     ]
+    },
+    {
+     "picture": {
+      "title": "The medicine room at the vet",
+      "lines": [
+       "The door has a lock for a key, and a keypad for a code.",
+       "This door is set so that you need both.",
+       "The right key with the wrong code does not open it."
+      ],
+      "match": [
+       [
+        "The key",
+        "The username"
+       ],
+       [
+        "The code",
+        "The password"
+       ],
+       [
+        "The door opens",
+        "The message Welcome"
+       ]
+      ],
+      "breaks": "There is one difference. You can feel when the key does not turn. The program does not say which one is wrong.",
+      "heads": [
+       "Medicine room",
+       "Login"
+      ],
+      "img": {
+       "src": "t5-s8-lock.jpg",
+       "alt": "A metal lock with a keypad, a handle and a keyhole.",
+       "cap": "A lock with a keypad at the top and a keyhole at the bottom.",
+       "credit": "Photo: Mattes, CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Electronic_lock_with_number_pad.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "guess",
+      "title": "Who gets in?",
+      "lead": "Read each program and what was typed. Click what the program shows. Then press Next to watch it run.",
+      "rounds": [
+       {
+        "code": [
+         "INPUT User",
+         "INPUT Pass",
+         "IF User = \"desk1\" AND Pass = \"Kit10!\" THEN",
+         "    OUTPUT \"Welcome\"",
+         "ELSE",
+         "    OUTPUT \"Login not correct\"",
+         "END IF"
+        ],
+        "in": [
+         "desk1",
+         "Kit10"
+        ],
+        "q": "The user types desk1, then Kit10. What is shown?",
+        "opts": [
+         "Welcome",
+         "Login not correct"
+        ],
+        "a": "Login not correct",
+        "hint": "Compare the password one character at a time.",
+        "why": "The ! is missing, so the password does not match. AND needs both parts to be true."
+       },
+       {
+        "code": [
+         "INPUT User",
+         "INPUT Pass",
+         "IF User = \"desk1\" OR Pass = \"Kit10!\" THEN",
+         "    OUTPUT \"Welcome\"",
+         "ELSE",
+         "    OUTPUT \"Login not correct\"",
+         "END IF"
+        ],
+        "in": [
+         "desk1",
+         "hello"
+        ],
+        "q": "This program uses OR. The user types desk1, then hello. What is shown?",
+        "opts": [
+         "Welcome",
+         "Login not correct"
+        ],
+        "a": "Welcome",
+        "hint": "OR only needs one part to be true.",
+        "why": "The username is right, and OR only needs one true part. Anybody who knows a username could get in without the password."
+       },
+       {
+        "code": [
+         "INPUT User",
+         "INPUT Pass",
+         "IF User = \"desk1\" THEN",
+         "    IF Pass = \"Kit10!\" THEN",
+         "        OUTPUT \"Welcome\"",
+         "    ELSE",
+         "        OUTPUT \"Login not correct\"",
+         "    END IF",
+         "ELSE",
+         "    OUTPUT \"Login not correct\"",
+         "END IF"
+        ],
+        "in": [
+         "desk1",
+         "Kit10!"
+        ],
+        "q": "This program has an IF inside an IF. The inside IF only runs if the first condition is true. The user types the username desk1 and the password Kit10! this time. What is shown?",
+        "opts": [
+         "Welcome",
+         "Login not correct"
+        ],
+        "a": "Welcome",
+        "hint": "The outside IF checks the username. The inside IF checks the password.",
+        "why": "Both conditions are true. A wrong username or a wrong password would show Login not correct. So this does the same job as AND."
+       }
+      ],
+      "done": "A login needs the username and the password to be right. Use AND, or an IF inside an IF."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Login conditions",
+        "say": "There is 1 mark for each condition, and 1 mark for AND.",
+        "src": "2026 Q8(c)(ii) mark scheme",
+        "points": [
+         "There is 1 mark for the message when the login works, and 1 mark for the message in ELSE.",
+         "Copy the username and password exactly, inside quotation marks.",
+         "An IF inside an IF can be used instead of AND."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "The user types cara7, then sunny8. What does this program show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Door open"
+          ],
+          [
+           "B",
+           "Try again"
+          ],
+          [
+           "C",
+           "Door open, then Try again"
+          ],
+          [
+           "D",
+           "cara7, then sunny8"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "The user typed sunny8 with a small s. The program needs Sunny8. AND needs both parts to be right.",
+        "code": [
+         "INPUT Name",
+         "INPUT Code",
+         "IF Name = \"cara7\" AND Code = \"Sunny8\" THEN",
+         "    OUTPUT \"Door open\"",
+         "ELSE",
+         "    OUTPUT \"Try again\"",
+         "END IF"
+        ],
+        "run": {
+         "code": [
+          "INPUT Name",
+          "INPUT Code",
+          "IF Name = \"cara7\" AND Code = \"Sunny8\" THEN",
+          "    OUTPUT \"Door open\"",
+          "ELSE",
+          "    OUTPUT \"Try again\"",
+          "END IF"
+         ],
+         "inputs": [
+          "cara7",
+          "sunny8"
+         ]
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "A login lets somebody in with the right password and the wrong username. What is the mistake?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "The condition uses OR and should use AND."
+          ],
+          [
+           "B",
+           "The condition uses AND and should use OR."
+          ],
+          [
+           "C",
+           "There is no loop."
+          ],
+          [
+           "D",
+           "The password has no quotation marks."
+          ]
+         ]
+        },
+        "key": {
+         "answer": 0
+        },
+        "why": "OR is true even if just one part is true. AND needs both parts to be true."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "kicker": "Part 3: When a program goes wrong",
+   "title": "Syntax errors",
+   "goal": "I can say what a syntax error is, and find and fix one.",
+   "blocks": [
+    {
+     "run": {
+      "title": "A program that cannot start",
+      "lead": "This program should say that it is time for a walk. Press Next to try to start it.",
+      "code": [
+       "Dog = \"Biscuit\"",
+       "OUTPUT \"Time for a walk",
+       "OUTPUT Dog"
+      ],
+      "inputs": [],
+      "notes": {
+       "2": "Line 2 has no quotation mark at the end."
+      }
+     }
+    },
+    {
+     "say": [
+      "Every programming language has rules for how code must be written. These rules are called its syntax.",
+      "A [[syntax error|1]] is code that breaks the rules of the language.",
+      "Before the program runs, the computer translates your code into a form it can run. This is called [[compiling|1]]."
+     ]
+    },
+    {
+     "say": [
+      "If there is a syntax error, the code cannot be compiled. So the program cannot start, and not even line 1 runs.",
+      "Do not write that the program crashes. A program must be running before it can crash."
+     ]
+    },
+    {
+     "picture": {
+      "title": "A word game that does not accept your word",
+      "lines": [
+       "You put down a word that is not in the dictionary.",
+       "The word does not count. You take the letters back.",
+       "You put down a word that is spelled correctly. Then the game goes on."
+      ],
+      "match": [
+       [
+        "The spelling rules",
+        "The rules of the language"
+       ],
+       [
+        "A word the game does not accept",
+        "A syntax error"
+       ],
+       [
+        "You put it right before the game goes on",
+        "You fix it before the program can run"
+       ]
+      ],
+      "breaks": "There is one difference. A friend could still guess what you meant. A computer does not guess.",
+      "heads": [
+       "Word game",
+       "Program"
+      ],
+      "img": {
+       "src": "t5-s9-word-game.jpg",
+       "alt": "People place letter tiles on the board of a word game.",
+       "cap": "A word game. A word has to be spelled correctly to count.",
+       "credit": "Photo: Homo Anchorus, CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Interacting_with_the_scrabble_board.jpg"
+      }
+     }
+    },
+    {
+     "say": [
+      "These are common syntax errors.",
+      "A keyword is spelled wrong, such as OUTPTU. A keyword is a word the language uses, such as OUTPUT.",
+      "A symbol is missing, such as a quotation mark, a bracket or a comma.",
+      "An END line is missing, such as END IF.",
+      "A spelling mistake inside quotation marks is not a syntax error. The program still runs and shows the text exactly as you typed it."
+     ]
+    },
+    {
+     "play": {
+      "kind": "bug",
+      "title": "Error clinic: syntax",
+      "lead": "Each program breaks a rule of the language. Find the line and fix it.",
+      "rounds": [
+       {
+        "code": [
+         "INPUT Bowls",
+         "OUTPTU \"Bowls to fill:\", Bowls",
+         "OUTPUT \"Thank you\""
+        ],
+        "in": [
+         "4"
+        ],
+        "should": "Show the number of bowls to fill, then Thank you.",
+        "line": 2,
+        "type": "syntax",
+        "fixes": [
+         [
+          "OUTPUT \"Bowls to fill:, Bowls",
+          "The keyword is right, but now a quotation mark is missing."
+         ],
+         [
+          "OUTPUT \"Bowls to fill:\", Bowls",
+          ""
+         ],
+         [
+          "OUPUT \"Bowls to fill:\", Bowls",
+          "The keyword is still spelled wrong."
+         ]
+        ],
+        "good": 1,
+        "found": "Yes. OUTPTU is not a keyword in this language.",
+        "not": {
+         "1": "That line is right. INPUT is spelled correctly.",
+         "3": "That line is right. It has the keyword and both quotation marks."
+        },
+        "hint": "Read the first word of each line, one letter at a time.",
+        "fixHint": "Check the spelling of the keyword and both quotation marks.",
+        "why": "OUTPUT is spelled correctly now, so the program can start."
+       },
+       {
+        "code": [
+         "FOR Pen = 1 4",
+         "    OUTPUT \"Clean pen\", Pen",
+         "END FOR"
+        ],
+        "should": "Tell the staff to clean pens 1 to 4.",
+        "line": 1,
+        "type": "syntax",
+        "fixes": [
+         [
+          "FOR Pen = 1 TO 4",
+          ""
+         ],
+         [
+          "FOR Pen 1 TO 4",
+          "The equals sign is missing now."
+         ],
+         [
+          "FOR Pen = 1, 4",
+          "A comma does not work here. A FOR line needs a word between the 1 and the 4."
+         ]
+        ],
+        "good": 0,
+        "found": "Yes. A word is missing from the FOR line.",
+        "hint": "FOR Pen = 1 ? 4. Which word goes where the ? is?",
+        "fixHint": "The pattern is FOR, a variable, =, the first number, TO, the last number.",
+        "why": "The FOR line follows the rule now, so all four pens are shown."
+       },
+       {
+        "code": [
+         "INPUT Age",
+         "IF Age => 8 THEN",
+         "    OUTPUT \"Quiet pen\"",
+         "ELSE",
+         "    OUTPUT \"Main pen\"",
+         "END IF"
+        ],
+        "in": [
+         "9"
+        ],
+        "should": "Show Quiet pen for a dog aged 8 or more.",
+        "line": 2,
+        "type": "syntax",
+        "fixes": [
+         [
+          "IF >= 8 THEN",
+          "The variable name is missing now. The program does not know what to compare."
+         ],
+         [
+          "IF Age = > 8 THEN",
+          "The two signs are still the wrong way round."
+         ],
+         [
+          "IF Age >= 8 THEN",
+          ""
+         ]
+        ],
+        "good": 2,
+        "found": "Yes. The sign => is not in the language.",
+        "hint": "Look at the sign in the condition.",
+        "fixHint": "Greater than comes first, then the equals sign.",
+        "why": "The sign >= is part of the language, so the program can start."
+       }
+      ],
+      "done": "A syntax error breaks a rule of the language. Fix it, and the program can start."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Syntax error",
+        "say": "The code does not follow the rules of the programming language.",
+        "src": "2019 Q5 mark scheme",
+        "points": [
+         "It must be corrected before the program can run.",
+         "It is found when the program is compiled.",
+         "Example: a keyword is spelled wrong."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "Which line has a syntax error?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "OUTPUT \"Good dog\""
+          ],
+          [
+           "B",
+           "INPUT Name"
+          ],
+          [
+           "C",
+           "OUTPUT Good dog\""
+          ],
+          [
+           "D",
+           "Age = Age + 1"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "The first quotation mark is missing, so the line breaks a rule of the language."
+       },
+       {
+        "form": "mcq",
+        "stem": "A program has a syntax error in line 6. What happens when you try to run it?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Lines 1 to 5 run, then it crashes."
+          ],
+          [
+           "B",
+           "It runs to the end, but the output is wrong."
+          ],
+          [
+           "C",
+           "It does not start."
+          ],
+          [
+           "D",
+           "It skips line 6."
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "The code cannot be compiled until the error is fixed. So none of the lines run."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "kicker": "Part 3: When a program goes wrong",
+   "title": "Execution errors",
+   "goal": "I can say what an execution error is, and find and fix one.",
+   "blocks": [
+    {
+     "run": {
+      "title": "A program that crashes",
+      "lead": "This program shares 600 grams of food. Somebody types 0 dogs. Press Next.",
+      "code": [
+       "OUTPUT \"How many dogs?\"",
+       "INPUT Dogs",
+       "Share = 600 / Dogs",
+       "OUTPUT \"Grams each:\", Share"
+      ],
+      "inputs": [
+       0
+      ]
+     }
+    },
+    {
+     "say": [
+      "Execute means run. An [[execution error|1]] happens while the program is running, and the program crashes. Crashes means it stops suddenly.",
+      "The code follows the rules of the language, so it compiles and starts. Then it meets an instruction it cannot carry out.",
+      "Some people call this a run-time error. It means the same thing."
+     ]
+    },
+    {
+     "say": [
+      "With 0 dogs it crashes, because a number cannot be divided by 0. With 3 dogs each gets 200 grams.",
+      "So an execution error might only show up for some inputs."
+     ]
+    },
+    {
+     "run": {
+      "title": "Another crash",
+      "lead": "This array holds three names. Counting starts at 0, so the indexes are 0, 1 and 2.",
+      "code": [
+       "Names = [\"Rex\", \"Tig\", \"Bo\"]",
+       "OUTPUT Names[0]",
+       "OUTPUT Names[3]",
+       "OUTPUT \"All done\""
+      ],
+      "inputs": []
+     }
+    },
+    {
+     "say": [
+      "These all cause an execution error:",
+      "The program uses an index that is not in the array.",
+      "The program opens a file that does not exist.",
+      "The program does a sum with a word. For example, it tries to multiply ten, typed as a word, by 8.",
+      "The computer runs out of memory. For example, a loop keeps adding to a list and never stops."
+     ]
+    },
+    {
+     "picture": {
+      "title": "A recipe you cannot finish",
+      "lines": [
+       "Every line of the recipe is written correctly, so you start cooking.",
+       "Step 4 says to add two eggs. There are no eggs.",
+       "You cannot do step 4, so you have to stop."
+      ],
+      "match": [
+       [
+        "The recipe is written correctly",
+        "The code compiles"
+       ],
+       [
+        "You start cooking",
+        "The program starts"
+       ],
+       [
+        "You cannot do step 4",
+        "The execution error"
+       ]
+      ],
+      "breaks": "There is one difference. You might use something else instead of eggs. A program just stops.",
+      "heads": [
+       "Recipe",
+       "Program"
+      ],
+      "img": {
+       "src": "t5-s10-egg-box.jpg",
+       "alt": "An open egg box with space for six eggs. There are no eggs in it.",
+       "cap": "An empty egg box. Step 4 cannot be done.",
+       "credit": "Photo: MarkusHagenlocher, CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:6er-Eierkarton.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "bug",
+      "title": "Error clinic: crash or no start?",
+      "lead": "Run each program. Find the line, say which type of error it is, then fix it.",
+      "rounds": [
+       {
+        "code": [
+         "Treats = 24",
+         "Dogs = 0",
+         "INPUT Cats",
+         "OUTPUT \"Treats for each cat:\", Treats / Dogs"
+        ],
+        "in": [
+         "6"
+        ],
+        "should": "Share 24 treats between the cats. There are no dogs today.",
+        "line": 4,
+        "type": "execution",
+        "typeWhy": "It started, because it asked for the number of cats. Then it crashed at line 4. That is an execution error.",
+        "typeNo": "The program started, because it asked for the number of cats. Then it crashed at line 4.",
+        "fixes": [
+         [
+          "OUTPUT \"Treats for each cat:\", Cats / Treats",
+          "It works out 6 divided by 24. You need 24 divided by 6."
+         ],
+         [
+          "OUTPUT \"Treats for each cat:\", Treats - Cats",
+          "That takes 6 away from 24. It does not share the treats."
+         ],
+         [
+          "OUTPUT \"Treats for each cat:\", Treats / Cats",
+          ""
+         ]
+        ],
+        "good": 2,
+        "found": "Yes. Dogs holds 0, and a number cannot be divided by 0.",
+        "not": {
+         "2": "There are no dogs today, so 0 is right. Which line divides by Dogs?"
+        },
+        "hint": "The message says which line crashed.",
+        "fixHint": "The treats are for the cats. Which variable holds the number of cats?",
+        "why": "24 divided by 6 is 4, so each cat gets 4 treats."
+       },
+       {
+        "code": [
+         "Names = [\"Rex\", \"Tig\", \"Bo\"]",
+         "FOR i = 0 TO 3",
+         "    OUTPUT Names[i]",
+         "END FOR"
+        ],
+        "should": "Show all three names.",
+        "line": 2,
+        "type": "execution",
+        "typeWhy": "It showed three names, then crashed. That is an execution error.",
+        "typeNo": "The program started and showed three names. Then it crashed.",
+        "fixes": [
+         [
+          "FOR i = 1 TO 3",
+          "This starts at 1, so it misses Rex. It still goes up to 3."
+         ],
+         [
+          "FOR i = 0 TO 2",
+          ""
+         ],
+         [
+          "FOR i = 1 TO 2",
+          "This misses Rex, because Rex has index 0."
+         ]
+        ],
+        "good": 1,
+        "found": "Yes. The loop goes up to 3, but the last index is 2.",
+        "not": {
+         "3": "The crash shows up here, because i is 3. Which line lets i go up to 3?",
+         "1": "The array is right. It has three names, with indexes 0, 1 and 2."
+        },
+        "hint": "The array has indexes 0, 1 and 2. Which line decides how far i goes?",
+        "fixHint": "The first index is 0. The last index is one less than the number of names.",
+        "why": "The loop goes from 0 to 2, so every index is in the array."
+       },
+       {
+        "code": [
+         "INPUT Days",
+         "Cost = Days * 8",
+         "OUTPUT \"Cost in pounds:\" Cost"
+        ],
+        "in": [
+         "3"
+        ],
+        "should": "Each day costs £8. Show the cost for 3 days.",
+        "line": 3,
+        "type": "syntax",
+        "typeWhy": "It never started. That is a syntax error.",
+        "typeNo": "This program never started, so nothing ran at all.",
+        "fixes": [
+         [
+          "OUTPUT \"Cost in pounds:\", Cost",
+          ""
+         ],
+         [
+          "OUTPUT \"Cost in pounds:, Cost",
+          "The comma is inside the text now, and a quotation mark is missing."
+         ],
+         [
+          "OUTPUT Cost in pounds:, Cost",
+          "The text needs quotation marks."
+         ]
+        ],
+        "good": 0,
+        "found": "Yes. There is no comma between the text and the variable.",
+        "hint": "The program cannot start. Look for a broken rule. Check the symbols in line 3.",
+        "fixHint": "Text goes inside quotation marks. A comma goes between the text and the variable.",
+        "why": "3 days at £8 is £24. The line follows the rules now."
+       }
+      ],
+      "done": "If the program crashes while it is running, it is an execution error. If it never starts, it is a syntax error.",
+      "types": [
+       [
+        "syntax",
+        "Syntax error"
+       ],
+       [
+        "execution",
+        "Execution error"
+       ]
+      ],
+      "typeHint": "Did the program start? If it started and then crashed, it is an execution error. If it did not start, it is a syntax error."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Execution error",
+        "say": "The program compiles, but it crashes when it is running.",
+        "src": "2022 Q9(b) mark scheme",
+        "points": [
+         "Example: the program divides a number by 0.",
+         "Example: the program opens a file that does not exist.",
+         "Example: the program uses an array index that is not in the array."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "The user types 5. What happens when this program runs?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "It does not start."
+          ],
+          [
+           "B",
+           "It starts, then crashes."
+          ],
+          [
+           "C",
+           "It shows 2."
+          ],
+          [
+           "D",
+           "It shows 5."
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "The code follows the rules, so it starts. The last index is 2, so there is no Ages[5] and it crashes.",
+        "code": [
+         "Ages = [3, 7, 2]",
+         "INPUT n",
+         "OUTPUT Ages[n]"
+        ]
+       },
+       {
+        "form": "tf",
+        "stem": "Is each statement about execution errors true or false?",
+        "surface": {
+         "kind": "tf",
+         "rows": [
+          "The program starts before the error happens.",
+          "A misspelled keyword is an example.",
+          "Dividing by 0 is an example.",
+          "An execution error always happens, even when the input is sensible."
+         ],
+         "vals": [
+          "TRUE",
+          "FALSE"
+         ]
+        },
+        "key": {
+         "answer": [
+          "TRUE",
+          "FALSE",
+          "TRUE",
+          "FALSE"
+         ]
+        },
+        "why": "A misspelled keyword is a syntax error. An execution error can depend on what is typed in."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "kicker": "Part 3: When a program goes wrong",
+   "title": "Logic errors",
+   "goal": "I can say what a logic error is, and find and fix one.",
+   "blocks": [
+    {
+     "run": {
+      "title": "The wrong answer",
+      "lead": "Dogs of 20 kg or more should get two bowls. This dog weighs 30 kg. Press Next.",
+      "code": [
+       "INPUT Weight",
+       "IF Weight < 20 THEN",
+       "    OUTPUT \"Two bowls\"",
+       "ELSE",
+       "    OUTPUT \"One bowl\"",
+       "END IF",
+       "OUTPUT \"Done\""
+      ],
+      "inputs": [
+       30
+      ]
+     }
+    },
+    {
+     "say": [
+      "The program started and ran to the end. There was no error message, but the big dog only got one bowl.",
+      "Line 2 is wrong. It says Weight < 20. It should say Weight >= 20. Then 30 gets two bowls.",
+      "A [[logic error|1]] is a mistake that makes a program give the wrong output. The program still runs.",
+      "In the exam it is sometimes called a logical error. It means the same thing."
+     ]
+    },
+    {
+     "say": [
+      "The computer did what the code said. The code did not say what the programmer meant.",
+      "You only spot a logic error if you know what the output should be."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Clear directions to the wrong place",
+      "lines": [
+       "Somebody tells you to turn left at the vet. They meant to say right.",
+       "The sentence is clear, so you follow it and nothing stops you.",
+       "You get to the end of the walk, but you are in the wrong place."
+      ],
+      "match": [
+       [
+        "A clear sentence",
+        "Code that compiles"
+       ],
+       [
+        "Nothing stops you",
+        "The program does not crash"
+       ],
+       [
+        "You are in the wrong place",
+        "The output is wrong"
+       ]
+      ],
+      "breaks": "There is one difference. You may notice that you are lost. A program does not check its own output.",
+      "heads": [
+       "Directions",
+       "Program"
+      ],
+      "img": {
+       "src": "t5-s11-signs.jpg",
+       "alt": "Two brown signs on a pole. The top one points right and the bottom one points left.",
+       "cap": "Two signs on a pole in County Tyrone. If you follow the wrong one, nobody stops you.",
+       "credit": "Photo: Oliver Dixon, CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Cyclist_and_walker_signs_at_Stralongford_-_geograph.org.uk_-_1586770.jpg"
+      }
+     }
+    },
+    {
+     "say": [
+      "These are common logic errors.",
+      "The wrong sign in a condition, such as < instead of >=.",
+      "The wrong formula, such as + instead of *.",
+      "A loop that gives the wrong output because it runs too many or too few times."
+     ]
+    },
+    {
+     "play": {
+      "kind": "bug",
+      "title": "Error clinic: wrong output or no start?",
+      "lead": "Compare what happened with what the program should do. Find the line, name the error and fix it.",
+      "rounds": [
+       {
+        "code": [
+         "INPUT Hours",
+         "Minutes = Hours + 60",
+         "OUTPUT \"Minutes of walks:\", Minutes"
+        ],
+        "in": [
+         "2"
+        ],
+        "should": "Change 2 hours to minutes. The answer should be 120.",
+        "line": 2,
+        "type": "logic",
+        "typeWhy": "It ran to the end, but 62 is wrong. That is a logic error.",
+        "typeNo": "The program ran to the end. Only the output is wrong.",
+        "fixes": [
+         [
+          "Minutes = Hours / 60",
+          "That divides 2 by 60. The answer is much too small."
+         ],
+         [
+          "Minutes = Hours * 60",
+          ""
+         ],
+         [
+          "Minutes = 60 - Hours",
+          "That takes 2 away from 60. 60 − 2 = 58."
+         ]
+        ],
+        "good": 1,
+        "found": "Yes. This formula adds 60 to the number of hours.",
+        "hint": "Which line works out the answer?",
+        "fixHint": "One hour has 60 minutes, so 2 hours has 2 lots of 60.",
+        "why": "2 lots of 60 is 120. The formula needs * instead of +."
+       },
+       {
+        "code": [
+         "INPUT Name",
+         "OUTPUT \"Hello, Name"
+        ],
+        "in": [
+         "Kira"
+        ],
+        "should": "Greet the visitor by name.",
+        "line": 2,
+        "type": "syntax",
+        "typeWhy": "It never started. That is a syntax error.",
+        "typeNo": "This program never started, so there was no output at all.",
+        "fixes": [
+         [
+          "OUTPUT \"Hello, Name\"",
+          "The program would start, but it would show the word Name."
+         ],
+         [
+          "OUTPUT Hello, \"Name\"",
+          "The quotation marks are around the wrong part."
+         ],
+         [
+          "OUTPUT \"Hello\", Name",
+          ""
+         ]
+        ],
+        "good": 2,
+        "found": "Yes. There is only one quotation mark.",
+        "hint": "Count the quotation marks.",
+        "fixHint": "Hello is text. Name is a variable, so it goes outside the quotation marks.",
+        "why": "Hello is inside quotation marks, and the variable Name is outside them."
+       },
+       {
+        "code": [
+         "Pen = 1",
+         "WHILE Pen < 5",
+         "    OUTPUT \"Clean pen\", Pen",
+         "    Pen = Pen + 1",
+         "END WHILE"
+        ],
+        "should": "Show every pen from 1 to 5.",
+        "line": 2,
+        "type": "logic",
+        "typeWhy": "It ran to the end, but pen 5 is missing. That is a logic error.",
+        "typeNo": "The program ran to the end. Only the output is wrong.",
+        "fixes": [
+         [
+          "WHILE Pen <= 5",
+          ""
+         ],
+         [
+          "WHILE Pen > 5",
+          "Pen starts at 1, and 1 is not more than 5. The loop would never run."
+         ],
+         [
+          "WHILE Pen = 5",
+          "Pen starts at 1, not 5. The loop would never run."
+         ]
+        ],
+        "good": 0,
+        "found": "Yes. When Pen is 5, the condition Pen < 5 is false.",
+        "hint": "Pen 5 is missing. Which line decides when the loop stops?",
+        "fixHint": "The loop should still run when Pen is 5.",
+        "why": "Now the condition is true when Pen is 5, so pen 5 is shown too."
+       }
+      ],
+      "done": "A program with a logic error still runs. It gives the wrong output, so check it against the right answer.",
+      "types": [
+       [
+        "syntax",
+        "Syntax error"
+       ],
+       [
+        "execution",
+        "Execution error"
+       ],
+       [
+        "logic",
+        "Logic error"
+       ]
+      ],
+      "typeHint": "Did it start? If not: syntax. Did it crash? If so: execution. Was the output wrong? If so: logic."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Logic error",
+        "say": "The program still runs, but it gives an incorrect or unexpected output.",
+        "src": "2019 Q5 mark scheme",
+        "points": [
+         "Example: the wrong condition in an IF statement.",
+         "The program compiles and it does not crash.",
+         "You only find the error when you check the output."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "tf",
+        "stem": "This program should add up the cost of two pet beds. It has the line Total = Bed1 * Bed2. Is each statement true or false?",
+        "surface": {
+         "kind": "tf",
+         "rows": [
+          "The program will not compile.",
+          "The program will run to the end.",
+          "The output will be wrong for beds that cost £10 and £15.",
+          "The computer will show an error message."
+         ],
+         "vals": [
+          "TRUE",
+          "FALSE"
+         ]
+        },
+        "key": {
+         "answer": [
+          "FALSE",
+          "TRUE",
+          "TRUE",
+          "FALSE"
+         ]
+        },
+        "why": "The line follows the rules, so the program runs. It works out 10 × 15 = 150. The right total is 10 + 15 = 25."
+       },
+       {
+        "form": "mcq",
+        "stem": "Months is a whole number. Cats of 6 months or more can be adopted. Which line has a logic error?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "IF Months >= 6 THEN"
+          ],
+          [
+           "B",
+           "IF Months > 6 THEN"
+          ],
+          [
+           "C",
+           "IF Months > 5 THEN"
+          ],
+          [
+           "D",
+           "IF Months = 6 OR Months > 6 THEN"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "A cat of exactly 6 months should be allowed, but 6 is not greater than 6. Months > 5 is right, because the next whole number after 5 is 6."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "kicker": "Part 3: When a program goes wrong",
+   "title": "Which type of error is it?",
+   "goal": "I can tell a syntax error, an execution error and a logic error apart.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "p5when",
+      "title": "Three programs, three errors",
+      "lead": "Each of these lines has a mistake. Press Next to see when it shows up.",
+      "steps": [
+       "Here is one line from each of three programs. All three lines have a mistake.",
+       "OUTPTU is not a word in the language, so the first program does not start. That is a syntax error.",
+       "The second program starts. It cannot divide 600 by 0, so it crashes. That is an execution error.",
+       "The third program does not crash. It shows 62 for 2 hours, not 120. That is a logic error."
+      ]
+     }
+    },
+    {
+     "say": [
+      "Ask these questions in order.",
+      "Did the program start? If not, it is a **syntax error**.",
+      "Did it crash while it was running? If so, it is an **execution error**.",
+      "Did it finish with the wrong output? If so, it is a **logic error**."
+     ]
+    },
+    {
+     "play": {
+      "kind": "parts",
+      "title": "The error clinic waiting room",
+      "lead": "Click what went wrong, then click the type of error.",
+      "big": "Reports from the staff",
+      "words": "p5.parts.",
+      "parts": [
+       "Syntax error",
+       "Execution error",
+       "Logic error"
+      ],
+      "items": [
+       [
+        "WHILE is spelled WHLE",
+        0,
+        "Is WHLE a word in the language?"
+       ],
+       [
+        "The program divides by a variable that holds 0",
+        1,
+        "The code is written correctly. Can the computer do this sum?"
+       ],
+       [
+        "The total should be 30, but the program shows 200",
+        2,
+        "It did not crash. Was the output right?"
+       ],
+       [
+        "A bracket is missing at the end of a line",
+        0,
+        "Does this line follow the rules of the language?"
+       ],
+       [
+        "The program stops when it opens a file that is not there",
+        1,
+        "The program was running when this happened."
+       ],
+       [
+        "The loop shows 9 names instead of 10",
+        2,
+        "It did not crash. Was the output right?"
+       ],
+       [
+        "The program asks for Names[8], but there are 5 names",
+        1,
+        "The code is written correctly. Can the computer find this name?"
+       ],
+       [
+        "The condition uses < when it should use >",
+        2,
+        "Both signs are in the language, so the program runs."
+       ],
+       [
+        "The code cannot be compiled",
+        0,
+        "The program never starts."
+       ]
+      ],
+      "done": "Never starts: syntax. Starts, then crashes: execution. Finishes with the wrong output: logic."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Describing the three errors",
+        "say": "Say when the error shows up, and give an example.",
+        "src": "2022 Q9(b) mark scheme",
+        "points": [
+         "Syntax error: the code will not compile. Example: a missing symbol.",
+         "Execution error: it compiles, but it crashes. Example: dividing by 0.",
+         "Logic error: the output is not what you expected. Example: a wrong formula."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "match",
+        "stem": "Match each problem to the type of error.",
+        "surface": {
+         "kind": "match",
+         "left": [
+          "The program crashes when it does a sum with a word",
+          "END IF is spelled EDN IF",
+          "The program shows the lightest cat, not the heaviest"
+         ],
+         "right": [
+          "Execution error",
+          "Logic error",
+          "Syntax error"
+         ],
+         "heads": [
+          "Problem",
+          "Type of error"
+         ]
+        },
+        "key": {
+         "answer": [
+          0,
+          2,
+          1
+         ]
+        },
+        "why": "A program that stops while it is running has an execution error. A misspelled keyword is a syntax error. The wrong output is a logic error."
+       },
+       {
+        "form": "mcq",
+        "stem": "A program runs well for months. One day somebody types 0, and it stops at a line with a division. Which type of error is it?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Syntax error"
+          ],
+          [
+           "B",
+           "Execution error"
+          ],
+          [
+           "C",
+           "Logic error"
+          ],
+          [
+           "D",
+           "It is not an error"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 1
+        },
+        "why": "The program was running. It stopped because a number cannot be divided by 0. That is an execution error."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "kicker": "Part 4: Finding, fixing and trapping errors",
+   "title": "Finding and fixing an error",
+   "goal": "I can use a breakpoint and stepping to find an error in a longer program.",
+   "blocks": [
+    {
+     "anim": {
+      "scene": "p5break",
+      "title": "Catch the mistake in the middle",
+      "lead": "Press Next to find out why the total is wrong.",
+      "steps": [
+       "Three dogs eat 200, 150 and 300 grams. The total should be 650, but the program shows 300.",
+       "A breakpoint is set on line 5, just after the line that changes Total. The program will pause each time it gets there.",
+       "First pause: Total is 200. That is right, because only one dog has been counted.",
+       "Second pause: Total is 150. It should be 200 + 150 = 350. So a line that ran just before this pause is wrong.",
+       "Line 4 is the one that changed Total. It stores the new amount and loses the old total.",
+       "Line 4 now adds the new amount to Total. The output is 650, which is right."
+      ]
+     }
+    },
+    {
+     "say": [
+      "A [[breakpoint|1]] is a marker on a line of code. The program pauses there, so you can look inside the variables.",
+      "[[Stepping|1]] means running a program one line at a time. You watch each value change as you go. You will do this in the Error clinic on this screen.",
+      "Finding and fixing errors is called [[debugging|1]]. Breakpoints and stepping are two debugging tools."
+     ]
+    },
+    {
+     "say": [
+      "Each type of error is found in its own way.",
+      "**Syntax error:** the software underlines the line or shows a message. Fix the line and compile again.",
+      "**Execution error:** the message says what went wrong, and which line was running.",
+      "**Logic error:** there is no message. Use a breakpoint, stepping or a trace table to find it."
+     ]
+    },
+    {
+     "say": [
+      "You can also find a logic error on paper. Go through the code by hand and fill in a trace table.",
+      "A trace table has a column for each variable.",
+      "This is a dry run, like the ones you did in Topic 3."
+     ]
+    },
+    {
+     "picture": {
+      "title": "Finding a leak in a hose",
+      "lines": [
+       "Water goes in at the tap, but only a little comes out at the end.",
+       "You undo a join in the middle. Plenty of water gets that far, so the hole is further on.",
+       "You check at the next join, and the next, until you find the hole."
+      ],
+      "match": [
+       [
+        "Too little water at the end",
+        "The wrong output"
+       ],
+       [
+        "Looking at the water at a join",
+        "A breakpoint"
+       ],
+       [
+        "The hole",
+        "The logic error"
+       ],
+       [
+        "Mending the hole",
+        "Changing the line of code"
+       ]
+      ],
+      "breaks": "There is one difference. You have to undo a hose to look inside. A breakpoint pauses the program and changes nothing.",
+      "heads": [
+       "Hose",
+       "Program"
+      ],
+      "img": {
+       "src": "t5-s13-hose.jpg",
+       "alt": "A green garden hose joined to an outside tap. Water is dripping onto the stones below.",
+       "cap": "A hose on an outside tap. The stones below it are wet.",
+       "credit": "Photo: DziegielewskiBA, CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Leaking_garden_hose_bib.jpg"
+      }
+     }
+    },
+    {
+     "play": {
+      "kind": "bug",
+      "title": "Error clinic: longer programs",
+      "lead": "Each program runs, but the output is wrong. Press Run it. Then go through it line by line to find the mistake.",
+      "rounds": [
+       {
+        "watch": true,
+        "code": [
+         "Bill = 0",
+         "FOR Visit = 1 TO 3",
+         "    INPUT Cost",
+         "    Bill = Bill + Cost",
+         "END FOR",
+         "IF Bill < 100 THEN",
+         "    Bill = Bill - 10",
+         "END IF",
+         "OUTPUT \"To pay:\", Bill"
+        ],
+        "in": [
+         "40",
+         "50",
+         "30"
+        ],
+        "should": "Add up three vet visits. Take £10 off a bill of £100 or more. The answer should be 110.",
+        "line": 6,
+        "type": "logic",
+        "fixes": [
+         [
+          "IF Bill = 100 THEN",
+          "The bill is 120, which is not equal to 100. No money would come off."
+         ],
+         [
+          "IF Bill >= 100 THEN",
+          ""
+         ],
+         [
+          "IF Cost >= 100 THEN",
+          "Cost only holds the last visit. 30 is not 100 or more, so no money comes off."
+         ]
+        ],
+        "good": 1,
+        "found": "Yes. Bill is 120, so the condition Bill < 100 is false and line 7 is skipped.",
+        "not": {
+         "4": "The total is right. 40 + 50 + 30 = 120.",
+         "7": "This line takes 10 off, which is right. Why did it not run?",
+         "9": "This line shows Bill. The mistake came before it."
+        },
+        "hint": "The bill reaches 120, which is right. Look at what happens after the loop.",
+        "fixHint": "£100 or more means greater than or equal to 100.",
+        "why": "120 is more than 100, so line 7 runs. 120 − 10 = 110."
+       },
+       {
+        "watch": true,
+        "code": [
+         "Total = 0",
+         "Count = 0",
+         "INPUT Age",
+         "WHILE Age != 0",
+         "    Total = Total + Age",
+         "    Count = 1",
+         "    INPUT Age",
+         "END WHILE",
+         "OUTPUT \"Average age:\", Total / Count"
+        ],
+        "in": [
+         "4",
+         "6",
+         "2",
+         "0"
+        ],
+        "should": "Find the average age of the dogs. Typing 0 means there are no more dogs. The answer should be 4.",
+        "line": 6,
+        "type": "logic",
+        "fixes": [
+         [
+          "Count = Count + Age",
+          "That adds the age. Count should go up by one for each dog."
+         ],
+         [
+          "Count = 0",
+          "Count would stay at 0. The last line would crash, because you cannot divide by 0."
+         ],
+         [
+          "Count = Count + 1",
+          ""
+         ]
+        ],
+        "good": 2,
+        "found": "Yes. Count goes back to 1 every time round the loop.",
+        "not": {
+         "5": "This line is right. Total ends as 4 + 6 + 2 = 12.",
+         "9": "This line is right. An average is the total divided by the count.",
+         "2": "This line is right. Count starts at 0, because no dogs have been counted yet."
+        },
+        "hint": "There are three dogs. What does Count hold at the end?",
+        "fixHint": "Count should go up by 1 each time a dog is counted.",
+        "why": "Count ends as 3 now. 12 divided by 3 is 4."
+       },
+       {
+        "watch": true,
+        "code": [
+         "Heaviest = 0",
+         "FOR Cat = 1 TO 4",
+         "    INPUT Weight",
+         "    IF Weight > Heaviest THEN",
+         "        Heaviest = Cat",
+         "    END IF",
+         "END FOR",
+         "OUTPUT \"Heaviest in kg:\", Heaviest"
+        ],
+        "in": [
+         "3",
+         "5",
+         "4",
+         "6"
+        ],
+        "should": "Show the weight of the heaviest cat. The answer should be 6.",
+        "line": 5,
+        "type": "logic",
+        "fixes": [
+         [
+          "        Heaviest = Weight",
+          ""
+         ],
+         [
+          "        Weight = Heaviest",
+          "That changes the wrong variable. Heaviest would stay at 0."
+         ],
+         [
+          "        Heaviest = Heaviest + 1",
+          "That only counts up. It does not store a weight."
+         ]
+        ],
+        "good": 0,
+        "found": "Yes. Cat is the number of the cat, not its weight.",
+        "not": {
+         "4": "This condition is right. It asks if the new weight is bigger."
+        },
+        "hint": "After the first cat, Heaviest should be 3. What does it hold?",
+        "fixHint": "Which variable holds the weight that was just typed in?",
+        "why": "Heaviest now stores a weight each time a bigger one is typed in."
+       }
+      ],
+      "done": "Compare what a variable holds with what it should hold. Look at the line that ran just before the first wrong value. If every value is right, look for a line that was skipped. The mistake can be in the IF above it."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Finding logic errors",
+        "say": "Use a breakpoint or stepping. Or do a dry run with a trace table.",
+        "src": "2024 Q6 mark scheme",
+        "points": [
+         "Say how the error is found. Then say that the code is changed to correct it.",
+         "An execution error gives a message that helps you find it.",
+         "A logic error gives no message."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "This program should add up three numbers, but the output is wrong. Where should the program pause so you see Sum after every change?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Line 1"
+          ],
+          [
+           "B",
+           "Line 2"
+          ],
+          [
+           "C",
+           "Line 5"
+          ],
+          [
+           "D",
+           "Line 6"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "The program reaches line 5 each time round the loop, just after Sum changes. Line 6 only runs once, at the end.",
+        "code": [
+         "Sum = 0",
+         "FOR i = 1 TO 3",
+         "    INPUT n",
+         "    Sum = Sum + i",
+         "END FOR",
+         "OUTPUT Sum"
+        ]
+       },
+       {
+        "form": "mcq",
+        "stem": "Look at the same program again. The numbers typed in are 10, 20 and 30. At the first pause, Sum is 1. Which line is wrong?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Line 1"
+          ],
+          [
+           "B",
+           "Line 2"
+          ],
+          [
+           "C",
+           "Line 3"
+          ],
+          [
+           "D",
+           "Line 4"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 3
+        },
+        "why": "Sum should be 10. Line 4 adds i, which is 1, instead of n, which is 10.",
+        "code": [
+         "Sum = 0",
+         "FOR i = 1 TO 3",
+         "    INPUT n",
+         "    Sum = Sum + i",
+         "END FOR",
+         "OUTPUT Sum"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "kicker": "Part 4: Finding, fixing and trapping errors",
+   "title": "Error trapping",
+   "goal": "I can use TRY and CATCH to stop a program from crashing.",
+   "blocks": [
+    {
+     "run": {
+      "title": "Catch the error",
+      "lead": "This is a shorter copy of the program that crashed with 0 dogs. Now it has TRY and CATCH, and somebody types 0 again.",
+      "code": [
+       "INPUT Dogs",
+       "TRY",
+       "    OUTPUT \"Grams each:\", 600 / Dogs",
+       "CATCH",
+       "    OUTPUT \"There must be at least 1 dog\"",
+       "END TRY",
+       "OUTPUT \"Next pen\""
+      ],
+      "inputs": [
+       0
+      ]
+     }
+    },
+    {
+     "say": [
+      "[[Error trapping|1]] means catching an error so that the program does not crash.",
+      "Put lines that might crash between TRY and CATCH. If one fails, the program jumps to CATCH.",
+      "The TRY lines after it are skipped. The lines between CATCH and END TRY run only after an error.",
+      "After END TRY, the program carries on as normal."
+     ]
+    },
+    {
+     "run": {
+      "title": "When nothing goes wrong",
+      "lead": "This time there are 4 dogs. Press Next.",
+      "code": [
+       "INPUT Dogs",
+       "TRY",
+       "    OUTPUT \"Grams each:\", 600 / Dogs",
+       "CATCH",
+       "    OUTPUT \"There must be at least 1 dog\"",
+       "END TRY",
+       "OUTPUT \"Next pen\""
+      ],
+      "inputs": [
+       4
+      ]
+     }
+    },
+    {
+     "say": [
+      "There was no error, so the line between CATCH and END TRY was skipped."
+     ]
+    },
+    {
+     "picture": {
+      "title": "A back-up plan for a walk",
+      "lines": [
+       "You plan to walk the dog along the river path.",
+       "The path is flooded, so you take the road instead.",
+       "You still get home, and the dog still gets a walk."
+      ],
+      "match": [
+       [
+        "The river path",
+        "The lines between TRY and CATCH"
+       ],
+       [
+        "The flood",
+        "The error"
+       ],
+       [
+        "The road",
+        "The lines between CATCH and END TRY"
+       ],
+       [
+        "Getting home",
+        "The program carries on"
+       ]
+      ],
+      "breaks": "There is one difference. You might see the flood from far away. A program only finds the error when it runs the line.",
+      "heads": [
+       "The walk",
+       "In a program"
+      ],
+      "img": {
+       "src": "t5-s14-flood-sign.jpg",
+       "alt": "A river has covered a path. A black signpost at the side points to a dry route.",
+       "cap": "A flooded river path. The sign points to a dry route to use during a flood.",
+       "credit": "Photo: AndyScott, CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:The_flooded_Thames_path_near_Petersham_woods.jpg"
+      }
+     }
+    },
+    {
+     "say": [
+      "Validation and error trapping work together. Validation stops bad data before the program uses it.",
+      "Error trapping catches an error that still happens, such as a file that is missing.",
+      "Error trapping catches execution errors. It cannot catch a syntax error, because the program never starts.",
+      "It cannot catch a logic error, because nothing crashes."
+     ]
+    },
+    {
+     "play": {
+      "kind": "trap",
+      "title": "Stop the crash",
+      "lead": "Click the lines that should go inside TRY. Then run every test.",
+      "levels": [
+       {
+        "code": [
+         "INPUT Weight",
+         "OUTPUT \"Food in grams:\", Weight * 20",
+         "OUTPUT \"Next dog\""
+        ],
+        "say": "OUTPUT \"Type the weight as a number\"",
+        "tests": [
+         "8",
+         "ten"
+        ],
+        "inHead": "Typed in",
+        "story": "This program works out how much food a dog needs. It crashes when somebody types a word.",
+        "ask": "Click the line that can crash.",
+        "hint": "Which line does a sum with Weight?",
+        "risk": 1,
+        "why": "The sum can crash, so it goes inside TRY. The word ten now shows a message."
+       },
+       {
+        "code": [
+         "Names = [\"Rex\", \"Tig\", \"Bo\"]",
+         "INPUT Pen",
+         "OUTPUT \"In this pen:\", Names[Pen]",
+         "OUTPUT \"Goodbye\""
+        ],
+        "say": "OUTPUT \"Type a pen from 0 to 2\"",
+        "tests": [
+         "2",
+         "0",
+         "5"
+        ],
+        "inHead": "Typed in",
+        "story": "This program shows which dog is in a pen. It crashes when the pen number is too big.",
+        "ask": "Click the line that can crash.",
+        "hint": "Which line uses an index?",
+        "risk": 2,
+        "why": "There is no Names[5], so using that index can crash. CATCH shows a message instead."
+       },
+       {
+        "code": [
+         "INPUT Cats",
+         "Share = 90 / Cats",
+         "OUTPUT \"Grams each:\", Share",
+         "OUTPUT \"Next room\""
+        ],
+        "say": "OUTPUT \"There must be at least 1 cat\"",
+        "tests": [
+         "3",
+         "0"
+        ],
+        "inHead": "Typed in",
+        "story": "This program shares 90 grams of treats between the cats. The answer is stored in Share, then shown on the next line.",
+        "ask": "Two lines need to go inside TRY this time. Click them both.",
+        "hint": "One line does the sum. Another line uses the answer.",
+        "risk": [
+         1,
+         2
+        ],
+        "why": "If the sum fails, Share has no value. So the line that shows Share must be inside TRY as well."
+       }
+      ],
+      "done": "The lines that can crash go inside TRY. So do lines that use the result. CATCH shows a helpful message, and the program carries on."
+     }
+    },
+    {
+     "exam": {
+      "parts": [
+       {
+        "head": "Error trapping",
+        "say": "Catching errors to stop the program from crashing.",
+        "src": "2022 Q10(b)(i) mark scheme",
+        "points": [
+         "An exception is another word for an execution error.",
+         "Exception handling means using TRY and CATCH."
+        ]
+       },
+       {
+        "head": "Why programmers use it",
+        "say": "If a line inside TRY fails, the program does not crash.",
+        "src": "2022 Q10(b)(ii) mark scheme",
+        "points": [
+         "It is used when a program is being developed and tested.",
+         "TRY and CATCH stay in the finished program, so it does not crash for the user."
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "try": {
+      "parts": [
+       {
+        "form": "mcq",
+        "stem": "The user types 0. What does this program show?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "Packed, then Finished"
+          ],
+          [
+           "B",
+           "No boxes"
+          ],
+          [
+           "C",
+           "No boxes, then Finished"
+          ],
+          [
+           "D",
+           "Packed, then No boxes, then Finished"
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "The sum fails, so the program jumps to CATCH and Packed is skipped. After END TRY it carries on and shows Finished.",
+        "code": [
+         "INPUT Boxes",
+         "TRY",
+         "    OUTPUT 40 / Boxes",
+         "    OUTPUT \"Packed\"",
+         "CATCH",
+         "    OUTPUT \"No boxes\"",
+         "END TRY",
+         "OUTPUT \"Finished\" "
+        ],
+        "run": {
+         "code": [
+          "INPUT Boxes",
+          "TRY",
+          "    OUTPUT 40 / Boxes",
+          "    OUTPUT \"Packed\"",
+          "CATCH",
+          "    OUTPUT \"No boxes\"",
+          "END TRY",
+          "OUTPUT \"Finished\" "
+         ],
+         "inputs": [
+          0
+         ]
+        }
+       },
+       {
+        "form": "mcq",
+        "stem": "Which problem can TRY and CATCH deal with?",
+        "surface": {
+         "kind": "one",
+         "opts": [
+          [
+           "A",
+           "OUTPUT is spelled OUTPT."
+          ],
+          [
+           "B",
+           "The program adds when it should multiply."
+          ],
+          [
+           "C",
+           "The program opens a file that has been deleted."
+          ],
+          [
+           "D",
+           "A quotation mark is missing."
+          ]
+         ]
+        },
+        "key": {
+         "answer": 2
+        },
+        "why": "A missing file causes an execution error, and CATCH deals with those. OUTPT and a missing quotation mark are syntax errors. Adding instead of multiplying is a logic error."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
