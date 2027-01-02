@@ -197,7 +197,7 @@
       "steps": [
        "The name is left empty. The presence check fails, so the form is sent back.",
        "The name is typed in, so the presence check passes.",
-       "A microchip number has 15 characters. This one has 14, so the length check fails.",
+       "A character is one letter, digit, space or symbol. A microchip number has 15 characters. This one has 14, so the length check fails.",
        "Now all 15 characters are there, so the length check passes."
       ]
      }
@@ -927,7 +927,20 @@
         "label": "Kittens",
         "start": 12
        }
-      ]
+      ],
+      "end": {
+       "Enter a number from 1 to 9": "One part of the condition was true, so the program showed the error message.",
+       "Thank you": "Both parts of the condition were false, so the number is allowed."
+      },
+      "stage": {
+       "k": "range",
+       "name": "Kittens",
+       "lo": 1,
+       "hi": 9,
+       "from": 0,
+       "to": 12,
+       "note": "Green numbers are allowed"
+      }
      }
     },
     {
@@ -1192,7 +1205,25 @@
       "inputs": [
        6,
        3
-      ]
+      ],
+      "notes": {
+       "2": "Valid remembers if the number is allowed. It starts as TRUE each time.",
+       "6": "The number is not allowed, so Valid is changed to FALSE.",
+       "9": {
+        "yes": "Is Valid FALSE? Yes. The loop goes back up to DO and asks again.",
+        "no": "Is Valid FALSE? No, it is TRUE. The loop stops."
+       }
+      },
+      "end": "6 was not allowed, so the program asked again. 3 was allowed, so the loop stopped.",
+      "stage": {
+       "k": "range",
+       "name": "Cats",
+       "lo": 1,
+       "hi": 4,
+       "from": 0,
+       "to": 7,
+       "note": "Green numbers are allowed"
+      }
      }
     },
     {
@@ -1211,7 +1242,7 @@
     {
      "run": {
       "title": "Check at the top instead",
-      "lead": "This loop starts with WHILE. Somebody types 0, then 4. Press Next.",
+      "lead": "This loop starts with WHILE. Somebody types 4. Watch the value of Valid each time WHILE checks it.",
       "code": [
        "Valid = FALSE",
        "WHILE Valid = FALSE",
@@ -1226,9 +1257,26 @@
        "OUTPUT \"Cats booked:\", Cats"
       ],
       "inputs": [
-       0,
        4
-      ]
+      ],
+      "notes": {
+       "1": "WHILE checks Valid before anything is typed. Valid starts as FALSE, so the loop will run.",
+       "2": {
+        "yes": "Is Valid FALSE? Yes. The lines in the loop run.",
+        "no": "Is Valid FALSE? No, it is TRUE. The loop stops."
+       },
+       "6": "The number is allowed, so Valid is changed to TRUE."
+      },
+      "end": "4 was allowed the first time, so the loop ran only once.",
+      "stage": {
+       "k": "range",
+       "name": "Cats",
+       "lo": 1,
+       "hi": 4,
+       "from": 0,
+       "to": 7,
+       "note": "Green numbers are allowed"
+      }
      }
     },
     {
@@ -1464,13 +1512,26 @@
       "inputs": [
        "maybe",
        "N"
-      ]
+      ],
+      "notes": {
+       "2": "Valid remembers if the answer is allowed. It starts as TRUE each time.",
+       "5": {
+        "yes": "maybe is not Y, and it is not N. Both parts are true, so this answer is not allowed.",
+        "no": "N is one of the two answers, so one part is false. AND needs both parts to be true, so the lines under IF are skipped."
+       },
+       "6": "The answer is not allowed, so Valid is changed to FALSE.",
+       "9": {
+        "yes": "Is Valid FALSE? Yes. The loop goes back up to DO and asks again.",
+        "no": "Is Valid FALSE? No, it is TRUE. The loop stops."
+       }
+      },
+      "end": "The answer maybe was not allowed, so the program asked again. N was allowed, so the loop stopped."
      }
     },
     {
      "say": [
       "An answer is bad if it is not Y **and** it is not N. So this condition needs AND.",
-      "A number is bad if it is too small or too big, so that check used OR. A letter is bad only when both parts are true: not Y, and not N.",
+      "A number is bad if it is too small or too big. That check used OR. A letter is bad only when both parts are true: not Y, and not N.",
       "Letters are text, so they need quotation marks."
      ]
     },
@@ -1488,7 +1549,13 @@
       ],
       "inputs": [
        "Y"
-      ]
+      ],
+      "notes": {
+       "2": {
+        "yes": "Y is not N, so the second part is true. OR needs only one true part, so Y is turned away. That is wrong."
+       }
+      },
+      "end": "Y should be allowed, but this program turned it away."
      }
     },
     {
@@ -1763,7 +1830,36 @@
         "label": "Pass",
         "start": "paws#77"
        }
-      ]
+      ],
+      "notes": {
+       "5": {
+        "yes": "The username and the password are both the same as the saved ones. Both parts are true, so the answer is Yes.",
+        "no": "AND needs both parts to be true. A part marked Different is false, so the answer is No."
+       }
+      },
+      "end": {
+       "Welcome": "The username and the password were both right.",
+       "Login not correct": "At least one of them was wrong, and the message does not say which."
+      },
+      "stage": {
+       "k": "chars",
+       "saved": "Saved",
+       "typed": "Typed",
+       "yes": "Same",
+       "no": "Different",
+       "rows": [
+        {
+         "name": "User",
+         "label": "Username",
+         "want": "vet24"
+        },
+        {
+         "name": "Pass",
+         "label": "Password",
+         "want": "Paws#77"
+        }
+       ]
+      }
      }
     },
     {
@@ -2601,7 +2697,14 @@
       ],
       "inputs": [
        30
-      ]
+      ],
+      "end": "There was no error message, but the output is wrong. A 30 kg dog should get two bowls.",
+      "stage": {
+       "k": "expect",
+       "should": "What should appear",
+       "want": "Two bowls",
+       "did": "What did appear"
+      }
      }
     },
     {
@@ -2876,12 +2979,14 @@
      "anim": {
       "scene": "p5when",
       "title": "Three programs, three errors",
-      "lead": "Each of these lines has a mistake. Press Next to see when it shows up.",
+      "lead": "Each program has one mistake. Press Next to run them and see how far each one gets.",
       "steps": [
-       "Here is one line from each of three programs. All three lines have a mistake.",
-       "OUTPTU is not a word in the language, so the first program does not start. That is a syntax error.",
-       "The second program starts. It cannot divide 600 by 0, so it crashes. That is an execution error.",
-       "The third program does not crash. It shows 62 for 2 hours, not 120. That is a logic error."
+       "These are three different programs. None of them has run yet.",
+       "Program 1 does not start. OUTPTU is not a word in the language. That is a **syntax error**.",
+       "Program 2 starts. Line 1 shows its message on the screen.",
+       "Line 2 tries to divide 600 by 0. Program 2 crashes before it gets to the end. That is an **execution error**.",
+       "Program 3 starts, and it gets to the end. It should change 2 hours to minutes. It shows 62.",
+       "2 hours is 120 minutes, so 62 is wrong. Line 2 adds 60, but it should multiply by 60. That is a **logic error**."
       ]
      }
     },
@@ -3050,11 +3155,15 @@
       "lead": "Press Next to find out why the total is wrong.",
       "steps": [
        "Three dogs eat 200, 150 and 300 grams. The total should be 650, but the program shows 300.",
-       "A breakpoint is set on line 5, just after the line that changes Total. The program will pause each time it gets there.",
-       "First pause: Total is 200. That is right, because only one dog has been counted.",
-       "Second pause: Total is 150. It should be 200 + 150 = 350. So a line that ran just before this pause is wrong.",
-       "Line 4 is the one that changed Total. It stores the new amount and loses the old total.",
-       "Line 4 now adds the new amount to Total. The output is 650, which is right."
+       "A breakpoint is put on line 5, just after the line that changes Total. The program will pause each time it gets there.",
+       "First pause. Total is 200. That is right, because only one dog has been counted.",
+       "Second pause. Total is 150, but it should be 350. So the mistake is in a line that ran just before this pause.",
+       "Line 4 is the line that changed Total. It put 150 in place of 200, so the old total was lost.",
+       "Line 4 is fixed. Now it adds the new amount to the old total. The program is run again.",
+       "First pause. Total is 200, which is still right.",
+       "Second pause. Total is 200 + 150 = 350. This time it is right.",
+       "Third pause. Total is 350 + 300 = 650. All three dogs are counted.",
+       "The breakpoint is taken off, and the program runs to the end. It shows 650, which is right."
       ]
      }
     },
@@ -3386,7 +3495,8 @@
       ],
       "inputs": [
        0
-      ]
+      ],
+      "end": "Line 3 failed, but the program did not crash. It carried on to the last line."
      }
     },
     {
@@ -3412,7 +3522,8 @@
       ],
       "inputs": [
        4
-      ]
+      ],
+      "end": "Line 3 worked, so the line under CATCH did not run."
      }
     },
     {

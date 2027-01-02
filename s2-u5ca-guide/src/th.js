@@ -722,14 +722,29 @@ function learnAnim(v) {
   var stepn = el("span.stepn"), dots = el("span.dots", { attr: { "aria-hidden": "true" } }); v.steps.forEach(function () { dots.appendChild(el("i")); });
   var ctl = el("div.ctl", { on: { keydown: function (e) { if (e.key === "ArrowRight" && i < N - 1) { i++; draw(); e.preventDefault(); } else if (e.key === "ArrowLeft" && i > 0) { i--; draw(); e.preventDefault(); } } } }, [back, el("span.stepwrap", {}, [stepn, dots]), next, replay]);
   box.appendChild(stage); box.appendChild(cap); box.appendChild(ctl);
+  // drawings mark a thing that moves with data-fl: pressing Next slides it from its old place to its new one
+  var shown = -1, moves = [];
+  function capHtml(n) { return esc(v.steps[n]).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
   function draw() {
+    var F = window.ThFlip, go = F && i === shown + 1 && shown >= 0 && !document.documentElement.classList.contains("no-motion") && !matchMedia("(prefers-reduced-motion:reduce)").matches, old = go ? F.grab(stage) : null;
+    moves.forEach(function (m) { m.cancel(); }); moves = [];
     if (SC[v.scene]) SC[v.scene](stage, i); else console.error("missing scene " + v.scene);
-    cap.innerHTML = esc(v.steps[i]).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); stepn.textContent = fmt("learn.anim.step", { i: i + 1, N: N }); stage.setAttribute("aria-label", v.steps[i].replace(/\*\*/g, ""));
+    if (go) F.play(stage, old, moves); shown = i;
+    cap.innerHTML = capHtml(i); stepn.textContent = fmt("learn.anim.step", { i: i + 1, N: N }); stage.setAttribute("aria-label", v.steps[i].replace(/\*\*/g, ""));
     Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle("on", k <= i); });
     var was = document.activeElement; back.disabled = i === 0; next.disabled = i === N - 1;
     if (was === next && next.disabled) replay.focus(); if (was === back && back.disabled) next.focus();
   }
-  draw(); return box;
+  // on a computer the drawing keeps the height of its tallest step, so Next stays in one place
+  var wide = 0; function steady() {
+    var w = stage.clientWidth; if (!w) return; wide = box.clientWidth; stage.style.minHeight = cap.style.minHeight = ""; if (window.innerWidth <= 900) return;
+    var t = stage.cloneNode(false), c = cap.cloneNode(false), a = 0, b = 0, n; [t, c].forEach(function (x) { x.removeAttribute("aria-live"); x.setAttribute("aria-hidden", "true"); x.style.cssText = "position:absolute;visibility:hidden;left:0;top:0;width:" + stage.offsetWidth + "px"; box.appendChild(x); });
+    for (n = 0; n < N; n++) { SC[v.scene](t, n); c.innerHTML = capHtml(n); a = Math.max(a, t.offsetHeight); b = Math.max(b, c.offsetHeight); }
+    box.removeChild(t); box.removeChild(c); stage.style.minHeight = a + "px"; cap.style.minHeight = b + "px";
+  }
+  draw();
+  if (SC[v.scene] && (window.SCENES_FREE || []).indexOf(v.scene) < 0 && window.ResizeObserver) { box.classList.add("steady"); new ResizeObserver(function () { if (Math.abs(box.clientWidth - wide) > 1) steady(); }).observe(box); if (document.fonts && document.fonts.addEventListener) { var late = function () { if (box.isConnected) steady(); else if (wide) document.fonts.removeEventListener("loadingdone", late); }; document.fonts.addEventListener("loadingdone", late); } }
+  return box;
 }
 function learnPlay(pl) {
   var box = el("div.blk.play"); box.appendChild(el("div.head", { text: S["learn.head.play"] }));

@@ -24,15 +24,24 @@ S.p5or=function(st,i){ const rows=V5[i]; let h=line(i===0?'Allowed: 1 to 9 kitte
   if(!rows.length) h+='<div class="s5strip"><code>Number of kittens</code><div>'+N5.map(n=>'<span class="s5n'+(n>=1&&n<=9?' in':'')+'">'+n+'</span>').join('')+'</div></div>';
   rows.forEach((r,k)=>{ const last=k===rows.length-1; h+='<div class="s5strip'+(last?' u2in':'')+'"><code>'+esc(R5[r][0])+'</code><div role="img" aria-label="'+esc('True for '+(N5.filter(R5[r][1]).join(', ')||'no numbers'))+'">'+N5.map(n=>'<span class="s5n'+(n>=1&&n<=9?' in':'')+(R5[r][1](n)?' y':'')+'">'+n+'</span>').join('')+'</div></div>'; });
   wrap(st,h+'</div>'+(i?line('Yellow with a tick means the condition is true. A solid edge means the number is allowed.',false):line('The numbers with a solid edge are allowed.',false)),'s5sc'); };
-/* screen 12: when does each error show up? */
-const T5=[['Syntax error','The program does not start'],['Execution error','The program starts, then crashes'],['Logic error','The program runs to the end, but the output is wrong']];
-const W5=['OUTPTU "Bowls to fill"','Share = 600 / 0','Minutes = 2 + 60'];
-S.p5when=function(st,i){ const at=['Program 1','Program 2','Program 3']; wrap(st,'<div class="s5when">'+at.map((a,n)=>'<div class="s5col'+(n<i?' on':'')+'"><b>'+a+'</b><code class="s5one">'+window.ThCode.paint(W5[n])+'</code>'+(n<i?'<span class="s5err'+(n===i-1?' u2in':'')+'"><strong>'+T5[n][0]+'</strong>'+T5[n][1]+'</span>':'<span class="s5none">'+(i?'':'?')+'</span>')+'</div>').join('<i class="s5go" aria-hidden="true">→</i>')+'</div>','s5sc'); };
-/* screen 13: a breakpoint. The values come from really running the program */
+/* screen 12: how far does each program get? Three programs that have nothing to do with each other, each with its own screen. What they show and where they stop comes from really running them */
+const W5=[['OUTPTU "Bowls to fill"'],['OUTPUT "Sharing 600 g"','Share = 600 / 0','OUTPUT Share'],['Hours = 2','Minutes = Hours + 60','OUTPUT Minutes']];
+const Q5=['Did it start?','Did it get to the end?','Was the output right?'], E5=['Syntax error','Execution error','Logic error'];
+const A5=[[0,0,0],[1,0,0],[1,1,0],[1,2,0],[1,2,2],[1,2,3]]; /* how many questions have been answered for each program */
+S.p5when=function(st,i){ const C=window.ThCodeCore, n=A5[i], p=i?A5[i-1]:n;
+  wrap(st,'<div class="s5when">'+W5.map((code,k)=>{ const T=C.trace(code,[],99), no=T.err?0:T.bad?1:2, a=n[k], on=i>0&&a!==p[k], line=a>no?(no===2?2:no?T.bad.line:1):0, out=a>0&&!T.err?T.out:[];
+    return '<div class="s5col'+(on?' on':'')+'"><b>Program '+(k+1)+'</b><pre class="s5code">'+code.map((t,q)=>'<span class="s5l'+(q+1===line?' bad':'')+'"><b>'+(q+1)+'</b>'+window.ThCode.paint(t)+'</span>').join('')+'</pre><div class="s5scr'+(on&&a===1&&out.length||on&&k===2&&a===2?' u2in':'')+'">'+(a?(out.length?esc(out[0]):'<i>Nothing is shown</i>'):'')+'</div>'
+      +Q5.slice(0,no+1).map((q,z)=>'<div class="s5q"><span>'+q+'</span>'+(z<a?'<em class="'+(z<no?'y':'n')+(on&&z>=p[k]?' u2in':'')+'">'+(z<no?'Yes':'No')+'</em>':'<em class="none">?</em>')+'</div>').join('')
+      +'<div class="s5err'+(a>no?(on?' u2in':''):' none')+'">'+(a>no?E5[no]:'&nbsp;')+'</div></div>'; }).join('')+'</div>','s5sc'); };
+/* screen 13: a breakpoint. The values come from really running the program. Every pause adds a row, so the change can be seen */
 const BP=['Total = 0','FOR Dog = 1 TO 3','    INPUT Grams','    Total = Grams','END FOR','OUTPUT "Food in grams:", Total'], BF=BP.slice(); BF[3]='    Total = Total + Grams';
-S.p5break=function(st,i){ const C=window.ThCodeCore, code=i===5?BF:BP, T=C.trace(code,[200,150,300],300), stops=T.steps.filter(s=>s.line===4), pick=i===2?0:i===3||i===4?1:null, s=pick==null?null:stops[pick], hl=i===4?4:pick!=null?5:0;
-  let h='<div class="s5bp"><pre class="s5code">'+code.map((t,n)=>'<span class="s5l'+(n+1===hl?' hl':'')+(i===5&&n===3?' fixed u2in':'')+'"><i class="s5dot'+(i>=1&&i<5&&n===4?' on'+(i===1?' u2in':''):'')+'"></i><b>'+(n+1)+'</b>'+window.ThCode.paint(t)+'</span>').join('')+'</pre><div class="s5vals">';
-  if(s) h+='<b>Stopped at line 5</b>'+s.vars.filter(v=>v.name!=='Dog').map(v=>'<span class="s5v u2in"><i>'+v.name+'</i>'+C.show(v.v)+'</span>').join('')+'<span class="s5note'+(pick?' no':' ok')+'">'+(pick?'Total should be 200 + 150 = 350':'Total should be 200')+'</span>';
-  else if(i===1) h+='<b>Breakpoint on line 5</b><span class="s5note">The red dot marks it.</span>'; else h+='<b>Output</b><span class="s5v'+(i?' u2in':'')+'">'+esc(T.out[0])+'</span><span class="s5note '+(i?'ok':'no')+'">It should be 200 + 150 + 300 = 650</span>';
+const G5=[200,150,300], X5=[['Total should be 200',200],['Total should be 200 + 150 = 350',350],['Total should be 350 + 300 = 650',650]];
+/* each step: fixed program, pauses so far, line marked, breakpoint shown, output shown */
+const B5=[[0,0,0,0,1],[0,0,0,1,0],[0,1,5,1,0],[0,2,5,1,0],[0,2,4,1,0],[1,0,4,1,0],[1,1,5,1,0],[1,2,5,1,0],[1,3,5,1,0],[1,3,6,0,1]];
+S.p5break=function(st,i){ const b=B5[i], C=window.ThCodeCore, T=C.trace(b[0]?BF:BP,G5,300), stops=T.steps.filter(s=>s.line===4), get=(s,n)=>C.show(s.vars.filter(v=>v.name===n)[0].v);
+  let h='<div class="s5bp"><pre class="s5code">'+(b[0]?BF:BP).map((t,n)=>'<span class="s5l'+(n+1===b[2]&&i!==5?' hl':'')+(b[0]&&n===3?' fixed'+(i===5?' u2in':''):'')+'"><i class="s5dot'+(b[3]&&n===4?' on'+(i===1?' u2in':''):'')+'"></i><b>'+(n+1)+'</b>'+window.ThCode.paint(t)+(b[2]===5&&n===4?'<em class="s5here">paused</em>':'')+'</span>').join('')+'</pre><div class="s5vals"><table class="s5tab"><tr><th>Pause</th><th>Grams</th><th>Total</th></tr>'
+    +[0,1,2].map(k=>{ if(k>=b[1]) return '<tr class="none"><td>'+(k+1)+'</td><td></td><td></td></tr>'; const t=get(stops[k],'Total'), ok=Number(t)===X5[k][1], nw=k===b[1]-1&&b[2]===5; return '<tr class="'+(ok?'ok':'no')+(nw?' u2in':'')+'"><td>'+(k+1)+'</td><td>'+get(stops[k],'Grams')+'</td><td>'+t+' '+(ok?'✓':'✗')+'</td></tr>'; }).join('')+'</table>';
+  h+=b[4]?'<span class="s5v'+(i?' u2in':'')+'"><i>Output</i>'+esc(T.out[0])+'</span><span class="s5note '+(i?'ok':'no')+'">It should be 200 + 150 + 300 = 650</span>'
+    :'<span class="s5note'+(b[1]&&i!==4?(Number(get(stops[b[1]-1],'Total'))===X5[b[1]-1][1]?' ok':' no'):'')+'">'+(b[1]&&i!==4?X5[b[1]-1][0]:i===4?'Line 4 puts 150 in place of 200':b[0]?'Line 4 now adds to the old total':'The red dot is the breakpoint')+'</span>';
   wrap(st,h+'</div></div>','s5sc'); };
 })();

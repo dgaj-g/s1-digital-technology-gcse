@@ -4,6 +4,7 @@
 (function(){
 'use strict';
 const S=window.SCENES;
+window.SCENES_FREE=Object.keys(S); // the Topic 1 and 2 drawings grow as they always did; every drawing added from here on keeps one height
 const {esc,vb,tg,note}=window.__scenelib;
 function u2in(on,d){ return on?' u2in" style="animation-delay:'+(d||0)+'s':''; }
 function wrap(st,h,cls){ st.innerHTML='<div class="sc numsc t3sc'+(cls?' '+cls:'')+'">'+h+'</div>'; }
@@ -27,14 +28,14 @@ function fc(nodes,edges,st){
   let out='';
   edges.forEach(e=>{
     if(shown.indexOf(e[0])<0||shown.indexOf(e[1])<0) return;
-    const a=P[e[0]],b=P[e[1]],lit=st.via===e[0]+'>'+e[1]; let p,lx,ly,anchor='start';
+    const a=P[e[0]],b=P[e[1]],via=[].concat(st.via||[]).indexOf(e[0]+'>'+e[1]),lit=via>=0; let p,lx,ly,anchor='start';
     if(e[3]==='back'){ p=[[a.x-a.w/2,a.y],[10,a.y],[10,b.y],[b.x-b.w/2,b.y]]; }
     else if(e[3]==='over'){ p=[[a.x,a.y-a.h/2],[a.x,b.y],[b.x+b.w/2,b.y]]; }
     else if(e[3]==='under'){ p=[[a.x,a.y+a.h/2],[a.x,b.y],[b.x+b.w/2,b.y]]; }
     else if(a.n.r===b.n.r){ p=[[a.x+a.w/2,a.y],[b.x-b.w/2,b.y]]; lx=(p[0][0]+p[1][0])/2-3; ly=a.y-8; anchor='middle'; }
     else { p=[[a.x,a.y+a.h/2],[b.x,b.y-b.h/2]]; lx=a.x+9; ly=a.y+a.h/2+18; }
     const z=p[p.length-1],q=p[p.length-2],ang=Math.atan2(z[1]-q[1],z[0]-q[0])*180/Math.PI;
-    out+='<g class="fce'+(lit?' lit':'')+(isNew(e[0])||isNew(e[1])||isNew(e[0]+'>'+e[1])?' u2in':'')+'"><path d="'+p.map((v,i)=>(i?'L':'M')+v[0]+' '+v[1]).join('')+'"/><path class="hd" d="M0 0L-10 -5.5L-10 5.5Z" transform="translate('+z[0]+' '+z[1]+') rotate('+ang+')"/>'
+    out+='<g class="fce'+(lit?' lit':'')+(isNew(e[0])||isNew(e[1])||isNew(e[0]+'>'+e[1])?' u2in':'')+'"><path d="'+p.map((v,i)=>(i?'L':'M')+v[0]+' '+v[1]).join('')+'"/><path class="hd" d="M0 0L-10 -5.5L-10 5.5Z" transform="translate('+z[0]+' '+z[1]+') rotate('+ang+')"/>'+(lit?'<path class="go'+(via?' then':'')+'" pathLength="1" d="'+p.map((v,i)=>(i?'L':'M')+v[0]+' '+v[1]).join('')+'"/>':'')
       +(e[2]?'<text x="'+lx+'" y="'+ly+'" text-anchor="'+anchor+'">'+esc(e[2])+'</text>':'')+'</g>';
   });
   nodes.forEach(n=>{
@@ -56,7 +57,7 @@ function screen(lines,chg){ return '<div class="fcout'+(chg?' chg':'')+'"><div c
 function table(heads,rows,o){ o=o||{};
   return '<table class="t3tab'+(o.cls?' '+o.cls:'')+'"><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(o.on===i?'on':'')+(o.fresh===i||(o.from!=null&&i>=o.from)?' u2in':'')+'">'+r.map((x,j)=>'<td'+(o.hot&&o.hot.indexOf(i+':'+j)>=0?' class="hot"':'')+(o.cls==='dq'?' data-h="'+esc(heads[j])+'"':'')+'>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'; }
 function lines(list,on,o){ o=o||{}; const a=[].concat(on==null?[]:on);
-  return '<ol class="t3code'+(o.cls?' '+o.cls:'')+'">'+list.map((l,i)=>'<li class="'+(a.indexOf(i+1)>=0?'on':'')+(o.skip&&o.skip.indexOf(i+1)>=0?' skip':'')+'">'+(o.nonum?'':'<i>'+(i+1)+'</i>')+'<span>'+esc(l)+'</span></li>').join('')+'</ol>'; }
+  return '<ol class="t3code'+(o.cls?' '+o.cls:'')+'">'+list.map((l,i)=>'<li class="'+(a.indexOf(i+1)>=0?'on':'')+(o.skip&&o.skip.indexOf(i+1)>=0?' skip':'')+'">'+(o.nonum?'':'<i>'+(i+1)+'</i>')+'<span>'+esc(l)+'</span>'+(o.now&&a.length&&a[a.length-1]===i+1?'<u class="t3now" data-fl="now"></u>':'')+'</li>').join('')+(o.back?'<li class="t3back'+(o.back===2?' lit':'')+'" aria-hidden="true"></li>':'')+'</ol>'; }
 window.__t3lib={fc:fc,table:table,lines:lines};
 
 /* ---------- Screen 1: decomposition ---------- */
@@ -92,12 +93,25 @@ S.busapp=function(st,i){
 };
 
 /* ---------- Screen 3: algorithms, patterns, computational thinking ---------- */
+/* the kitchen: every thing in it moves from where it was to where the step puts it */
+const SL='<path d="M8 20C-2 6 14 0 27 0S56 6 46 20V50H8Z"/>';
+function kitchen(o){
+  const at=(c,x,y,w,h,svg,fl,up)=>'<div class="kt '+c+'" data-fl="'+(fl||c)+'"'+(up?' data-up="'+up+'"':'')+' style="left:'+x/4.4+'%;top:'+y/2.2+'%;width:'+w/4.4+'%"><svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+svg+'</svg></div>';
+  const bag=o.bag==='in'?[246,14]:[108,102], sl={table:[176,142],slot:[251,64],down:[251,112],up:[251,46],plate:[368,120]}[o.slice];
+  let h='<div class="t3kit"><div class="ktop"></div><div class="kt krob'+(o.sad?' sad':'')+' t3robot" style="left:0;top:27%;width:24%">'+robot()+'</div>';
+  h+=at('kbag',bag[0],bag[1],62,92,'<path class="bg" d="M6 24H56V90H6Z"/><path class="bg" d="M14 24L6 4H56L48 24Z"/><path class="bt" d="M10 24H52"/><text x="31" y="62" text-anchor="middle">BREAD</text>','kbag',20);
+  if(sl) h+='<div class="kt ksl'+(o.toast?' brown':'')+'" data-fl="ksl"'+(o.fresh?' data-from="kbag"':'')+' data-up="40" style="left:'+sl[0]/4.4+'%;top:'+sl[1]/2.2+'%;width:12.3%"><svg viewBox="0 0 54 50" aria-hidden="true">'+SL+(o.butter?'<rect class="bu" x="17" y="17" width="20" height="16" rx="3"/>':'')+'</svg></div>';
+  h+='<div class="kt ktoa'+(o.hot?' hot':'')+'" style="left:'+232/4.4+'%;top:'+104/2.2+'%;width:'+92/4.4+'%"><svg viewBox="0 0 92 90" aria-hidden="true"><rect class="tb" x="2" y="6" width="88" height="76" rx="14"/><path class="ts" d="M14 15H78"/><path class="tf" d="M12 82V90M80 82V90"/></svg></div>';
+  h+='<div class="kt klev" data-fl="klev" style="left:'+322/4.4+'%;top:'+(o.lever?164:122)/2.2+'%;width:'+18/4.4+'%"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="1" width="17" height="10" rx="4"/></svg></div>';
+  h+='<div class="kt kpla" style="left:'+356/4.4+'%;top:'+176/2.2+'%;width:'+80/4.4+'%"><svg viewBox="0 0 80 18" aria-hidden="true"><path d="M2 2H78L62 16H18Z"/></svg></div>';
+  return h+'</div>';
+}
 S.robottoast=function(st,i){
   const A=['Put the bread in the toaster','Push the lever down','Wait for the toast to pop up','Take the toast out','Put butter on the toast'], B=['Take a slice of bread out of the bag'].concat(A), X=[B[0],B[2],B[1]].concat(B.slice(3));
-  const list=i<3?A:i===4?X:B, on=i===1||i===3?1:i===4?[2,3]:null;
-  let h='<div class="fcrow"><div class="t3robot'+(i===1||i===2||i===4?' sad':'')+'">'+robot()+'</div><div class="fcside wide">'+lines(list,on,{cls:i===3?'grow':''})
-    +(i===1?tick('The robot pushes the whole bag into the toaster.',false,true):i===2?tick('No step said to take a slice out of the bag.',false,true):i===4?tick('The lever goes down with no bread in the toaster.',false,true):i===5?tick('Every step is there, in the right order. The robot makes toast.',true,true):'')+'</div></div>';
-  wrap(st,h);
+  const list=i<3?A:i===4?X:B, on=[null,1,1,1,2,2,3,4,[5,6]][i];
+  const K=[{},{bag:'in'},{bag:'in',sad:1},{slice:'table',fresh:1},{slice:'table',lever:1,hot:1,sad:1},{slice:'slot'},{slice:'down',lever:1,hot:1},{slice:'up',toast:1},{slice:'plate',toast:1,butter:1}][i];
+  const t=[null,['The whole bag is in the toaster.',0],['No step said to take a slice out of the bag.',0],['One slice is out of the bag.',1],['The toaster is hot, but there is no bread in it.',0],['The slice is in the toaster.',1],['The lever is down. The bread is getting hot.',1],['The toast has popped up.',1],['Every step is there, in the right order. The robot makes toast.',1]][i];
+  wrap(st,'<div class="fcrow t3toast">'+kitchen(K)+'<div class="fcside wide">'+lines(list,on,{cls:i===3?'grow':'',now:true})+'<div class="t3said">'+(t?tick(t[0],!!t[1],true):'')+'</div></div></div>');
 };
 function robot(){ return '<svg viewBox="0 0 120 130" width="120" height="130" aria-hidden="true"><path class="rl" d="M60 22V8"/><circle class="ra" cx="60" cy="8" r="6"/><rect class="rb" x="22" y="22" width="76" height="54" rx="12"/><circle class="re" cx="45" cy="46" r="8"/><circle class="re" cx="75" cy="46" r="8"/><path class="rm" d="M45 64H75"/><rect class="rb" x="32" y="82" width="56" height="38" rx="8"/><path class="rl" d="M32 92H14V108M88 92H106V108"/></svg>'; }
 S.patterns=function(st,i){
@@ -132,15 +146,21 @@ S.symbols=function(st,i){
 const TK={n:[{id:'a',c:0,r:0,k:'start',t:'Start'},{id:'b',c:0,r:1,k:'io',t:'INPUT price'},{id:'c',c:0,r:2,k:'process',t:'total = price + 2'},{id:'d',c:0,r:3,k:'io',t:'OUTPUT total'},{id:'e',c:0,r:4,k:'start',t:'End'}],e:[['a','b'],['b','c'],['c','d'],['d','e']]};
 S.readchart=function(st,i){
   const on=[null,'a','b','c','d','e'][i],via=[null,null,'a>b','b>c','c>d','d>e'][i];
-  wrap(st,side(fc(TK.n,TK.e,{on:on,via:via}),vars([['price',i>=2?'8':'',i===2],['total',i>=3?'10':'',i===3]])+screen(i>=4?['10']:[],i===4)+(i===3?line('8 + 2 = <b>10</b>',true):'')));
+  wrap(st,side(fc(TK.n,TK.e,{on:on,via:via}),vars([['price',i>=2?'8':'',i===2],['total',i>=3?'10':'',i===3]])+screen(i>=4?['10']:[],i===4)+'<div class="t3said">'+(i===3?line('8 + 2 = <b>10</b>',true):'')+'</div>'));
 };
 
 /* ---------- Screen 6: decisions ---------- */
 const RD={n:[{id:'a',c:0,r:0,k:'start',t:'Start'},{id:'b',c:0,r:1,k:'io',t:'INPUT height'},{id:'c',c:0,r:2,k:'decision',t:'height >= 140?'},{id:'d',c:0,r:3,k:'io',t:'OUTPUT "Go on"'},{id:'x',c:1,r:2,k:'io',t:'OUTPUT "Too small"'},{id:'e',c:0,r:4,k:'start',t:'End'}],e:[['a','b'],['b','c'],['c','d','Yes'],['c','x','No'],['d','e'],['x','e','','under']]};
+/* a person beside a post with the 140 mark on it: 1 centimetre is drawn as 0.9 */
+function post(h,fresh){ const g=150,y=v=>g-v*.9,k=h/152;
+  return '<svg class="t3post" viewBox="0 0 150 166" width="150" height="166" aria-hidden="true"><path class="gr" d="M4 '+g+'H146"/><path class="po" d="M20 '+g+'V4"/>'
+    +(h?'<g class="pe'+(fresh?' u2in':'')+'"><circle cx="76" cy="'+(y(h)+14*k)+'" r="'+14*k+'"/><path d="M'+(76-17*k)+' '+(y(h)+32*k)+'H'+(76+17*k)+'V'+(y(h)+84*k)+'H'+(76+11*k)+'V'+g+'H'+(76+2)+'V'+(y(h)+92*k)+'H'+(76-2)+'V'+g+'H'+(76-11*k)+'V'+(y(h)+84*k)+'H'+(76-17*k)+'Z"/></g>':'')
+    +'<path class="mk" d="M14 '+y(140)+'H112"/><text x="116" y="'+(y(140)+5)+'">140</text></svg>'; }
 S.ride=function(st,i){
-  const A=[[null,null,'',[]],['b','a>b','152',[]],['c','b>c','152',[]],['d','c>d','152',['Go on']],['c','b>c','131',[]],['x','c>x','131',['Too small']],['d','c>d','140',['Go on']]][i];
-  const q={2:'Is 152 at least 140? <b>Yes</b>',4:'Is 131 at least 140? <b>No</b>',6:'Is 140 at least 140? <b>Yes</b>'}[i];
-  wrap(st,side(fc(RD.n,RD.e,{on:A[0],via:A[1]}),vars([['height',A[2],i===1||i===4||i===6]])+(q?line(q,true):'')+screen(A[3],i===3||i===5||i===6)));
+  const P=i<1?'':i<4?152:i<7?131:140,k=i<1?-1:(i-1)%3; // for each person: 0 input, 1 question, 2 output
+  const no=P===131,A=i<1?[null,null]:[['b','a>b'],['c','b>c'],no?['x','c>x']:['d','c>d']][k];
+  const q=k===1?'Is '+P+' at least 140? <b>'+(no?'No':'Yes')+'</b>':'';
+  wrap(st,side(fc(RD.n,RD.e,{on:A[0],via:A[1]}),'<div class="t3who">'+post(P,k===0)+vars([['height',String(P),k===0]])+'</div><div class="t3said">'+(q?line(q,true):'')+'</div>'+screen(k===2?[no?'Too small':'Go on']:[],k===2)));
 };
 const BG={n:[{id:'a',c:0,r:0,k:'start',t:'Start'},{id:'b',c:0,r:1,k:'io',t:'INPUT score1'},{id:'c',c:0,r:2,k:'io',t:'INPUT score2'},{id:'d',c:0,r:3,k:'decision',t:'score1 > score2?'},{id:'f',c:0,r:4,k:'io',t:'OUTPUT score1'},{id:'x',c:1,r:3,k:'io',t:'OUTPUT score2'},{id:'g',c:0,r:5,k:'start',t:'End'}],e:[['a','b'],['b','c'],['c','d'],['d','f','True'],['d','x','False'],['f','g'],['x','g','','under']]};
 S.biggest=function(st,i){
@@ -171,11 +191,17 @@ S.listboxes=function(st,i){
 const AV={n:[{id:'a',c:0,r:0,k:'start',t:'Start'},{id:'i',c:0,r:1,k:'process',t:['total = 0','counter = 0']},{id:'d',c:0,r:2,k:'decision',t:'counter < 4?'},{id:'t',c:0,r:3,k:'process',t:['total = total +','scores[counter]']},{id:'n',c:0,r:4,k:'process',t:['counter =','counter + 1']},{id:'v',c:1,r:2,k:'process',t:'average = total / 4'},{id:'o',c:1,r:3,k:'io',t:'OUTPUT average'},{id:'e',c:1,r:4,k:'start',t:'End'}],
   e:[['a','i'],['i','d'],['d','t','Yes'],['t','n'],['n','d','','back'],['d','v','No'],['v','o'],['o','e']]};
 S.average=function(st,i){
-  // building (0-3), then running (4-10)
+  // building (0-3), then running: round 1 is the question, the adding, the counting; later rounds ask and add in one
   const up=[2,3,5,8][Math.min(i,3)],fresh=[[],['d'],['t','n'],['v','o','e']][i]||[];
-  const R={4:['i','a>i','0','0','','',[]],5:['n','t>n','6','1','','0 + 6 = <b>6</b>',[]],6:['n','t>n','14','2','','6 + 8 = <b>14</b>',[]],7:['n','t>n','21','3','','14 + 7 = <b>21</b>',[]],8:['n','t>n','30','4','','21 + 9 = <b>30</b>',[]],9:['v','d>v','30','4','7.5','Is 4 &lt; 4? <b>No</b>. 30 ÷ 4 = <b>7.5</b>',[]],10:['o','v>o','30','4','7.5','',['7.5']]}[i];
-  const lst='<div class="t3list sm"><b>scores</b>'+SC4.map((v,k)=>'<span class="'+(i>=5&&i<=8&&k===i-5?'on':'')+'"><i>'+k+'</i><b>'+v+'</b></span>').join('')+'</div>';
-  wrap(st,side(fc(AV.n,AV.e,{on:R?R[0]:null,via:R?R[1]:null,upto:up,fresh:fresh}),lst+(R?vars([['total',R[2],i>=5&&i<=8],['counter',R[3],i>=5&&i<=8],['average',R[4],i===9]])+(R[5]?line(R[5],true):'')+(i>=9?screen(R[6],i===10):''):'')));
+  const SUM=[0,6,14,21,30],ask=c=>'Is '+c+' &lt; 4? <b>'+(c<4?'Yes':'No')+'</b>',add=c=>SUM[c]+' + <b class="t3pk" data-fl="pk'+c+'" data-from="s'+c+'">'+SC4[c]+'</b> = <b>'+SUM[c+1]+'</b>',cnt=c=>c+' + 1 = <b>'+(c+1)+'</b>';
+  // [shape, arrow, total, counter, average, working, what changed, box in use]
+  const R={4:['i','a>i',0,0,'','','tc'],5:['d','i>d',0,0,'',ask(0),''],6:['t','d>t',6,0,'',add(0),'t',0],7:['n',['t>n','n>d'],6,1,'',cnt(0),'c'],
+    8:['t','d>t',14,1,'',ask(1)+'. '+add(1),'t',1],9:['n',['t>n','n>d'],14,2,'',cnt(1),'c'],10:['t','d>t',21,2,'',ask(2)+'. '+add(2),'t',2],11:['n',['t>n','n>d'],21,3,'',cnt(2),'c'],12:['t','d>t',30,3,'',ask(3)+'. '+add(3),'t',3],13:['n',['t>n','n>d'],30,4,'',cnt(3),'c'],
+    14:['d',null,30,4,'',ask(4),''],15:['v','d>v',30,4,'7.5','30 ÷ 4 = <b>7.5</b>','a'],16:['o','v>o',30,4,'7.5','','']}[i];
+  const ptr=k=>'<em>'+(R&&R[3]===k?'<u data-fl="ptr">counter</u>':'')+'</em>';
+  const lst='<div class="t3list sm ptrs"><b>scores</b>'+SC4.map((v,k)=>'<span class="'+(R&&R[7]===k?'on':'')+'">'+ptr(k)+'<i>'+k+'</i><b data-fl="s'+k+'">'+v+'</b></span>').join('')+'<span class="nobox">'+ptr(4)+'<i></i>'+(R&&R[3]===4?'<small>no box 4</small>':'')+'</span></div>';
+  const ch=x=>!!R&&R[6].indexOf(x)>=0;
+  wrap(st,side(fc(AV.n,AV.e,{on:R?R[0]:null,via:R?R[1]:null,upto:up,fresh:fresh}),lst+(R?vars([['total',String(R[2]),ch('t')],['counter',String(R[3]),ch('c')],['average',R[4],ch('a')]])+'<div class="t3said">'+(R[5]?line(R[5],true):'')+'</div>'+screen(i===16?['7.5']:[],i===16):'')));
 };
 
 /* ---------- Screen 9: pseudo-code beside its flowchart ---------- */
@@ -216,15 +242,15 @@ S.dryloop=function(st,i){
     [['2','7','10','–'],['3','7','10','–'],['4','7','10','7'],['5','7','10','–'],['6','10','10','–'],['7','10','10','–']]];
   const FOLD=['Round 1: A went from 1 to 4. No output.','Round 2: output 4. A went from 4 to 7.','Round 3: output 7. A went from 7 to 10.'];
   // [round (0 = line 1), rows shown, lines lit, how many rows are new, hot cells]
-  const Z=[null,[0,1,1,1,['0:1','0:2']],[1,1,2,1],[1,2,3,1],[1,5,[5,6,7],3,['3:1']],[2,2,[2,3],2],[2,3,4,1,['2:3']],[2,6,[5,6,7],3,['4:1']],[3,6,[2,3,4,5,6,7],6,['2:3','4:1']],[4,1,2,1]][i];
-  const q=['','A starts at <b>1</b>. B starts at <b>10</b>.','1 < 10 is <b>true</b>. Go into the loop.','1 × 3 = 3. 3 > 10 is <b>false</b>. Skip line 4.','1 + 3 = <b>4</b>. Line 7 sends you back up to line 2.','4 < 10 is <b>true</b>. 4 × 3 = 12, and 12 > 10 is <b>true</b>.','Output <b>4</b>.','4 + 3 = <b>7</b>. Back up to line 2.','7 × 3 = 21, so output <b>7</b>. Then 7 + 3 = <b>10</b>.','10 < 10 is <b>false</b>. The loop ends and A is <b>10</b>.'][i];
+  const Z=[null,[0,1,1,1,['0:1','0:2']],[1,1,2,1],[1,2,3,1],[1,4,[5,6],2,['3:1']],[1,5,7,1],[2,2,[2,3],2],[2,3,4,1,['2:3']],[2,6,[5,6,7],3,['4:1']],[3,2,[2,3],2],[3,3,4,1,['2:3']],[3,6,[5,6,7],3,['4:1']],[4,1,2,1]][i];
+  const q=['','A starts at <b>1</b>. B starts at <b>10</b>.','1 < 10 is <b>true</b>. Go into the loop.','1 × 3 = 3. 3 > 10 is <b>false</b>. Skip line 4.','1 + 3 = <b>4</b>.','Go back up to <b>line 2</b>.','4 < 10 is <b>true</b>. 4 × 3 = 12, and 12 > 10 is <b>true</b>.','Output <b>4</b>.','4 + 3 = <b>7</b>. Back up to line 2.','7 < 10 is <b>true</b>. 7 × 3 = 21, and 21 > 10 is <b>true</b>.','Output <b>7</b>.','7 + 3 = <b>10</b>. Back up to line 2.','10 < 10 is <b>false</b>. The loop ends and A is <b>10</b>.'][i];
   let t='';
   if(Z){
     const k=Z[0],rows=k===0?[['1','1','10','–']]:k===4?[['2','10','10','–']]:RD[k-1].slice(0,Z[1]),n=rows.length;
     const folds=FOLD.slice(0,Math.max(0,k-1)).map((f,j)=>'<div class="t3fold'+(j===k-2&&Z[1]===Z[3]?' chg':'')+'">'+f+'</div>').join('');
     t='<div class="t3dryside">'+folds+'<div class="t3rd">'+(k===0?'Before the loop':k===4?'The last check':'Round '+k)+'</div>'+table(['Line','A','B','Output'],rows,{on:n-1,from:n-Z[3],hot:Z[4]})+'</div>';
   }
-  wrap(st,'<div class="t3dry">'+lines(D2,Z?Z[2]:null,{skip:i===3||i===4?[4]:[]})+t+'</div>'+(q?line(q,true):''));
+  wrap(st,'<div class="t3dry loop"><div>'+lines(D2,Z?Z[2]:null,{skip:i>=3&&i<=5?[4]:[],now:true,back:i===5||i===8||i===11?2:1})+'<div class="t3said">'+(q?line(q,true):'')+'</div></div>'+(t||'<div class="t3dryside"></div>')+'</div>');
 };
 
 /* ---------- Screen 12: data requirements, refining ---------- */
