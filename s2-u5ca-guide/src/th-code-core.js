@@ -102,7 +102,10 @@
     function put(n, v) { var k = find(n); if (k == null) { k = n; order.push(n); } else if (cons[k]) throw new Fault("constant", { name: k }); vars[k] = v; hot = { name: k }; return k; }
     function idx(arr, x, n) { if (!Array.isArray(arr)) throw new Fault("notlist", { name: n }); if (typeof x !== "number" || x !== Math.floor(x) || x < 0 || x >= arr.length) throw new Fault("range", { name: n, i: show(x), last: arr.length - 1 }); return x; }
     // value, and the same sum with the values written in ("total + 3" becomes "8 + 3")
-    function ev(e) { var a, b, r;
+    // seen keeps what every part of the line was worth, so the screen can write each value under its name
+    var seen = new Map();
+    function ev(e) { var r = ev0(e); seen.set(e, r); return r; }
+    function ev0(e) { var a, b, r;
       switch (e.k) {
         case "lit": return { v: e.v, w: lit(e.v), flat: 1 };
         case "name": r = get(e.n); return { v: r, w: lit(r) };
@@ -126,16 +129,36 @@
       if (!f) { var g = LIB[e.n.toUpperCase()]; if (!g) throw new Fault("nofn", { name: e.n }); return { v: g(as), w: e.n + "(" + as.map(lit).join(", ") + ")", lib: e.n.toUpperCase() }; }
       // a function of her own: its own boxes while it runs, then back to the line that called it
       if (frames.length > 20) throw new Fault("deep", {});
-      var keep = { vars: vars, order: order, cons: cons, ip: ip, loops: loops, line: cur.line }, ret; frames.push({ name: f.name, order: order, vars: vars, line: cur.line });
+      var keep = { vars: vars, order: order, cons: cons, ip: ip, loops: loops, line: cur.line }, ret, was = seen; frames.push({ name: f.name, order: order, vars: vars, line: cur.line });
       snap({ k: "call", name: f.name, args: as.map(lit), to: f.at + 1 }, cur.line);
-      vars = {}; order = []; cons = {}; loops = {}; f.ps.forEach(function (p, i) { put(p, as[i]); });
+      seen = new Map(); vars = {}; order = []; cons = {}; loops = {}; f.ps.forEach(function (p, i) { put(p, as[i]); });
       snap({ k: "enter", name: f.name, ps: f.ps, args: as.map(lit) }, f.at + 1);
-      ret = run(f.at + 1, P.ops[f.at].end); vars = keep.vars; order = keep.order; cons = keep.cons; loops = keep.loops; ip = keep.ip; frames.pop(); cur = P.ops[keep.line - 1];
+      ret = run(f.at + 1, P.ops[f.at].end); vars = keep.vars; order = keep.order; cons = keep.cons; loops = keep.loops; ip = keep.ip; seen = was; frames.pop(); cur = P.ops[keep.line - 1];
       return { v: ret, w: ret == null ? "" : lit(ret), own: 1 }; }
+    /* the sum on this line, piece by piece: {t:"v", s: as written, v: its value, n: the box it came from, i: which element, x: the index worked out},
+       {t:"o", s: a sign}, {t:"g", par, of:[...], v: what this part came to}. A part that is worked out before the rest (brackets, or * and / before + and -) is a g. */
+    var RANK = { "OR": 1, "AND": 2, "=": 4, "<>": 4, "<": 4, ">": 4, "<=": 4, ">=": 4, "+": 5, "-": 5, "&": 5, "*": 6, "/": 6, "MOD": 6, "DIV": 6 };
+    function val(e) { var r = seen.get(e); return r ? lit(r.v) : null; }
+    function pieces(e, rank) { var l;
+      if (e.k === "lit" || e.k === "list") return [{ t: "v", s: e.k === "lit" ? lit(e.v) : val(e), v: val(e), flat: 1 }];
+      if (e.k === "name") return [{ t: "v", s: e.n, v: val(e), n: find(e.n) }];
+      if (e.k === "at") return [{ t: "v", s: srcText(e), v: val(e), n: e.a.k === "name" ? find(e.a.n) : null, i: seen.get(e.x) ? seen.get(e.x).v : null, x: e.x.k === "lit" ? "" : e.a.n + "[" + val(e.x) + "]" }];
+      if (e.k === "call") return [{ t: "v", s: srcText(e), v: val(e), call: e.n, own: !!P.fns[e.n.toLowerCase()], args: e.as.map(val), from: e.as.map(function (x) { return x.k === "name" ? find(x.n) : null; }) }];
+      if (e.k === "par") { l = pieces(e.a, 0); return [{ t: "g", par: 1, of: l, v: val(e) }]; }
+      if (e.k === "not") return [{ t: "o", s: "NOT" }].concat(pieces(e.a, 9));
+      if (e.k === "neg") return [{ t: "o", s: "-" }].concat(pieces(e.a, 9));
+      if (e.k === "many") { l = []; e.as.forEach(function (x, n) { if (n) l.push({ t: "o", s: "," }); l = l.concat(pieces(x, 0)); }); return l; }
+      var k = RANK[e.o]; l = pieces(e.a, k).concat([{ t: "o", s: e.o === "<>" ? NE : e.o }], pieces(e.b, k));
+      return rank && k > rank && rank >= 5 ? [{ t: "g", of: l, v: val(e) }] : l; }
+    function bare(e) { while (e.k === "par") e = e.a; return e; }
+    function chain(e, o) { return e.k === "bin" && e.o === o ? chain(e.a, o).concat(chain(e.b, o)) : [e]; }
+    function work(e) { var b = bare(e), d = { toks: pieces(e, 0) };
+      if (b.k === "bin" && (b.o === "AND" || b.o === "OR")) { d.join = b.o; d.halves = chain(b, b.o).map(function (x) { var r = seen.get(x); return { toks: pieces(bare(x), 0), yes: r ? !!r.v : null }; }); }
+      return d; }
     function copy(v) { return Array.isArray(v) ? v.slice() : v; }
     function boxes(o, v) { return o.map(function (n) { return { name: n, v: copy(v[n]), con: !!cons[n] }; }); }
     function snap(evn, line) { if (steps.length >= LIM) throw new Fault("long", { n: LIM });
-      steps.push({ line: line, ev: evn, vars: boxes(order, vars), outer: frames.map(function (f) { return { name: f.name, vars: boxes(f.order, f.vars) }; }), out: out.slice(), hot: hot }); hot = null; }
+      steps.push({ line: line, ev: evn, vars: boxes(order, vars), outer: frames.map(function (f) { return { name: f.name, line: f.line, vars: boxes(f.order, f.vars) }; }), out: out.slice(), hot: hot }); hot = null; }
     var cur = null, CAUGHT = /^(zero|range|notnum|notlist)$/;
     function next(i) { while (i < P.ops.length && P.ops[i].quiet) { var o = P.ops[i]; if (o.k === "stop") return P.ops.length; if (o.k === "else" || o.k === "catch") i = o.out; else if (o.k === "next" || o.k === "loop") return i; else if (o.k === "fn") i = o.end; else if (o.k === "return") return i; i++; } return i; }
     function run(at, stop) {
@@ -152,29 +175,29 @@
           case "stop": ip = P.ops.length; done = 1; back = undefined; return;
           case "input": if (!ins.length) throw new Fault("noinput", {}); var iv = ins.shift(); if (typeof iv === "string" && /^-?\d+(\.\d+)?$/.test(iv.trim()) && !/^0\d/.test(iv.trim())) iv = parseFloat(iv);
             store(o.to, iv); snap({ k: "input", name: dest, v: lit(iv) }, o.line); ip++; break;
-          case "output": r = ev(o.e); out.push(show(r.v)); hot = { out: 1 }; snap({ k: "output", v: show(r.v), w: r.w }, o.line); ip++; break;
-          case "set": if (o.to.k === "name" && cons[find(o.to.n)]) throw new Fault("constant", { name: find(o.to.n) }); r = ev(o.e); store(o.to, copy(r.v)); if (o.con) cons[find(o.to.n)] = 1;
-            snap({ k: o.con ? "constant" : "set", name: dest, v: lit(r.v), w: r.w, sum: !r.flat && r.w !== lit(r.v), copied: o.e.k === "name" || o.e.k === "at" ? srcText(o.e) : "", list: Array.isArray(r.v) ? r.v.length : 0 }, o.line); ip++; break;
+          case "output": r = ev(o.e); out.push(show(r.v)); hot = { out: 1 }; snap({ k: "output", v: show(r.v), w: r.w, work: work(o.e) }, o.line); ip++; break;
+          case "set": if (o.to.k === "name" && cons[find(o.to.n)]) throw new Fault("constant", { name: find(o.to.n) }); r = ev(o.e); var work0 = work(o.e); store(o.to, copy(r.v)); if (o.con) cons[find(o.to.n)] = 1;
+            snap({ k: o.con ? "constant" : "set", name: dest, v: lit(r.v), w: r.w, sum: !r.flat && r.w !== lit(r.v), into: o.to.k === "at" ? srcText(o.to) : "", copied: o.e.k === "name" || o.e.k === "at" ? srcText(o.e) : "", list: Array.isArray(r.v) ? r.v.length : 0, work: work0 }, o.line); ip++; break;
           case "do1": ev(o.e); ip++; break;
-          case "return": if (!frames.length) throw new Fault("read", { text: "RETURN" }); if (o.e) { r = ev(o.e); snap({ k: "return", v: lit(r.v), w: r.w, sum: !r.flat && r.w !== lit(r.v), name: frames[frames.length - 1].name, to: frames[frames.length - 1].line }, o.line); done = 1; back = r.v; return; } done = 1; back = null; return;
+          case "return": if (!frames.length) throw new Fault("read", { text: "RETURN" }); if (o.e) { r = ev(o.e); snap({ k: "return", v: lit(r.v), w: r.w, sum: !r.flat && r.w !== lit(r.v), name: frames[frames.length - 1].name, to: frames[frames.length - 1].line, work: work(o.e) }, o.line); done = 1; back = r.v; return; } done = 1; back = null; return;
           case "if": if (o.before && jumped !== ip) { ip = o.out; break; }
-            r = ev(o.e); t = !!r.v; x = t ? ip + 1 : o.no; snap({ k: "if", w: r.w, yes: t, els: !t && P.ops[o.no].k === "else", elif: !t && P.ops[o.no].k === "if", to: lineOf(x) }, o.line);
+            r = ev(o.e); t = !!r.v; x = t ? ip + 1 : o.no; snap({ k: "if", w: r.w, yes: t, els: !t && P.ops[o.no].k === "else", elif: !t && P.ops[o.no].k === "if", to: lineOf(x), work: work(o.e) }, o.line);
             if (t) ip++; else if (P.ops[o.no].k === "if") { jumped = o.no; ip = o.no; } else if (P.ops[o.no].k === "else") ip = o.no + 1; else ip = o.no; break;
           case "else": case "catch": ip = o.out; break;
           case "for": var L = loops[ip];
-            if (!L) { var a = num(ev(o.a).v), b = num(ev(o.b).v); loops[ip] = L = { i: a, end: b }; if (a <= b) put(o.v, a); snap({ k: "forstart", name: o.v, v: a, end: b, over: a > b }, o.line); }
+            if (!L) { var eb = ev(o.b), a = num(ev(o.a).v), b = num(eb.v), sumb = !eb.flat && eb.w !== lit(eb.v), wb = sumb ? work(o.b) : null; loops[ip] = L = { i: a, end: b }; if (a <= b) put(o.v, a); snap(sumb ? { k: "forstart", name: o.v, v: a, end: b, over: a > b, sum: true, w: eb.w, work: wb } : { k: "forstart", name: o.v, v: a, end: b, over: a > b }, o.line); }
             else { L.i = num(get(o.v)) + 1; if (L.i <= L.end) put(o.v, L.i); snap({ k: L.i <= L.end ? "forgo" : "forend", name: o.v, v: Math.min(L.i, L.end), end: L.end }, o.line); }
             if (L.i > L.end) { delete loops[ip]; ip = o.end + 1; } else ip++; break;
           case "next": case "loop": from = ip; ip = o.back; break;
-          case "while": r = ev(o.e); t = !!r.v; snap({ k: "while", w: r.w, yes: t, back: from === o.end }, o.line); from = null; ip = t ? ip + 1 : o.end + 1; break;
-          case "again": r = ev(o.e); t = !!r.v; snap({ k: "again", w: r.w, yes: t, to: lineOf(o.back + 1) }, o.line); ip = t ? o.back + 1 : ip + 1; break;
+          case "while": r = ev(o.e); t = !!r.v; snap({ k: "while", w: r.w, yes: t, back: from === o.end, work: work(o.e) }, o.line); from = null; ip = t ? ip + 1 : o.end + 1; break;
+          case "again": r = ev(o.e); t = !!r.v; snap({ k: "again", w: r.w, yes: t, to: lineOf(o.back + 1), work: work(o.e) }, o.line); ip = t ? o.back + 1 : ip + 1; break;
           case "fn": ip = o.end + 1; break;
           default: ip++; } } }
     var jumped = -1, dest = "", done = 0, back;
     // the nearest TRY round this line, inside the same function
     function handler(i, lo) { var j, o; for (j = i - 1; j >= lo; j--) { o = P.ops[j]; if (o.k === "try" && o.no > i) return o; } return null; }
     function lineOf(i) { var j = next(i); return j < P.ops.length ? P.ops[j].line : 0; }
-    function srcText(e) { return e.k === "name" ? e.n : e.k === "at" ? srcText(e.a) + "[" + srcText(e.x) + "]" : e.k === "lit" ? lit(e.v) : e.k === "bin" ? srcText(e.a) + " " + e.o + " " + srcText(e.b) : "…"; }
+    function srcText(e) { return e.k === "name" ? e.n : e.k === "at" ? srcText(e.a) + "[" + srcText(e.x) + "]" : e.k === "lit" ? lit(e.v) : e.k === "bin" ? srcText(e.a) + " " + e.o + " " + srcText(e.b) : e.k === "call" ? e.n + "(" + e.as.map(srcText).join(", ") + ")" : e.k === "par" ? "(" + srcText(e.a) + ")" : "…"; }
     function store(to, v) { if (to.k === "name") { dest = put(to.n, v); return; } if (to.k !== "at") throw new Fault("read", { text: "" });
       var k = find(to.a.n); if (k == null) throw new Fault("noval", { name: to.a.n }); var i = idx(vars[k], ev(to.x).v, k); vars[k] = vars[k].slice(); vars[k][i] = v; hot = { name: k, i: i }; dest = k + "[" + i + "]"; }
     try { run(0, P.ops.length); } catch (e) { if (!(e instanceof Fault)) throw e; bad = { k: e.k, d: e.d, line: cur ? cur.line : 0 }; }

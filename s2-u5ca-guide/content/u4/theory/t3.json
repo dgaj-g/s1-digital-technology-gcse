@@ -406,8 +406,11 @@
        "The first step says put the bread in the toaster. The bread is still in its bag, so the whole bag goes in.",
        "The robot did what it was told. No step said to take a slice out of the bag.",
        "Add the missing step at the start: take a slice of bread out of the bag.",
-       "Now two steps are swapped by mistake. The lever goes down before the bread goes in.",
-       "Put them back in order and it works. An algorithm needs every step, in the right order."
+       "Now steps 2 and 3 are swapped by mistake. The lever goes down before the bread goes in.",
+       "Put the steps back in order and try again. The slice is out of the bag, so step 2 puts it in the toaster.",
+       "Step 3 pushes the lever down. This time there is bread inside.",
+       "Step 4 is to wait. The toast pops up.",
+       "Steps 5 and 6 take the toast out and butter it. An algorithm needs every step, in the right order."
       ]
      }
     },
@@ -526,7 +529,7 @@
      "anim": {
       "scene": "patterns",
       "title": "How many chips on Friday?",
-      "lead": "Press Next. A canteen looks for something that repeats in its chip sales. Looking for patterns and trends in data is called [[pattern recognition|1]].",
+      "lead": "Press Next. A canteen looks for something that repeats in its chip sales. This is called [[pattern recognition|1]].",
       "steps": [
        "A school canteen counts the portions of chips it sells each day. This is week 1.",
        "This is week 2. Look for something that happens again.",
@@ -848,11 +851,11 @@
      "anim": {
       "scene": "readchart",
       "title": "What does this ticket cost?",
-      "lead": "Press Next to follow the arrows, one shape at a time.",
+      "lead": "Press Next to follow the arrows, one shape at a time. A [[variable|1]] is a named box that holds a value.",
       "steps": [
        "This flowchart works out the price of an online ticket. It adds a booking fee of £2 to the ticket price.",
        "Begin at Start. Nothing is worked out yet. Follow the arrow to the next shape.",
-       "INPUT price. A [[variable|1]] is a named box that holds a value. The user types 8, so the variable price holds 8.",
+       "INPUT price. The user types 8, so the variable price holds 8.",
        "total = price + 2. Do the right side first: 8 + 2 = 10. So total holds 10.",
        "OUTPUT total. The number 10 appears on the screen.",
        "End. The flowchart is finished."
@@ -1116,9 +1119,12 @@
        "The first person is 152 centimetres tall. So height holds 152.",
        "152 is bigger than 140, so the answer is Yes. Follow the arrow marked Yes.",
        "The screen shows Go on. Speech marks in a box mean show these exact words. Nothing happens on the No side.",
-       "The next person is 131 centimetres tall. 131 is smaller than 140, so follow the No arrow.",
-       "The screen shows Too small.",
-       "This person is exactly 140. The sign >= includes equal, so the answer is Yes."
+       "Now the flowchart is run again for the next person, who is 131 centimetres tall. So height holds 131.",
+       "131 is smaller than 140, so the answer is No. Follow the arrow marked No.",
+       "The screen shows Too small. Nothing happens on the Yes side.",
+       "The last person is exactly 140 centimetres tall. So height holds 140.",
+       "The sign >= includes equal to. 140 is equal to 140, so the answer is Yes.",
+       "The screen shows Go on. A person of exactly 140 is allowed on the ride."
       ]
      }
     },
@@ -1703,7 +1709,7 @@
        "scores is a list of four numbers: 6, 8, 7 and 9.",
        "Each box has a number called its index. The first index is 0, not 1.",
        "scores[0] means the number in box 0. So scores[0] is 6.",
-       "counter is a variable. If counter holds 2, then scores[counter] means scores[2]. That is 7."
+       "counter is a variable, so it holds a value. If counter holds 2, then scores[counter] means scores[2]. That is 7."
       ]
      }
     },
@@ -1715,14 +1721,20 @@
       "steps": [
        "To find an average, add the numbers, then divide by how many there are. total will hold the sum so far. First set total and counter to 0.",
        "counter picks the box. The last box is 3, so the question is: counter < 4? At 4 the loop stops.",
-       "If Yes, add scores[counter] to total. Then add 1 to counter for the next box. The scores are already in the list, so the arrow goes back to the question.",
+       "If Yes, add scores[counter] to total. Then add 1 to counter for the next box. The arrow goes back to the question, to see if there is another score to add.",
        "If No, every score has been added. There are 4 scores, so divide total by 4. Then output the average.",
-       "Now run it. total holds 0 and counter holds 0.",
-       "Is 0 < 4? Yes. Add scores[0]: total = 0 + 6 = 6. Then counter goes up to 1.",
-       "Is 1 < 4? Yes. Add scores[1]: total = 6 + 8 = 14. Then counter goes up to 2.",
-       "Is 2 < 4? Yes. Add scores[2]: total = 14 + 7 = 21. Then counter goes up to 3.",
-       "Is 3 < 4? Yes. Add scores[3]: total = 21 + 9 = 30. Then counter goes up to 4.",
-       "Is 4 < 4? No, 4 is not smaller than 4. So the loop ends. average = 30 / 4 = 7.5.",
+       "Now run it. total holds 0 and counter holds 0, so counter points at box 0.",
+       "Is 0 < 4? Yes. So go round the loop.",
+       "Add scores[0], which is 6. Now total is 6.",
+       "Add 1 to counter, so it points at the next box. Then the arrow goes back to the question.",
+       "Is 1 < 4? Yes. Add scores[1], which is 8. Now total is 14.",
+       "counter goes up to 2, so it points at box 2. Go back to the question.",
+       "Is 2 < 4? Yes. Add scores[2], which is 7. Now total is 21.",
+       "counter goes up to 3, so it points at box 3. Go back to the question.",
+       "Is 3 < 4? Yes. Add scores[3], which is 9. Now total is 30.",
+       "counter goes up to 4. There is no box 4, because the last box is 3.",
+       "Is 4 < 4? No, 4 is not smaller than 4. So the loop ends.",
+       "average = total / 4. So average is 30 / 4, which is 7.5.",
        "OUTPUT average. The screen shows 7.5."
       ]
      }
@@ -2602,10 +2614,13 @@
        "Line 2 asks the question that controls the loop. One time through the loop is a round.",
        "Line 3 asks another question. The answer is false, so A is not output this time.",
        "Line 4 was skipped, so it has no row. Line 6 adds 3 to A, so A is now 4.",
+       "Line 7 is the end of the loop. It sends you back up to line 2.",
        "Round 2 begins. Both questions are true with A as 4.",
        "Line 4 runs this time, so 4 goes in the Output column.",
        "Line 6 adds 3 again, so A changes from 4 to 7.",
-       "Round 3 works in the same way. It outputs 7, and A changes to 10.",
+       "Round 3 begins. Both questions are true with A as 7.",
+       "Line 4 runs again, so 7 goes in the Output column.",
+       "Line 6 adds 3 once more, so A changes from 7 to 10.",
        "Line 2 is checked once more. A is not smaller than B now, so the loop is over."
       ]
      }

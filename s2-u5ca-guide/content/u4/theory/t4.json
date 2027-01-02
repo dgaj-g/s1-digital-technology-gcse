@@ -28,7 +28,8 @@
       "notes": {
        "2": "4 is stored in Bakers. Bakers is a variable, so its value can change later.",
        "5": "One more baker joins. 5 replaces the 4 in Bakers."
-      }
+      },
+      "end": "Bakers changed from 4 to 5, so the money changed from £12 to £15."
      }
     },
     {
@@ -40,22 +41,18 @@
      ]
     },
     {
-     "run": {
+     "anim": {
+      "scene": "p4const",
       "title": "Next year the fee goes up to £4",
-      "lead": "Only line 1 has been changed. Everything else is the same program. Press Next and watch both sums use 4.",
-      "code": [
-       "CONSTANT EntryFee = 4",
-       "Bakers = 4",
-       "Total = Bakers * EntryFee",
-       "OUTPUT Total",
-       "Bakers = 5",
-       "Total = Bakers * EntryFee",
-       "OUTPUT Total"
-      ],
-      "inputs": [],
-      "notes": {
-       "1": "The programmer typed the new fee here before running the program. The program itself cannot change it."
-      }
+      "lead": "Both programs work out the money for 4 bakers, then for 5 bakers. Press Next to change the fee in each one.",
+      "steps": [
+       "The fee is still £3. Both programs show 12, then 15.",
+       "In the first program, the 3 is typed in two lines. Both lines must be changed.",
+       "The programmer changes the 3 in line 2. The first total is now 4 * 4 = 16, which is right.",
+       "The programmer misses the 3 in line 5. The second total is still 15, but it should be 20.",
+       "In the second program, the fee is only typed in line 1. The programmer changes it there.",
+       "Lines 3 and 6 both use EntryFee, so they both get 4. The totals are 16 and 20. Both are right."
+      ]
      }
     },
     {
@@ -269,7 +266,8 @@
         "label": "Mark3",
         "start": 6
        }
-      ]
+      ],
+      "end": "The three marks were added together, then divided by 3. That gives the average."
      }
     },
     {
@@ -280,23 +278,19 @@
      ]
     },
     {
-     "run": {
+     "anim": {
+      "scene": "p4sum",
       "title": "Why brackets matter",
-      "lead": "This time the marks are 9, 6 and 6, and the sum is on one line. The right answer is 7.",
-      "code": [
-       "Mark1 = 9",
-       "Mark2 = 6",
-       "Mark3 = 6",
-       "Wrong = Mark1 + Mark2 + Mark3 / 3",
-       "Right = (Mark1 + Mark2 + Mark3) / 3",
-       "OUTPUT Wrong",
-       "OUTPUT Right"
-      ],
-      "inputs": [],
-      "notes": {
-       "4": "There are no brackets, so the divide is done first. 6 / 3 = 2. Then 9 + 6 + 2 = 17. That is wrong.",
-       "5": "Brackets are done first. 9 + 6 + 6 = 21. Then 21 / 3 = 7. That is right."
-      }
+      "lead": "The marks are 9, 6 and 6, and the right average is 7. Press Next to work out each line one part at a time.",
+      "steps": [
+       "These two lines look nearly the same. Only the second one has brackets.",
+       "A computer divides before it adds. The first line has no brackets, so 6 / 3 is done first. That is 2.",
+       "Now the numbers are added. 9 + 6 + 2 = 17.",
+       "The first line gives 17. Only the last mark was divided by 3, so the answer is wrong.",
+       "The second line has brackets. The part in brackets is done first. 9 + 6 + 6 = 21.",
+       "Now the total is divided by 3. 21 / 3 = 7.",
+       "The second line gives 7. All three marks were added before the divide, so the answer is right."
+      ]
      }
     },
     {
@@ -317,7 +311,8 @@
       "inputs": [],
       "notes": {
        "3": "The right side is worked out first. 12 - 3 = 9. Then 9 is stored back in Eggs, in place of 12."
-      }
+      },
+      "end": "There were 12 eggs and one cake used 3, so 9 are left."
      }
     },
     {
@@ -540,7 +535,11 @@
         "label": "Mark",
         "start": 5
        }
-      ]
+      ],
+      "end": {
+       "You are in the final": "The condition was true, so the line under ELSE was skipped.",
+       "Thank you for baking": "The condition was false, so the line under IF was skipped."
+      }
      }
     },
     {
@@ -587,7 +586,8 @@
       ],
       "notes": {
        "3": "Discount starts at 0. It stays at 0 if there is no money off."
-      }
+      },
+      "end": "The amount to pay is the cost take away the discount."
      }
     },
     {
@@ -837,7 +837,13 @@
         "label": "Mark",
         "start": 7
        }
-      ]
+      ],
+      "end": {
+       "Gold": "Mark >= 9 was true, so the other conditions were not checked.",
+       "Silver": "Mark >= 7 was the first true condition, so the program did not check for bronze.",
+       "Bronze": "Mark >= 5 was the first true condition, so the cake wins bronze.",
+       "None": "No condition was true, so the line under ELSE ran."
+      }
      }
     },
     {
@@ -864,7 +870,8 @@
       "inputs": [],
       "notes": {
        "2": "Is 9 >= 5? Yes. The first true condition wins, so a 9 gets bronze. That is wrong."
-      }
+      },
+      "end": "A mark of 9 should win gold, but this program gives bronze. The order of the conditions matters."
      }
     },
     {
@@ -1142,7 +1149,24 @@
          "N"
         ]
        }
-      ]
+      ],
+      "end": {
+       "You can bake today": "Both answers were Yes, so this baker can bake.",
+       "Get an apron first": "The baker is old enough but has no apron, so the message is about the apron.",
+       "Join the junior class": "The baker is under 11, so the program did not check the apron."
+      },
+      "stage": {
+       "k": "gates",
+       "who": "Baker",
+       "doors": [
+        "11 or over?",
+        "Apron?"
+       ],
+       "goal": "Bake",
+       "yes": "Yes",
+       "no": "No",
+       "skip": "Not asked"
+      }
      }
     },
     {
@@ -1178,7 +1202,23 @@
          "N"
         ]
        }
-      ]
+      ],
+      "end": {
+       "You can bake today": "Both conditions were true, so this baker can bake.",
+       "Not today": "At least one condition was false, so this baker cannot bake today."
+      },
+      "stage": {
+       "k": "gates",
+       "locks": true,
+       "who": "Baker",
+       "doors": [
+        "11 or over?",
+        "Apron?"
+       ],
+       "goal": "Bake",
+       "yes": "Yes",
+       "no": "No"
+      }
      }
     },
     {
@@ -1449,7 +1489,11 @@
       ],
       "inputs": [],
       "notes": {
-       "4": "i has been 4, so the loop has ended. The program moves on to the line after END FOR."
+       "4": "The loop has ended, so line 4 runs. “All done” appears on the screen."
+      },
+      "end": "Line 2 ran 4 times. Each time, i was 1 more than before.",
+      "stage": {
+       "k": "buns"
       }
      }
     },
@@ -1469,7 +1513,8 @@
        "    OUTPUT i * 10",
        "END FOR"
       ],
-      "inputs": []
+      "inputs": [],
+      "end": "The loop went round 5 times, because 0, 1, 2, 3 and 4 are five numbers."
      }
     },
     {
@@ -1658,7 +1703,14 @@
        "END WHILE",
        "OUTPUT \"Put the cake in\""
       ],
-      "inputs": []
+      "inputs": [],
+      "end": "The loop went round 3 times. It stopped when Temp was no longer less than 180.",
+      "stage": {
+       "k": "oven",
+       "waiting": "Too cold",
+       "ready": "Hot enough",
+       "inside": "The cake is in"
+      }
      }
     },
     {
@@ -1680,7 +1732,11 @@
        "WHILE Stirs < 3",
        "OUTPUT \"Stop stirring\""
       ],
-      "inputs": []
+      "inputs": [],
+      "end": "The loop went round 3 times. The condition was checked at the end of each time round.",
+      "stage": {
+       "k": "stirs"
+      }
      }
     },
     {
@@ -1904,7 +1960,18 @@
       "inputs": [],
       "notes": {
        "4": "Bun has been 3, so the inside loop is finished for this tray."
-      }
+      },
+      "end": "There were 3 buns on each of 2 trays, so that is 6 buns altogether.",
+      "stage": {
+       "k": "trays",
+       "tray": "Tray"
+      },
+      "join": [
+       [
+        2,
+        3
+       ]
+      ]
      }
     },
     {
@@ -1982,7 +2049,8 @@
        "    END FOR",
        "END FOR"
       ],
-      "inputs": []
+      "inputs": [],
+      "end": "Line 3 ran 6 times. That is 3 times for each of the 2 rows."
      }
     },
     {
@@ -2159,6 +2227,16 @@
       ],
       "notes": {
        "1": "Total starts at 0, because no money has been added yet."
+      },
+      "end": "Total went from 0 to 20, then 55, then 65.",
+      "stage": {
+       "k": "money",
+       "stall": "Stall",
+       "stalls": [
+        20,
+        35,
+        10
+       ]
       }
      }
     },
@@ -2187,7 +2265,23 @@
        20,
        35,
        10
-      ]
+      ],
+      "notes": {
+       "1": "Count starts at 0, because no stall has been counted yet.",
+       "4": {
+        "yes": "Is {w}? Yes. This stall did well, so it gets counted.",
+        "no": "Is {w}? No. This stall is not counted."
+       },
+       "5": "1 is added, so Count is now {v}."
+      },
+      "end": "Two stalls raised £20 or more, so Count is 2.",
+      "stage": {
+       "k": "tally",
+       "label": "Stall",
+       "sign": "£",
+       "count": "Count",
+       "n": 3
+      }
      }
     },
     {
@@ -2461,7 +2555,8 @@
        "2": "buns[0] is the first value. 12 appears on the screen.",
        "3": "buns[2] is the third value. 20 appears on the screen.",
        "4": "10 replaces the 8 in buns[1]. The other values stay the same."
-      }
+      },
+      "end": "One array held all four numbers. The number in the square brackets said which one to use."
      }
     },
     {
@@ -2691,7 +2786,17 @@
        "END FOR",
        "OUTPUT Total"
       ],
-      "inputs": []
+      "inputs": [],
+      "end": "The loop used each element once. 12 + 8 + 20 = 40.",
+      "stage": {
+       "k": "money",
+       "list": "buns",
+       "stalls": [
+        12,
+        8,
+        20
+       ]
+      }
      }
     },
     {
@@ -2712,7 +2817,8 @@
        "    X = X + 1",
        "END WHILE"
       ],
-      "inputs": []
+      "inputs": [],
+      "end": "The loop went to each element in turn, so every value is now 0."
      }
     },
     {
@@ -2735,7 +2841,22 @@
        "END FOR",
        "OUTPUT Busy"
       ],
-      "inputs": []
+      "inputs": [],
+      "notes": {
+       "2": "Busy starts at 0, because no day has been counted yet.",
+       "4": {
+        "yes": "Is {w}? Yes. This was a busy day, so it gets counted.",
+        "no": "Is {w}? No. This day is not counted."
+       },
+       "5": "1 is added, so Busy is now {v}."
+      },
+      "end": "Two days had 10 buns or more, so Busy is 2.",
+      "stage": {
+       "k": "tally",
+       "list": "buns",
+       "count": "Busy",
+       "n": 3
+      }
      }
     },
     {
@@ -2972,7 +3093,19 @@
       ],
       "inputs": [],
       "notes": {
-       "2": "The first score is the best so far, because no others have been looked at yet."
+       "2": "The first score is the best so far, because no others have been looked at yet.",
+       "4": {
+        "yes": "Is {w}? Yes. This score is better than the best so far.",
+        "no": "Is {w}? No. Highest stays as it is."
+       },
+       "5": "{v} is the best score so far. It replaces the old value in Highest."
+      },
+      "end": "The loop looked at the rest of the scores, one at a time. The best score is 12.",
+      "stage": {
+       "k": "crown",
+       "list": "scores",
+       "best": "Highest",
+       "at": "i"
       }
      }
     },
@@ -2999,7 +3132,21 @@
        "WHILE X < 3",
        "OUTPUT Lowest"
       ],
-      "inputs": []
+      "inputs": [],
+      "notes": {
+       "2": "Lowest starts at 100, so the first score is sure to be smaller.",
+       "5": {
+        "yes": "Is {w}? Yes. This score is smaller than the smallest so far.",
+        "no": "Is {w}? No. Lowest stays as it is."
+       }
+      },
+      "end": "The loop looked at every score, one at a time. The smallest score is 4.",
+      "stage": {
+       "k": "crown",
+       "list": "scores",
+       "best": "Lowest",
+       "at": "X"
+      }
      }
     },
     {
@@ -3278,14 +3425,18 @@
       "lead": "A bubble sort compares two values that are side by side. It swaps them if they are out of order. Press Next.",
       "steps": [
        "The scores are 6, 2, 9 and 4. They need to go from smallest to largest.",
-       "Pass 1 starts at the left. Is 6 > 2? Yes. They are out of order.",
+       "Pass 1 starts at the left. Is 6 > 2? Yes. This pair is out of order.",
        "6 and 2 swap places.",
        "Move along one place. Is 6 > 9? No. They stay where they are.",
-       "Move along again. Is 9 > 4? Yes. 9 and 4 swap places.",
+       "Move along again. Is 9 > 4? Yes. This pair is out of order.",
+       "9 and 4 swap places.",
        "Pass 1 is finished. 9 is the largest value, so it moved to the right-hand end. It is now in its final place.",
-       "Pass 2 starts at the left again. Is 2 > 6? No. They stay.",
-       "Is 6 > 4? Yes. 6 and 4 swap places. Now 6 is in its final place too.",
-       "Pass 3 has one pair left. Is 2 > 4? No. Every score is in order."
+       "Pass 2 starts at the left again. Is 2 > 6? No. They stay where they are.",
+       "Move along one place. Is 6 > 4? Yes. This pair is out of order.",
+       "6 and 4 swap places.",
+       "Pass 2 is finished. 6 is now in its final place too.",
+       "Pass 3 has one pair left. Is 2 > 4? No. They stay where they are.",
+       "Pass 3 is finished. Every score is in order."
       ]
      }
     },
@@ -3516,7 +3667,8 @@
       "notes": {
        "3": "The 3 in B is copied into A. The 7 has been replaced, so it is lost.",
        "4": "A holds 3, so 3 is copied into B. Both now hold 3."
-      }
+      },
+      "end": "Both variables now hold 3. The 7 is lost."
      }
     },
     {
@@ -3535,7 +3687,8 @@
        "3": "The 7 is copied into Temp. Now it is safe.",
        "4": "The 3 is copied into A. A copy of the 7 is still in Temp.",
        "5": "The 7 is copied from Temp into B. The swap is finished."
-      }
+      },
+      "end": "A now holds 3 and B now holds 7. Temp kept the 7 safe."
      }
     },
     {
@@ -3559,7 +3712,25 @@
        "    END FOR",
        "END FOR"
       ],
-      "inputs": []
+      "inputs": [],
+      "notes": {
+       "4": {
+        "yes": "Is {w}? Yes. The left value is bigger, so the two values swap.",
+        "no": "Is {w}? No. These two values stay where they are."
+       },
+       "7": "Lines 5, 6 and 7 swap the two values. {v1} waits in Temp, {v2} moves left, then {v1} moves right."
+      },
+      "end": "The values are now in order: 4, 6, 9.",
+      "stage": {
+       "k": "sort"
+      },
+      "join": [
+       [
+        5,
+        6,
+        7
+       ]
+      ]
      }
     },
     {
@@ -3583,8 +3754,15 @@
       ],
       "inputs": [],
       "notes": {
-       "1": "n is the number of values in the list. This list has 4 values."
-      }
+       "1": "n is the number of values in the list. Think of a list with 4 values, so n is 4."
+      },
+      "end": "Pass 1 checked 3 pairs, pass 2 checked 2 and pass 3 checked 1. That is 6 checks.",
+      "join": [
+       [
+        3,
+        4
+       ]
+      ]
      }
     },
     {
@@ -3745,10 +3923,17 @@
       "steps": [
        "The scores are 6, 3, 8 and 5. They need to go from smallest to largest.",
        "The sorted part starts with just the first value, 6. One value is always in order.",
-       "The next value is 3. It is smaller than 6, so 6 moves right and 3 goes in front.",
-       "The next value is 8. It is bigger than 6, so it stays where it is.",
-       "The next value is 5. It is smaller than 8 and smaller than 6. It is bigger than 3.",
-       "8 and 6 move right. 5 goes in between 3 and 6. Every score is in order."
+       "The next value is 3. Lift it out. This leaves a gap.",
+       "Compare 3 with the sorted part. Is 6 > 3? Yes. 6 moves right, into the gap.",
+       "There is nothing left to compare. 3 drops into the gap. The sorted part is now 3 and 6.",
+       "The next value is 8. Lift it out.",
+       "Is 6 > 8? No. 6 stays where it is.",
+       "8 drops back into the same gap. 3 comes before 6, so 3 is smaller than 8 too. The sorted part is now 3, 6 and 8.",
+       "The last value is 5. Lift it out.",
+       "Compare 5 with the sorted part, starting at the right. Is 8 > 5? Yes. 8 moves right.",
+       "Is 6 > 5? Yes. 6 moves right.",
+       "Is 3 > 5? No. 3 stays where it is.",
+       "5 drops into the gap between 3 and 6. Every score is in order."
       ]
      }
     },
@@ -4217,6 +4402,13 @@
        "4": "CONCATENATE joins the strings. The space in quotes goes between the two names. The answer is stored in Full.",
        "6": "SUBSTRING takes part of a string. The first number says where to start. The second says how many to take. Start at 0 and take 3 characters.",
        "7": "Positions count from 0. Q is 0, u is 1 and i is 2. Start at 2 and take 3 characters."
+      },
+      "end": "LENGTH gave back a number. CONCATENATE and SUBSTRING gave back strings.",
+      "stage": {
+       "k": "letters",
+       "pos": "Position",
+       "count": "Count",
+       "idle": "Each character has a position. Positions count from 0."
       }
      }
     },
@@ -4246,6 +4438,13 @@
        "4": "FIND looks for tart inside the string. Count from 0. Lemon uses 0 to 4 and the space is 5. So tart starts at 6.",
        "5": "SPLIT cuts the string at the space. The parts are stored in an array.",
        "6": "Words[0] is Lemon. Words[1] is the second part, tart."
+      },
+      "end": "The string in Cake never changed. Each function gave back its own answer.",
+      "stage": {
+       "k": "letters",
+       "pos": "Position",
+       "count": "Count",
+       "idle": "Each character has a position. Positions count from 0."
       }
      }
     },
@@ -4472,7 +4671,12 @@
        "OUTPUT TraysFor(36)",
        "OUTPUT TraysFor(60)"
       ],
-      "inputs": []
+      "inputs": [],
+      "end": "The function was written once and used twice. It gave back 3 for 36 buns and 5 for 60 buns.",
+      "stage": {
+       "k": "machine",
+       "name": "TraysFor"
+      }
      }
     },
     {
@@ -4493,7 +4697,12 @@
        "OUTPUT Price(6, 2)",
        "OUTPUT Price(10, 3)"
       ],
-      "inputs": []
+      "inputs": [],
+      "end": "The same function gave back 12 the first time and 30 the second time.",
+      "stage": {
+       "k": "machine",
+       "name": "Price"
+      }
      }
     },
     {
@@ -4714,12 +4923,14 @@
       "title": "Why a variable is not enough",
       "lead": "A program stores the best score in a variable called Best. Press Next.",
       "steps": [
-       "The program is running. The best score, 47, is stored in memory. Nothing has been saved to the file.",
+       "The program is open. The best score, 47, is stored in memory. Nothing has been saved to the file.",
        "The program is closed. Memory is emptied, so the 47 is lost.",
        "The program is opened again. Best holds nothing.",
-       "This time the program writes 47 to a file before it closes.",
-       "The program is closed. Memory is empty again. The file still holds 47.",
-       "The program is opened again. It reads 47 from the file and stores it in Best."
+       "The player scores 47 again, so Best holds 47.",
+       "This time the program writes 47 to a file. The file now has its own copy.",
+       "The program is closed. Memory is emptied again. The file still holds 47.",
+       "The program is opened again. Best holds nothing yet.",
+       "The program reads 47 from the file and stores it in Best. The score was not lost."
       ]
      }
     },

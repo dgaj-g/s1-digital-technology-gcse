@@ -69,6 +69,15 @@ lines.splice(roots[0], 2, tokens[0], tokens[1]);
 style = swap('style.css', lines.join('\n'), 'read on the A2 SSD platform', 'read on the GCSE Digital Technology coursework guide');
 // the S2 look goes after A2's, so it wins where both style the same thing; the code font is served from Pages
 const shell = swap('src/style.css', need(path.join(S2, 'src', 'style.css')), 'url(fonts/', 'url(' + FONTS);
+// A Unit 4 rule on a class the coursework guide also uses must carry :where(:not(#cw *)), or it restyles the coursework (2 Jan 2027: .tx hid the first letters in the IntelliSense box).
+(function thLeaks() {
+  const cw = need(path.join(S2, 'src', 'cw.js')), used = new Set(), skip = new Set(['btn', 'no-motion', 'confetti']);
+  for (const m of cw.matchAll(/class(?:Name)?\s*=\s*\\?["'`]([^"'`>]*)/g)) (m[1].match(/[a-zA-Z][\w-]*/g) || []).forEach((c) => used.add(c));
+  for (const m of cw.matchAll(/classList\.\w+\(([^)]*)\)/g)) (m[1].match(/[a-zA-Z][\w-]*/g) || []).forEach((c) => used.add(c));
+  const bad = new Set(), th = need(path.join(S2, 'src', 'th.css')).replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of th.matchAll(/(?:^|[{},;])\s*\.([\w-]+)(?![\w-]*:where\(:not\(#cw)(?=[^{};]*\{)/g)) if (used.has(m[1]) && !skip.has(m[1])) bad.add('.' + m[1]);
+  if (bad.size) { console.error('th.css: ' + [...bad].join(' ') + ' would restyle the coursework guide; add :where(:not(#cw *))'); process.exit(1); }
+})();
 const s2css = need(path.join(S2, 'src', 'tokens-s2.css')) + '\n' + shell + '\n/* ---- cw.css: the coursework guide ---- */\n' + need(path.join(S2, 'src', 'cw.css'));
 const css = style + '\n/* ---- the S2 look (DESIGN_SPEC 7) ---- */\n' + s2css + '\n/* ---- th.css: Unit 4 theory ---- */\n' + need(path.join(S2, 'src', 'th.css'));
 fs.mkdirSync(path.join(S2, 'platform'), { recursive: true });
@@ -237,6 +246,7 @@ const scripts = [
   ['th-scenes5.js', need(path.join(S2, 'src', 'th-scenes5.js'))],
   ['th-chart.js', chartCore() + need(path.join(S2, 'src', 'th-chart.js'))],
   ['th-code-core.js', need(path.join(S2, 'src', 'th-code-core.js'))],
+  ['th-stage.js', need(path.join(S2, 'src', 'th-stage.js'))],
   ['th-code.js', progCore() + need(path.join(S2, 'src', 'th-code.js'))],
   ['th-play3.js', need(path.join(S2, 'src', 'th-play3.js'))],
   ['th-play4.js', need(path.join(S2, 'src', 'th-play4.js'))],
